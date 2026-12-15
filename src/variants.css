@@ -1,11 +1,5 @@
 /* Alternative compositions, shared by the owner preview and the application. */
 @media(max-width:980px){
-.website .mast4{flex-wrap:wrap}
-.website .mast4 .mastbar{width:100%;font-size:13px;text-align:center}
-.website .mast3{top:8px;margin:8px;border-radius:50px;box-shadow:0 4px 24px #331a1020}
-.website .mast3 .wordmark{font-size:min(5.2vw,24px)}
-.website .mast8 .wordmark{border-bottom:2px solid var(--accent);padding-bottom:4px}
-.website .mast10 .hamb{order:-1}
 .website .base3,.website .base5{display:block}
 .website .base3 section,.website .base5 section{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-bottom:12px}
 .website .base5 h3{width:100%}
@@ -42,16 +36,6 @@
 .website .tile strong{flex-wrap:wrap}
 }
 @media(min-width:981px){
-.website .mast2 .wordmark{order:1}.website .mast2 nav{display:contents}.mast2 .drop,.mast2 nav>a:nth-child(-n+3){order:0}.mast2 nav>a,.mast2 .btn{order:2}
-.website .mast3{width:94%;top:12px;margin:12px auto 24px;border-radius:60px;padding-inline:3%;box-shadow:0 12px 30px #351d1020}
-.website .mast4,.website .mast6,.website .mast9{flex-wrap:wrap;row-gap:10px}
-.mast4 .mastbar{width:100%;text-align:right;border-bottom:1px solid var(--line);padding-bottom:12px}
-.website .mast5{justify-content:start;gap:3vw}.mast5 .navcta{margin-left:auto}
-.website .mast6 nav{width:100%;order:3;justify-content:center;border-top:1px solid var(--line);padding-top:9px}
-.website .mast7{padding-inline:3%;gap:14px}.mast7 .wordmark{font-size:24px}.mast7 .manage{margin-left:auto}.website .mast7 nav{gap:15px}
-.website .mast8{padding:0 4% 0 0}.mast8 .wordmark{box-sizing:content-box;padding:24px 2vw;background:var(--tint)}
-.website .mast9 nav{display:contents}.mast9 .drop{display:contents}.mast9 .drop button{display:none}.website .mast9 .subnav{position:static;display:flex;box-shadow:none;background:none;width:100%;order:2;justify-content:center;padding:0}
-.website .mast10 .wordmark{order:3}.mast10 .navcta{order:-1}
 .website .hero2,.website .hero5,.website .hero8,.website .hero11,.website .hero14,.website .hero17,.website .hero20{padding-block:4%;min-height:620px}
 .website .hero2 .panorama,.website .hero5 .panorama,.website .hero8 .panorama,.website .hero11 .panorama,.website .hero14 .panorama,.website .hero17 .panorama,.website .hero20 .panorama{width:48%;left:auto;object-position:90%;border-radius:0}
 .website .hero:is(.hero2,.hero5,.hero8,.hero11,.hero14,.hero17,.hero20):after{display:none}

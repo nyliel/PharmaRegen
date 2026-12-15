@@ -1,0 +1,45 @@
+@font-face{
+  font-family:"Google Sans Flex";font-style:normal;font-weight:1 1000;font-display:swap;
+  src:url('@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2') format('woff2');
+}
+.horizon{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;background:#fff;color:#fff;
+  height:100vh;height:100svh;min-height:340px;padding-top:8svh;
+  --settle:cubic-bezier(.32,.08,.18,1);
+}
+.champagne{
+  position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse var(--arc,95%) 96% at 50% 106%,
+    #af9075,#916e52 24%,#89654a 36%,#8a664b 42%,#916e52 47%,
+    #ae8b6d 57%,#d8bea0 69%,#f0dfcd 79%,#fcf8f4 93%,white);
+}
+@media(max-aspect-ratio:1/1){
+  .champagne{--arc:114svh}
+}
+.champagne::before{mask-image:linear-gradient(transparent 5%,black 53%)}
+.horizon svg{width:clamp(94px,min(13vw,15svh),146px);height:auto;overflow:visible}
+.horizon path{transform-box:fill-box;transform-origin:center}
+.horizon span{
+  margin-top:clamp(9px,1.35svh,16px);
+  font:500 clamp(20px,min(2vw,3svh),30px)/1.15 "Google Sans Flex",var(--sans);
+  letter-spacing:-.022em;
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-assembly] .champagne{animation:pr-rise 1200ms cubic-bezier(.2,.54,.18,1) backwards}
+  [data-assembly] .leaf-upper{animation:pr-upper 850ms var(--settle) 600ms backwards}
+  [data-assembly] .leaf-middle{animation:pr-middle 740ms var(--settle) 735ms backwards}
+  [data-assembly] .leaf-lower{animation:pr-lower 840ms var(--settle) 660ms backwards}
+  [data-assembly] .horizon span{animation:pr-name 500ms cubic-bezier(.22,.68,.22,1) 1400ms backwards}
+  [data-assembly] .website:has(.horizon) .pr-mast{animation:pr-arrive 500ms cubic-bezier(.32,.08,.18,1) 1600ms backwards}
+}
+@keyframes pr-rise{from{opacity:0;transform:translateY(100%)}}
+@keyframes pr-upper{from{opacity:0;transform:translate(-45%,-42%) rotate(-11deg)}}
+@keyframes pr-lower{from{opacity:0;transform:translate(45%,42%) rotate(11deg)}}
+@keyframes pr-middle{from{opacity:0;transform:scale(.84)}}
+@keyframes pr-name{from{opacity:0;transform:translateY(8px)}}
+@keyframes pr-arrive{from{opacity:0;transform:translateY(-8px)}}
+@media(forced-colors:active){
+  .horizon svg{fill:CanvasText}
+  .champagne{display:none}
+}

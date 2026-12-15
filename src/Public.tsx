@@ -1,5 +1,6 @@
 import {useEffect,useState,lazy,Suspense,type ReactNode} from 'react'
-import {ArrowUpRight,ArrowRight,ArrowLeft,ChevronDown,Menu,X,Plus,ChevronRight} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,ArrowLeft,Plus,ChevronRight} from 'lucide-react'
+import {Header} from './Header'
 import {Brand as Identity} from './brand'
 import {guides,money,pages,photo,type Data,type Layout,type Service} from './catalog'
 import {treatments} from './science/data'
@@ -15,24 +16,7 @@ function Wordmark(){
  const ready=useClient(),fallback=<img src="/identity/P001/logo.svg" alt="PharmaRegen"/>
  return <a className="wordmark" href="/" aria-label="PharmaRegen home">{ready?<Identity/>:fallback}</a>
 }
-const nav=[['/treatments','Treatments'],['/science','Our science'],['/pricing','Pricing'],['/about','About us'],['/journal','Journal'],['/contact','Contact']]
 const departments=[['/hair','Hair & scalp'],['/skin','Skin & face']]
-export function Header({v=1}:{v?:number}){
- const [open,set]=useState(''),mobile=open==='menu'
- useEffect(()=>{function close(e:KeyboardEvent){if(e.key==='Escape')set('')}
- document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[])
- return <header className={'mast mast'+v} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))set('')}}>
- {v===4&&<a className="mastbar" href="/manage">Manage an existing appointment <ArrowRight/></a>}
- <Wordmark/>
- <nav aria-label="Main" className={mobile?'shown':''}>{nav.map(([url,text],i)=>
- i?<a key={url} href={url}>{text}</a>:<div key={url} className="drop"><button aria-expanded={mobile||open==='treat'} onClick={()=>set(open?'':'treat')}>{text} <ChevronDown size={14}/></button>
- {(open||v===9)&&<div className="subnav">{[[url,'All treatments'],...departments,['/compare','Compare treatments']].map(([u,t])=><a key={u} href={u}>{t}</a>)}</div>}</div>)}
- {mobile&&<a href="/manage">Manage booking</a>}</nav>
- {v===7&&<a className="manage" href="/manage">Manage</a>}
- <a className="btn navcta" href="/booking"><span>Book<span className="wide"> appointment</span></span><ArrowUpRight/></a>
- <button className="hamb" aria-label={mobile?'Close menu':'Open menu'} aria-expanded={mobile} onClick={()=>set(mobile?'':'menu')}>{mobile?<X/>:<Menu/>}</button>
- </header>
-}
 export function Footer({v=1}:{v?:number}){
  const sets=[['Explore',...departments.map(x=>x[0]),'/compare','/pricing','/science','/journal'],['Your visit','/booking','/manage','/preparation','/aftercare','/faq'],['The clinic','/about','/practitioners','/contact','/privacy','/cookies','/terms','/accessibility']]
  const names:Record<string,string>={...pages,'/booking':'Book appointment','/manage':'Manage booking','/terms':'Terms','/pricing':'Pricing','/science':'Our science','/faq':'FAQs','/practitioners':'Practitioners'}
@@ -41,6 +25,18 @@ export function Footer({v=1}:{v?:number}){
  {sets.map(([label,...urls])=><section key={label}><h3>{label}</h3>{urls.map(url=><a key={url} href={url}>{names[url]}</a>)}</section>)}
  <small>© PharmaRegen 2026 <a href="#top">Back to top ↑</a></small>
  </footer>
+}
+function Horizon(){
+ // P016's compound path split at its three movetos, in source order.
+ return <div className="horizon">
+  <div className="champagne"/>
+  <svg viewBox="0 0 100 100" aria-hidden="true" fill="#FFFFFF">
+   <path className="leaf-upper" d="M48 6Q6 37 26 66Q22 48 48 26Q70 13 48 6"/>
+   <path className="leaf-lower" d="M51 94Q93 63 73 34Q77 52 51 74Q29 87 51 94"/>
+   <path className="leaf-middle" d="M61 25Q26 53 39 76Q73 48 61 25"/>
+  </svg>
+  <span>PharmaRegen</span>
+ </div>
 }
 function Hero({variant}:{variant:number}){
  const slides=[
@@ -118,7 +114,7 @@ function Home({data,layout:l}:{data:Data;layout:Layout}){
  reading:<Journal/>,quick:<div className="quick">{[['/compare','Compare treatments'],['/pricing','Check prices'],['/booking','Find a time']].map(([a,b])=><a href={a} key={a}>{b}<ChevronRight/></a>)}</div>}
  const sequence=['areas','intro','lesson','journey','pricing','faq']
  const first=['areas','intro','quick','picks','areas','lesson','journey','pricing','reading','quick','intro','areas','faq','lesson','picks','journey','reading','pricing','quick','lesson'][l.Home-1]
- return <div className={'home home'+l.Home}><Hero variant={l.Home}/>{[first,...sequence.filter(k=>k!==first)].map(key=><section className={'block '+key} key={key}>{sections[key]}</section>)}<CTA/></div>
+ return <div className={'home home'+l.Home}>{l.Home===1&&<Horizon/>}<Hero variant={l.Home}/>{[first,...sequence.filter(k=>k!==first)].map(key=><section className={'block '+key} key={key}>{sections[key]}</section>)}<CTA/></div>
 }
 function Offering({s}:{s:Service}){
  return <div className="offer"><h3>{s.enabled?'Choose an appointment':'For information'}</h3>
@@ -187,7 +183,7 @@ function Inside({path,data,l}:{path:string;data:Data;l:Layout}){
  case '/preparation':body=<><p>Check your appointment type and bring a list of medicines, allergies and recent procedures. Ask your practitioner for preparation instructions specific to the product and your skin or scalp. Keep taking prescribed medicines unless your prescriber advises otherwise.</p><p>Tell the clinic if you feel unwell or notice irritation where you expect treatment. Ask about recovery time before making plans.</p></>;break
  case '/aftercare':body=<><p>Follow the written plan from your practitioner. Check when you can wash the area, resume skin products or exercise, and who to contact out of hours.</p><p>If symptoms worsen, seek medical advice promptly. For urgent medical help in England use <a href="https://111.nhs.uk/">NHS 111</a>. For a life-threatening emergency call <a href="https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/">999</a>.</p><div className="questions">{services.map(x=><details key={x.id}><summary>{x.name}<Plus/></summary><p>{treatments[x.id].recovery}</p></details>)}</div></>;break
  case '/privacy':body=<><p>This local demonstration accepts fictional information only. Appointment details and contact information stay in the local database for scheduling and administration. Authorised staff can view them. Only export records to approved, secure storage. A private booking code may stay in your browser tab. Close the private view after use. No advertising or analytics services are connected.</p><p>{s.privacy||'Before opening to patients the clinic must publish its controller details, processing purposes, legal bases, retention periods, rights and complaints process.'}</p></>;break
- case '/cookies':body=<p>The staff area uses a session cookie for authentication. This tab holds your treatment choice as you start a booking. During and after confirmation it can store a private access code to recover or manage your visit. Use Close private view when you finish, particularly on a shared device. The owner studios store design preferences in this browser. Clear site data to remove saved preferences. There are no advertising cookies in this preview.</p>;break
+ case '/cookies':body=<p>The staff area uses a session cookie for authentication. This tab remembers whether the homepage entrance has played. It holds your treatment choice as you start a booking. During and after confirmation it can store a private access code to recover or manage your visit. Use Close private view when you finish, particularly on a shared device. The owner studios store design preferences in this browser. Clear site data to remove saved preferences. There are no advertising cookies in this preview.</p>;break
  case '/terms':body=<p>{s.terms||'This demonstration makes no real reservation or payment. For a simulated change or cancellation use the private code before the deadline shown at booking. A real appointment would require a suitability assessment and a separate consent discussion.'}</p>;break
  case '/accessibility':body=<><p>Use Tab to move between controls and Enter or Space to activate buttons. Your device’s reduced motion preference limits animation. Treatment guides include written explanations alongside the drawings.</p><a href="/contact">Request another format</a></>;break
  default:body=guide?<section className="reading"><img alt="" src={photo(guide[2])}/><h2>{guide[3]}</h2><p>{guide[4]}</p><h2>{guide[5]}</h2><p>{guide[6]}</p>{services.some(s=>s.id===guide[2])&&<a href={'/treatments/'+guide[2]}>Treatment guide and references</a>} · <a href="/compare">Compare options</a></section>:<p>This address may have changed. <a href="/">Go to the homepage</a></p>
@@ -195,7 +191,7 @@ function Inside({path,data,l}:{path:string;data:Data;l:Layout}){
  return <><h1>{pages[path]||'Page unavailable'}</h1>{body}</>
 }
 export default function Public({path,data,layout:l,children}:{path:string;data:Data;layout:Layout;children?:ReactNode}){
- return <div className="website" id="top"><a href="#main" className="skip">Skip to content</a><Header v={l.Navigation}/>
+ return <div className="website" id="top"><a href="#main" className="skip">Skip to content</a><Header v={l.Navigation} path={path}/>
  <main id="main">{children||(path==='/'?<Home data={data} layout={l}/>:<div className="inset"><Inside path={path} data={data} l={l}/></div>)}</main>
  <Footer v={l.Footer}/></div>
 }

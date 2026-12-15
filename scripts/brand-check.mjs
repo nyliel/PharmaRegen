@@ -71,7 +71,11 @@ try{
       contrast.push((luminance(light)+.05)/(luminance(dark)+.05))
     }
    }
-   if(key==='Background'&&i!==20)assert.notEqual(await page.locator('.id-site').evaluate(e=>getComputedStyle(e).backgroundImage),'none')
+   if(key==='Background'){
+    const [base,grain]=await page.locator('.id-site').evaluate(e=>[getComputedStyle(e).backgroundImage,getComputedStyle(e,'::before').backgroundImage])
+    assert.equal(base!=='none',i!==0&&i!==20)
+    assert.equal(grain.includes('grain.png'),[0,1,9,12,18].includes(i))
+   }
   }
  }
  assert.ok(Math.min(...contrast)>=4.5)

@@ -30,7 +30,7 @@ async function boot(){
  const page=path==='/admin'?<Admin variant={config.Dashboard}/>:path==='/studio/science'?<Science/>:['/studio/brand','/studio/logos'].includes(path)?<Identity/>:['/portal','/studio/website','/studio/animation'].includes(path)?<Studies data={data}/>:<Public path={path} data={data} layout={config}>{['/booking','/manage','/confirmation'].includes(path)?<Booking variant={config.Booking} confirmation={config.Confirmation}/>:null}</Public>
  const app=<Boundary><Suspense fallback={<p role="status" className="inset">Opening PharmaRegen…</p>}>{page}</Suspense></Boundary>
  // A personal layout selection can change the tree before hydration.
- if(root.hasChildNodes()&&Object.values(config).every(n=>n===1))hydrateRoot(root,<Boundary>{page}</Boundary>)
+ if(root.firstElementChild&&Object.values(config).every(n=>n===1))hydrateRoot(root,<Boundary>{page}</Boundary>)
  else createRoot(root).render(app)
 }
 boot().catch(()=>createRoot(root).render(<Failure/>))

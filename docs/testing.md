@@ -4,6 +4,14 @@ Private verification log for 15 December 2026. See the [security assessment](/re
 
 ## Final local run
 
+### Organic Assembly and navigation
+
+Chromium rendered the original P016 geometry at 1440, 820 and 390 CSS pixels. The three final paths concatenated exactly to the supplied SVG path. We inspected intermediate frames and measured 2.08 seconds from the first gradient animation event to completion of the navbar in a 390 px viewport. In the same tab, returning from Pricing showed the finished scene. With reduced motion or blocked session storage the mark and navbar were immediately visible. An early tap on Book appointment reached the treatment selector.
+
+The navbar contracted from 802 × 70 to 754 × 60 on desktop and 367 × 64 to 351 × 56 on mobile. The tint changed as the portrait passed behind it. After moving the page transition rule into the document head, a keyboard and touch walkthrough at 1440, 768 and 390 px completed without console errors. These are emulated viewports. Physical device and Safari checks remain outstanding.
+
+### Application checks
+
 Windows, Node 24.14, Chromium via Playwright, React production bundles, embedded PostgreSQL. **npm run build** completed type checking and both Vite builds. **npm test** exited 0 after all six suites. All customer inputs were fictional. Tests use separate databases and do not change the owner’s price list.
 
 | Area | Executed observation |

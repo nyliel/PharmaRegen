@@ -22,8 +22,8 @@ export const types=[
 const grain='url("/identity/grain.png")'
 const pearl='var(--tint)'
 export const textures=[
- ['Fine grain',grain],
- ['Champagne wash',grain+', linear-gradient(125deg, transparent 10%, '+pearl+', transparent)'],
+ ['Fine grain','none'],
+ ['Champagne wash','linear-gradient(125deg, transparent 10%, '+pearl+', transparent)'],
  ['Ripple','repeating-radial-gradient(ellipse at -30% 130%, transparent 0 27px, #87603920 28px, transparent 29px)'],
  ['Milk glass','linear-gradient(115deg, #fff2 30%,#fffa 31%, transparent 68%,#fff9 69%),linear-gradient(155deg,var(--tint),transparent)'],
  ['Satin fold','linear-gradient(152deg, transparent, #96744827 39%, #fffd 50%, #a8896933 58%, transparent 75%)'],
@@ -31,16 +31,16 @@ export const textures=[
  ['Linen','repeating-linear-gradient(17deg,#8763420c 0 1px, transparent 1px 4px),repeating-linear-gradient(107deg,#89674313 0 1px,transparent 1px 3px)'],
  ['Cells','url("/identity/cells.svg"),linear-gradient(144deg,transparent,var(--tint))'],
  ['Veins','url("/identity/veins.svg")'],
- ['Limestone',grain+', url("/identity/stone.svg")'],
+ ['Limestone','url("/identity/stone.svg")'],
  ['Halo','radial-gradient(ellipse at 70% 25%,white 15%,var(--tint) 70%,transparent)'],
  ['Moire','repeating-radial-gradient(circle at 70% 70%,#78533c14 1px,transparent 2px 8px),repeating-radial-gradient(circle at 80% 85%,#78533c12 1px,transparent 2px 8px)'],
- ['Dawn',grain+',linear-gradient(0deg,var(--tint),transparent 40%),radial-gradient(ellipse at bottom,#ffcd9c8f,transparent 70%)'],
+ ['Dawn','linear-gradient(0deg,var(--tint),transparent 40%),radial-gradient(ellipse at bottom,#ffcd9c8f,transparent 70%)'],
  ['Window light','repeating-linear-gradient(64deg,transparent 0 64px,#88603513 88px 110px,transparent 126px)'],
  ['Stream','url("/identity/flow.svg"),radial-gradient(ellipse at 90% 40%,var(--tint),transparent)'],
  ['Pearl clouds','radial-gradient(circle at 15% 12%, #ffe3d87d,transparent 49%),radial-gradient(ellipse at right, #c6d9e45c,transparent 58%),linear-gradient(22deg,var(--tint),white)'],
  ['Filaments','url("/identity/thread.svg")'],
  ['Gilded edge','linear-gradient(104deg,transparent 55%,#dda87055 59%,white 60%,#d1ad7744 62%,transparent 65%)'],
- ['Frost',grain+',radial-gradient(ellipse at 50% 150%,var(--tint) 48%,transparent 48.5%),linear-gradient(85deg,#efe6ed79,transparent)'],
+ ['Frost','radial-gradient(ellipse at 50% 150%,var(--tint) 48%,transparent 48.5%),linear-gradient(85deg,#efe6ed79,transparent)'],
  ['Etched lines','repeating-linear-gradient(55deg,transparent 0 11px,#6a402510 12px 13px,transparent 14px 24px)'],
  ['Plain','none']
 ]
@@ -66,7 +66,8 @@ export function tokens(config:Config){
  const [,bg,ink,muted,accent,line,tint]=palettes[config.palette]
  const [display,body]=types[config.type]
  return {bg,surface:'#ffffff',ink,muted,accent,line,tint,serif:'"'+display+' Variable",Georgia,serif',sans:'"'+body+' Variable",Arial,sans-serif',
-  texture:textures[config.texture][1],glass:['#fff','#ffffffce','#ffffffe8','#ffffffa6'][config.glass],
+  texture:textures[config.texture][1],grain:[0,1,9,12,18].includes(config.texture)?grain:'none',
+  glass:['#fff','#ffffffce','#ffffffe8','#ffffffa6'][config.glass],
   gradient:'linear-gradient(125deg,'+bg+','+tint+')',button:accent,'button-text':'#ffffff',focus:accent,
   error:'#982c37',success:'#215e43',warning:'#704718',info:'#375674'}
 }

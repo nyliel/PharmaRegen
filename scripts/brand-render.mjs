@@ -17,10 +17,4 @@ copyFileSync(root+'P001/icon.svg',root+'icon.svg')
 await sharp({create:{width:1500,height:Math.ceil(entries.length/5)*88,channels:3,background:'#fff'}}).composite(sheet).png().toFile(root+'sheet.png')
 assert.equal(entries.length,100)
 
-let seed=3
-const texture=Buffer.alloc(128*128*4)
-for(let i=0;i<texture.length;i+=4){
- seed=(seed*16807)%2147483647
- texture.set([77,52,30,seed%14],i)
-}
-await sharp(texture,{raw:{width:128,height:128,channels:4}}).png().toFile(root+'grain.png')
+await import('./film.mjs')
