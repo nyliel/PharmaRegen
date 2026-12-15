@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.clinic/
+.env*
+!.env.example
+*.log
+.qa/
+*.tsbuildinfo
+*.tmp
+
+dist-ssr/

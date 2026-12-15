@@ -1,0 +1,170 @@
+import assert from 'node:assert/strict'
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs'
+import {chromium,type Page} from 'playwright'
+import {AxeBuilder} from '@axe-core/playwright'
+import {routes,siteConfig,type Data} from '../src/catalog'
+process.env.CLINIC_TEST='1'
+process.env.PORT='4373'
+const {server}=await import('../index')
+const {closeDatabase}=await import('../server/db')
+const origin='http://127.0.0.1:4373'
+const b=await chromium.launch()
+const context=await b.newContext({reducedMotion:'reduce',baseURL:origin})
+const errors:string[]=[],links=new Set<string>(),issues=new Set<string>()
+const audit:string[]=[]
+const sizes=[360,820,1366]
+mkdirSync('.qa',{recursive:true})
+function track(p:Page){
+ p.setDefaultTimeout(6500)
+ p.on('pageerror',e=>errors.push(p.url()+' '+e.message.slice(0,140)))
+ p.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource'))errors.push(p.url()+' '+m.text().slice(0,120))})
+}
+async function inspect(p:Page,path:string,w:number){
+ await p.setViewportSize({width:w,height:860})
+ await p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame)})
+ const x=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+ if(x>1)issues.add(path+' '+w+' +'+x)
+}
+try{
+ const get=(p:string)=>context.request.get(origin+p)
+ const data=await (await get('/api/catalog')).json() as Data
+ assert.deepEqual(Object.fromEntries(data.services.map(s=>[s.id,s.prices])),{prp:{1:175,3:500,6:950},pn:{1:150},exosomes:{1:375},keravive:{1:300},skinpen:{1:180,3:525,6:1000},standard:{1:119},platinum:{1:179}})
+ assert.equal(data.services.find(s=>s.id==='exosomes')?.enabled,false)
+ const all=Object.keys(routes(data.services)),xml=await (await get('/sitemap.xml')).text()
+ for(const path of all)assert(xml.includes('4373'+path+'</loc>'),path)
+ assert.match(await (await get('/robots.txt')).text(),/Disallow: \//)
+ assert.equal((await get('/.clinic/access.txt')).status(),404)
+ assert.equal((await get('/not-a-route')).status(),404)
+ const p=await context.newPage();track(p)
+ const extra=['/booking','/confirmation','/manage','/admin','/portal','/studio/website','/studio/logos','/studio/science','/studio/animation','/studio/brand']
+ for(const path of [...all,...extra]){
+  const r=await p.goto(path)
+  assert.equal(r?.status(),200,path)
+  if(all.includes(path))assert.match(await r!.text(),/<h1[ >]/)
+  await p.locator('h1').first().waitFor({state:'attached'})
+  if(path.includes('/treatments/')||path==='/science'||path==='/')await p.locator('.sc-frame').first().waitFor()
+  for(const w of sizes)await inspect(p,path,w)
+  const paths=await p.locator('a[href]').evaluateAll(els=>els.map(a=>new URL((a as HTMLAnchorElement).href)).filter(u=>u.origin===location.origin).map(u=>u.pathname))
+  for(const link of paths)links.add(link)
+  if(['/','/pricing','/treatments','/compare','/treatments/prp','/booking','/admin','/studio/website','/portal','/science'].includes(path)){
+   const r=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
+   for(const v of r.violations)audit.push(path+' '+v.id+' '+v.nodes[0].html.slice(0,150)+' '+v.nodes[0].failureSummary)
+  }
+ }
+ console.log('pages',all.length,extra.length,'widths',sizes,'overflow',Array.from(issues),'axe',audit,'errors',errors.slice(0,4))
+ for(const path of links){
+  assert.equal((await get(path)).status(),200,path)
+ }
+ console.log('internal routes',links.size)
+ await p.goto('/')
+ await p.getByLabel('Next highlight').click()
+ await p.getByText('Caring for',{exact:false}).first().waitFor()
+ await p.setViewportSize({width:375,height:800})
+ await p.getByLabel('Open menu').click()
+ await p.getByText('All treatments',{exact:true}).first().click()
+ await p.waitForURL('**/treatments')
+ await p.getByLabel('Search treatments').fill('skinpen')
+ assert.equal(await p.locator('.tile').count(),1)
+ await p.goto('/pricing')
+ await p.getByRole('link',{name:/plasma.*3 sessions/i}).click()
+ await p.getByText('Choose a treatment').waitFor()
+ assert(p.url().endsWith('/booking'))
+ assert(await p.locator('input[type=radio]:checked').count()>0)
+ const press=(name:string)=>p.getByRole('button',{name,exact:true}).first().click()
+ await press('Continue')
+ await p.locator('.clinic-days button:enabled').nth(3).click()
+ await p.locator('.clinic-times button').nth(2).click()
+ await press('Continue')
+ await p.getByLabel('Full name').fill('Alex Example')
+ const email=p.getByLabel('Email address')
+ await email.fill('invalid')
+ await press('Continue')
+ assert(await email.evaluate(el=>!(el as HTMLInputElement).checkValidity()))
+ await email.fill('alex@example.com')
+ await press('Continue')
+ await p.locator('.clinic-check input').check()
+ const time=await p.locator('.clinic-enter strong').first().innerText()
+ await press('Confirm demo booking')
+ await p.waitForURL('**/confirmation')
+ await p.getByText('Reservation received').waitFor()
+ const receipt=await p.locator('.clinic-panel').innerText()
+ assert(receipt.includes('3 sessions · £500')&&receipt.includes(time.split(' · ').slice(1).join(' · ')))
+ const code=await p.getByLabel('Private code').inputValue()
+ const other=await b.newPage({baseURL:origin,reducedMotion:'reduce'})
+ await other.goto('/manage')
+ await other.getByText('Find your visit').waitFor()
+ await other.goto('/manage#'+code)
+ await other.getByText('Alex Example',{exact:false}).first().waitFor()
+ assert(other.url().endsWith('/manage'))
+ await other.getByRole('button',{name:'Reschedule',exact:true}).click()
+ await other.locator('.clinic-days button:enabled').nth(4).click()
+ await other.locator('.clinic-times button').nth(1).click()
+ await other.getByRole('button',{name:'Confirm new time'}).click()
+ await other.getByText('rescheduled',{exact:true}).waitFor()
+ other.once('dialog',d=>d.accept())
+ await other.getByRole('button',{name:'Cancel visit'}).click()
+ await other.getByText('cancelled',{exact:true}).waitFor()
+ await other.close()
+ console.log('Price selection, validation, accurate receipt and private management in a separate context passed')
+ await p.goto('/studio/website')
+ await p.getByRole('combobox',{name:'Concept'}).selectOption('4')
+ await p.getByLabel('Compare with').selectOption('2')
+ await p.getByRole('combobox',{name:'Screen'}).selectOption('390')
+ await p.getByRole('button',{name:'Favourite'}).click()
+ await p.getByRole('combobox',{name:'Rating'}).selectOption('4')
+ await p.getByLabel(/Feedback for/).fill('Review the scalp edit')
+ await p.getByText('Apply to preview',{exact:true}).click()
+ await p.locator('iframe').nth(1).contentFrame().locator('.hero2').waitFor()
+ const dl=p.waitForEvent('download')
+ await p.getByRole('button',{name:'Export decisions'}).click()
+ const out=JSON.parse(readFileSync(await (await dl).path(),'utf8'))
+ assert.equal(out.selection.layout.Home,4)
+ assert.equal(out.website['Home 4'].rating,4)
+ await p.goto('/');await p.locator('.hero4').waitFor()
+ await p.evaluate(()=>localStorage.clear())
+ let cursor=0
+ const samples=Object.keys(siteConfig).flatMap(part=>Array.from({length:part==='Home'?20:['About','Contact','Science','Confirmation'].includes(part)?5:10},(_,i)=>'/studio/website?sample='+part+'&v='+(i+1)))
+ await Promise.all(Array.from({length:3},async()=>{
+  const page=await context.newPage();track(page)
+  while(cursor<samples.length){
+   const sample=samples[cursor++]
+   await page.goto(sample)
+   await page.locator('#root > :not([role=status])').first().waitFor({state:'attached'})
+   if(sample.includes('Booking'))await page.locator('.clinic-layout').waitFor()
+   assert(!(await page.locator('body').innerText()).includes('couldn’t load this page'),sample)
+   for(const w of sizes)await inspect(page,sample,w)
+  }
+ }))
+ // Exercise owner defaults and an isolated price edit end to end. No edits touch the demonstration database.
+ await p.goto('/admin')
+ await p.getByLabel('Username').fill('owner')
+ await p.getByLabel('Password',{exact:true}).fill('test-password-example')
+ const click=(name:string)=>p.getByRole('button',{name,exact:true}).first().click()
+ await click('Sign in')
+ await click('Website')
+ const saveEdit=async()=>{
+  await p.locator('.clinic-main .clinic-check input').last().check()
+  const response=p.waitForResponse(r=>r.url().endsWith('/api/config'))
+  await click('Save changes')
+  assert.equal((await response).status(),200)
+  await p.getByText('Saved to the private preview. Existing reservations are unchanged.').waitFor()
+ }
+ await p.getByLabel('Studio brand selection (JSON)').fill(JSON.stringify({...out.selection,texture:20}))
+ await saveEdit()
+ await click('Treatments')
+ await p.getByLabel('Single session (£)').fill('176')
+ await saveEdit()
+ await click('Sign out')
+ await p.goto('/')
+ await p.locator('.hero4').waitFor()
+ assert.equal(await p.evaluate(()=>document.documentElement.style.getPropertyValue('--texture')),'none')
+ await p.goto('/pricing')
+ await p.getByText('£176',{exact:true}).first().waitFor()
+ await p.goto('/booking')
+ await p.getByText('£176',{exact:true}).first().waitFor()
+ console.log('Verified owner layout and price propagation')
+ const result={pages:all.length,other:extra.length,links:links.size,samples:samples.length,overflow:[...issues],errors:[...new Set(errors)],audit}
+ console.log(result)
+ writeFileSync('.qa/report.json',JSON.stringify(result,null,2))
+ assert.deepEqual(result.overflow,[]);assert.deepEqual(result.errors,[]);assert.deepEqual(result.audit,[])
+}finally{await b.close();server.close();await closeDatabase()}

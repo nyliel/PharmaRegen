@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "P001",
+    "name": "Frond",
+    "family": "PR initials",
+    "idea": "A leaf sits inside the P. Its stem bends back to form the leg of an R.",
+    "scores": [
+      8,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9
+    ],
+    "width": 574,
+    "rank": 1
+  },
+  {
+    "id": "P002",
+    "name": "Atelier",
+    "family": "PR initials",
+    "idea": "Two open bowls share a horizontal stroke.",
+    "scores": [
+      8,
+      6,
+      8,
+      7,
+      7,
+      9,
+      8
+    ],
+    "width": 574,
+    "rank": 39
+  },
+  {
+    "id": "P003",
+    "name": "Cameo",
+    "family": "PR initials",
+    "idea": "A coin edge frames one stem read two ways.",
+    "scores": [
+      7,
+      5,
+      7,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 82
+  },
+  {
+    "id": "P004",
+    "name": "Diptych",
+    "family": "PR initials",
+    "idea": "A narrow slit separates the two counters. Broad strokes survive low resolution.",
+    "scores": [
+      8,
+      7,
+      9,
+      9,
+      8,
+      8,
+      8
+    ],
+    "width": 558,
+    "rank": 3
+  },
+  {
+    "id": "P005",
+    "name": "Ribbon",
+    "family": "PR initials",
+    "idea": "A single loop joins the initials like a pen signature.",
+    "scores": [
+      8,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 87
+  },
+  {
+    "id": "P006",
+    "name": "Spires",
+    "family": "PR initials",
+    "idea": "Two peaked counters echo an architectural section.",
+    "scores": [
+      7,
+      7,
+      8,
+      8,
+      7,
+      8,
+      7
+    ],
+    "width": 574,
+    "rank": 48
+  },
+  {
+    "id": "P007",
+    "name": "Tandem",
+    "family": "PR initials",
+    "idea": "Descending cap heights make a small step between the initials.",
+    "scores": [
+      7,
+      6,
+      7,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 74
+  },
+  {
+    "id": "P008",
+    "name": "Pin",
+    "family": "PR initials",
+    "idea": "A point at the heart of the counter draws the eye.",
+    "scores": [
+      8,
+      6,
+      7,
+      8,
+      8,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 54
+  },
+  {
+    "id": "P009",
+    "name": "Arcade",
+    "family": "PR initials",
+    "idea": "The central pillar of an arcade supports both letters.",
+    "scores": [
+      7,
+      6,
+      6,
+      6,
+      7,
+      6,
+      6
+    ],
+    "width": 574,
+    "rank": 97
+  },
+  {
+    "id": "P010",
+    "name": "Ligature",
+    "family": "PR initials",
+    "idea": "A fine R passes through a heavy P.",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 20
+  },
+  {
+    "id": "P011",
+    "name": "Tide",
+    "family": "Renewal",
+    "idea": "Three waves suggest successive cycles of change.",
+    "scores": [
+      7,
+      7,
+      8,
+      8,
+      7,
+      8,
+      7
+    ],
+    "width": 574,
+    "rank": 49
+  },
+  {
+    "id": "P012",
+    "name": "Eddy",
+    "family": "Renewal",
+    "idea": "Three tapered crescents sweep around an open centre.",
+    "scores": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 8
+  },
+  {
+    "id": "P013",
+    "name": "Orbit",
+    "family": "Renewal",
+    "idea": "An outward spiral opens into a loose circle.",
+    "scores": [
+      7,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 83
+  },
+  {
+    "id": "P014",
+    "name": "Confluence",
+    "family": "Renewal",
+    "idea": "Two currents converge above a solitary drop.",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      8,
+      7,
+      8
+    ],
+    "width": 574,
+    "rank": 21
+  },
+  {
+    "id": "P015",
+    "name": "Afterglow",
+    "family": "Renewal",
+    "idea": "Twisting rays turn the centre into a small sun.",
+    "scores": [
+      7,
+      5,
+      7,
+      6,
+      8,
+      6,
+      7
+    ],
+    "width": 574,
+    "rank": 95
+  },
+  {
+    "id": "P016",
+    "name": "Turning leaf",
+    "family": "Renewal",
+    "idea": "A leaf twists between two offset arcs. The open cuts help retain its shape in print.",
+    "scores": [
+      9,
+      8,
+      8,
+      8,
+      9,
+      8,
+      9
+    ],
+    "width": 574,
+    "rank": 2
+  },
+  {
+    "id": "P017",
+    "name": "Refraction",
+    "family": "Renewal",
+    "idea": "A folded triangle opens on one side.",
+    "scores": [
+      7,
+      6,
+      6,
+      7,
+      7,
+      8,
+      7
+    ],
+    "width": 574,
+    "rank": 84
+  },
+  {
+    "id": "P018",
+    "name": "Rise",
+    "family": "Renewal",
+    "idea": "A central crest rises from a level line.",
+    "scores": [
+      7,
+      7,
+      8,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 55
+  },
+  {
+    "id": "P019",
+    "name": "Unfurl",
+    "family": "Renewal",
+    "idea": "Three open petals share a pivot.",
+    "scores": [
+      8,
+      8,
+      7,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 22
+  },
+  {
+    "id": "P020",
+    "name": "Horizon",
+    "family": "Renewal",
+    "idea": "A half sun hovers above two rules.",
+    "scores": [
+      6,
+      7,
+      8,
+      8,
+      7,
+      8,
+      7
+    ],
+    "width": 574,
+    "rank": 56
+  },
+  {
+    "id": "P021",
+    "name": "Root",
+    "family": "Follicles",
+    "idea": "The line swells into a bulb, with a small curl inside.",
+    "scores": [
+      8,
+      8,
+      8,
+      8,
+      9,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 4
+  },
+  {
+    "id": "P022",
+    "name": "Crown",
+    "family": "Follicles",
+    "idea": "Several fine shafts fan out from one bulb.",
+    "scores": [
+      7,
+      8,
+      6,
+      6,
+      7,
+      6,
+      7
+    ],
+    "width": 574,
+    "rank": 88
+  },
+  {
+    "id": "P023",
+    "name": "Strand",
+    "family": "Follicles",
+    "idea": "Long hairline arcs turn around a dark seed.",
+    "scores": [
+      8,
+      8,
+      8,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 13
+  },
+  {
+    "id": "P024",
+    "name": "Silhouette",
+    "family": "Follicles",
+    "idea": "A swept strand meets the outline of a face.",
+    "scores": [
+      9,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 9
+  },
+  {
+    "id": "P025",
+    "name": "Scalp",
+    "family": "Follicles",
+    "idea": "A cutaway places the root just below a horizontal surface.",
+    "scores": [
+      7,
+      6,
+      7,
+      7,
+      7,
+      8,
+      7
+    ],
+    "width": 574,
+    "rank": 75
+  },
+  {
+    "id": "P026",
+    "name": "Comb",
+    "family": "Follicles",
+    "idea": "A trio of sweeping strokes follows the direction of hair.",
+    "scores": [
+      7,
+      6,
+      8,
+      7,
+      7,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 76
+  },
+  {
+    "id": "P027",
+    "name": "Thread",
+    "family": "Follicles",
+    "idea": "An S-shaped fold runs into a loose knot.",
+    "scores": [
+      8,
+      6,
+      6,
+      7,
+      7,
+      8,
+      7
+    ],
+    "width": 574,
+    "rank": 77
+  },
+  {
+    "id": "P028",
+    "name": "Waterline",
+    "family": "Follicles",
+    "idea": "A teardrop contains a single curved filament.",
+    "scores": [
+      8,
+      6,
+      7,
+      7,
+      8,
+      8,
+      7
+    ],
+    "width": 574,
+    "rank": 57
+  },
+  {
+    "id": "P029",
+    "name": "Fan",
+    "family": "Follicles",
+    "idea": "Fine shafts radiate from one point.",
+    "scores": [
+      7,
+      7,
+      7,
+      7,
+      8,
+      6,
+      7
+    ],
+    "width": 574,
+    "rank": 78
+  },
+  {
+    "id": "P030",
+    "name": "Cradle",
+    "family": "Follicles",
+    "idea": "A U-shaped vessel supports the root.",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      9,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 10
+  },
+  {
+    "id": "P031",
+    "name": "Vesicle",
+    "family": "Cells",
+    "idea": "A large membrane encloses three different particles.",
+    "scores": [
+      7,
+      5,
+      8,
+      8,
+      7,
+      8,
+      7
+    ],
+    "width": 550,
+    "rank": 67
+  },
+  {
+    "id": "P032",
+    "name": "Cleavage",
+    "family": "Cells",
+    "idea": "A pinched outline surrounds paired nuclei.",
+    "scores": [
+      8,
+      6,
+      8,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 40
+  },
+  {
+    "id": "P033",
+    "name": "Hexose",
+    "family": "Cells",
+    "idea": "Three junctions stand out in an open molecular sketch.",
+    "scores": [
+      7,
+      6,
+      7,
+      8,
+      6,
+      7,
+      7
+    ],
+    "width": 557,
+    "rank": 85
+  },
+  {
+    "id": "P034",
+    "name": "Synapse",
+    "family": "Cells",
+    "idea": "Two curled terminals and their satellites leave a diagonal channel.",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      9,
+      8,
+      9
+    ],
+    "width": 564,
+    "rank": 5
+  },
+  {
+    "id": "P035",
+    "name": "Colony",
+    "family": "Cells",
+    "idea": "A group of neighbouring cells shows small shifts in scale.",
+    "scores": [
+      6,
+      6,
+      6,
+      7,
+      6,
+      6,
+      6
+    ],
+    "width": 574,
+    "rank": 99
+  },
+  {
+    "id": "P036",
+    "name": "Helix",
+    "family": "Cells",
+    "idea": "Parallel rungs follow a twist between two strands.",
+    "scores": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7,
+      6
+    ],
+    "width": 589,
+    "rank": 98
+  },
+  {
+    "id": "P037",
+    "name": "Nucleus",
+    "family": "Cells",
+    "idea": "An off-centre opening shifts the weight to the outside.",
+    "scores": [
+      7,
+      7,
+      8,
+      8,
+      8,
+      7,
+      8
+    ],
+    "width": 564,
+    "rank": 41
+  },
+  {
+    "id": "P038",
+    "name": "Bonds",
+    "family": "Cells",
+    "idea": "Four branches connect to a single dense centre.",
+    "scores": [
+      7,
+      6,
+      7,
+      7,
+      6,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 89
+  },
+  {
+    "id": "P039",
+    "name": "Ellipses",
+    "family": "Cells",
+    "idea": "Three crossing ellipses make a familiar laboratory symbol.",
+    "scores": [
+      6,
+      8,
+      6,
+      7,
+      7,
+      6,
+      7
+    ],
+    "width": 574,
+    "rank": 90
+  },
+  {
+    "id": "P040",
+    "name": "Lumen",
+    "family": "Cells",
+    "idea": "A curled membrane shelters a dot, with an outer ring left open.",
+    "scores": [
+      8,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 547,
+    "rank": 42
+  },
+  {
+    "id": "P041",
+    "name": "Cotyledon",
+    "family": "Botanical",
+    "idea": "Two leaves point in different directions as the stem unfolds.",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      8,
+      7,
+      8
+    ],
+    "width": 574,
+    "rank": 23
+  },
+  {
+    "id": "P042",
+    "name": "Calyx",
+    "family": "Botanical",
+    "idea": "The central petal stands clear of two lower leaves.",
+    "scores": [
+      8,
+      8,
+      8,
+      8,
+      9,
+      8,
+      8
+    ],
+    "width": 567,
+    "rank": 6
+  },
+  {
+    "id": "P043",
+    "name": "Fern",
+    "family": "Botanical",
+    "idea": "An asymmetric spray crosses the diagonal.",
+    "scores": [
+      7,
+      6,
+      8,
+      7,
+      7,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 79
+  },
+  {
+    "id": "P044",
+    "name": "Samara",
+    "family": "Botanical",
+    "idea": "Two winged seeds sit together like strokes of a broad nib.",
+    "scores": [
+      8,
+      8,
+      9,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 564,
+    "rank": 7
+  },
+  {
+    "id": "P045",
+    "name": "Anemone",
+    "family": "Botanical",
+    "idea": "Five rounded petals surround a small disc.",
+    "scores": [
+      6,
+      6,
+      7,
+      7,
+      8,
+      6,
+      6
+    ],
+    "width": 574,
+    "rank": 96
+  },
+  {
+    "id": "P046",
+    "name": "Reed",
+    "family": "Botanical",
+    "idea": "A dark bud tops a fine, tall stem.",
+    "scores": [
+      8,
+      6,
+      7,
+      8,
+      8,
+      7,
+      8
+    ],
+    "width": 574,
+    "rank": 50
+  },
+  {
+    "id": "P047",
+    "name": "Olive",
+    "family": "Botanical",
+    "idea": "A curved slit defines the vein of one broad leaf.",
+    "scores": [
+      7,
+      7,
+      8,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 577,
+    "rank": 58
+  },
+  {
+    "id": "P048",
+    "name": "Orchid",
+    "family": "Botanical",
+    "idea": "A circular throat sits above a pair of small folded petals.",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 574,
+    "rank": 14
+  },
+  {
+    "id": "P049",
+    "name": "Bract",
+    "family": "Botanical",
+    "idea": "A ring of narrow leaves opens like a rosette.",
+    "scores": [
+      7,
+      6,
+      7,
+      6,
+      7,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 91
+  },
+  {
+    "id": "P050",
+    "name": "Grove",
+    "family": "Botanical",
+    "idea": "Three measured stems form a tiny garden.",
+    "scores": [
+      7,
+      7,
+      8,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 574,
+    "rank": 59
+  },
+  {
+    "id": "P051",
+    "name": "Measure",
+    "family": "Clinical",
+    "idea": "Graduations above a dot suggest careful measurement.",
+    "scores": [
+      8,
+      6,
+      8,
+      7,
+      9,
+      8,
+      8
+    ],
+    "width": 563,
+    "rank": 24
+  },
+  {
+    "id": "P052",
+    "name": "Focus",
+    "family": "Clinical",
+    "idea": "Four open corners frame a circle.",
+    "scores": [
+      6,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 563,
+    "rank": 43
+  },
+  {
+    "id": "P053",
+    "name": "Calibration",
+    "family": "Clinical",
+    "idea": "Descending steps meet three upright marks.",
+    "scores": [
+      7,
+      8,
+      8,
+      8,
+      8,
+      7,
+      8
+    ],
+    "width": 563,
+    "rank": 25
+  },
+  {
+    "id": "P054",
+    "name": "Volume",
+    "family": "Clinical",
+    "idea": "A suspended drop sits just above the liquid in a vessel.",
+    "scores": [
+      8,
+      6,
+      8,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 563,
+    "rank": 44
+  },
+  {
+    "id": "P055",
+    "name": "Index",
+    "family": "Clinical",
+    "idea": "Open brackets separate a central dot from the wordmark.",
+    "scores": [
+      8,
+      6,
+      7,
+      7,
+      9,
+      8,
+      8
+    ],
+    "width": 563,
+    "rank": 45
+  },
+  {
+    "id": "P056",
+    "name": "Lamella",
+    "family": "Clinical",
+    "idea": "Three thin planes describe the layers of a surface.",
+    "scores": [
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 563,
+    "rank": 46
+  },
+  {
+    "id": "P057",
+    "name": "Level",
+    "family": "Clinical",
+    "idea": "A horizontal guide crosses two opposed ticks.",
+    "scores": [
+      7,
+      6,
+      8,
+      8,
+      7,
+      8,
+      7
+    ],
+    "width": 563,
+    "rank": 60
+  },
+  {
+    "id": "P058",
+    "name": "Prism",
+    "family": "Clinical",
+    "idea": "Two narrow profiles share a baseline.",
+    "scores": [
+      7,
+      6,
+      7,
+      7,
+      8,
+      8,
+      7
+    ],
+    "width": 563,
+    "rank": 68
+  },
+  {
+    "id": "P059",
+    "name": "Balance",
+    "family": "Clinical",
+    "idea": "A weight at either end creates an even balance.",
+    "scores": [
+      7,
+      5,
+      8,
+      8,
+      8,
+      8,
+      7
+    ],
+    "width": 563,
+    "rank": 61
+  },
+  {
+    "id": "P060",
+    "name": "Cuvette",
+    "family": "Clinical",
+    "idea": "A wave within a sample tube keeps the reference to the laboratory clear.",
+    "scores": [
+      8,
+      7,
+      7,
+      8,
+      9,
+      8,
+      8
+    ],
+    "width": 563,
+    "rank": 15
+  },
+  {
+    "id": "P061",
+    "name": "Oval",
+    "family": "Heritage",
+    "idea": "A narrow medallion carries a capital P.",
+    "scores": [
+      6,
+      6,
+      8,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 545,
+    "rank": 80
+  },
+  {
+    "id": "P062",
+    "name": "Keystone",
+    "family": "Heritage",
+    "idea": "A pointed arch frames the second initial.",
+    "scores": [
+      7,
+      7,
+      8,
+      7,
+      8,
+      8,
+      7
+    ],
+    "width": 545,
+    "rank": 51
+  },
+  {
+    "id": "P063",
+    "name": "Quill",
+    "family": "Heritage",
+    "idea": "A long cut crosses the serif at the foot of the P.",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 545,
+    "rank": 26
+  },
+  {
+    "id": "P064",
+    "name": "Limelight",
+    "family": "Heritage",
+    "idea": "A doubled corner hints at a bookplate.",
+    "scores": [
+      7,
+      6,
+      7,
+      6,
+      8,
+      6,
+      7
+    ],
+    "width": 545,
+    "rank": 92
+  },
+  {
+    "id": "P065",
+    "name": "Laurel",
+    "family": "Heritage",
+    "idea": "A small P sits between rising boughs.",
+    "scores": [
+      7,
+      5,
+      6,
+      6,
+      7,
+      6,
+      6
+    ],
+    "width": 545,
+    "rank": 100
+  },
+  {
+    "id": "P066",
+    "name": "Signet",
+    "family": "Heritage",
+    "idea": "A tapering shield supports a small serif R.",
+    "scores": [
+      8,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 545,
+    "rank": 27
+  },
+  {
+    "id": "P067",
+    "name": "Pillar",
+    "family": "Heritage",
+    "idea": "Two broad pillars sit between a cornice and a plinth.",
+    "scores": [
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 545,
+    "rank": 69
+  },
+  {
+    "id": "P068",
+    "name": "Lozenge",
+    "family": "Heritage",
+    "idea": "A rotated square holds the initial on its point.",
+    "scores": [
+      7,
+      5,
+      7,
+      6,
+      8,
+      7,
+      7
+    ],
+    "width": 545,
+    "rank": 93
+  },
+  {
+    "id": "P069",
+    "name": "Drape",
+    "family": "Heritage",
+    "idea": "An asymmetric flourish sweeps below the leg of the R.",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 545,
+    "rank": 28
+  },
+  {
+    "id": "P070",
+    "name": "Folio",
+    "family": "Heritage",
+    "idea": "The two initials sit on facing pages.",
+    "scores": [
+      7,
+      6,
+      8,
+      7,
+      7,
+      7,
+      7
+    ],
+    "width": 545,
+    "rank": 81
+  },
+  {
+    "id": "P071",
+    "name": "Open",
+    "family": "Modern",
+    "idea": "An open circle curls into a straight descender.",
+    "scores": [
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 529,
+    "rank": 29
+  },
+  {
+    "id": "P072",
+    "name": "Pause",
+    "family": "Modern",
+    "idea": "Parallel lines end with a full stop.",
+    "scores": [
+      6,
+      7,
+      9,
+      9,
+      8,
+      7,
+      7
+    ],
+    "width": 529,
+    "rank": 47
+  },
+  {
+    "id": "P073",
+    "name": "Shift",
+    "family": "Modern",
+    "idea": "Two shifted corners hold a short bar in the middle.",
+    "scores": [
+      8,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 529,
+    "rank": 30
+  },
+  {
+    "id": "P074",
+    "name": "Portal",
+    "family": "Modern",
+    "idea": "An arch folds back on itself.",
+    "scores": [
+      7,
+      6,
+      8,
+      8,
+      8,
+      7,
+      7
+    ],
+    "width": 529,
+    "rank": 62
+  },
+  {
+    "id": "P075",
+    "name": "Duet",
+    "family": "Modern",
+    "idea": "One square and three quadrants form an asymmetric tile.",
+    "scores": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 529,
+    "rank": 11
+  },
+  {
+    "id": "P076",
+    "name": "Flux",
+    "family": "Modern",
+    "idea": "A horizontal P extends over two separate strokes.",
+    "scores": [
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 529,
+    "rank": 16
+  },
+  {
+    "id": "P077",
+    "name": "Slide",
+    "family": "Modern",
+    "idea": "Three oblique bars create a regular rhythm.",
+    "scores": [
+      7,
+      7,
+      7,
+      8,
+      8,
+      7,
+      7
+    ],
+    "width": 529,
+    "rank": 63
+  },
+  {
+    "id": "P078",
+    "name": "Axis",
+    "family": "Modern",
+    "idea": "An angled stroke separates a filled disc from an open one.",
+    "scores": [
+      8,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 529,
+    "rank": 31
+  },
+  {
+    "id": "P079",
+    "name": "Fold",
+    "family": "Modern",
+    "idea": "A folded square gives the P a sharp diagonal.",
+    "scores": [
+      8,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 529,
+    "rank": 32
+  },
+  {
+    "id": "P080",
+    "name": "Gap",
+    "family": "Modern",
+    "idea": "Two arcs frame a stem and a freestanding point.",
+    "scores": [
+      8,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 529,
+    "rank": 33
+  },
+  {
+    "id": "P081",
+    "name": "Delta",
+    "family": "Geometry",
+    "idea": "A small triangle rests inside a larger one.",
+    "scores": [
+      7,
+      6,
+      8,
+      7,
+      8,
+      8,
+      7
+    ],
+    "width": 518,
+    "rank": 64
+  },
+  {
+    "id": "P082",
+    "name": "Lattice",
+    "family": "Geometry",
+    "idea": "Crossing strips hold a circular centre.",
+    "scores": [
+      7,
+      6,
+      6,
+      7,
+      7,
+      8,
+      7
+    ],
+    "width": 518,
+    "rank": 86
+  },
+  {
+    "id": "P083",
+    "name": "Facet",
+    "family": "Geometry",
+    "idea": "Four planes meet along the central vertical.",
+    "scores": [
+      8,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 518,
+    "rank": 34
+  },
+  {
+    "id": "P084",
+    "name": "Compass",
+    "family": "Geometry",
+    "idea": "Four unequal sides to each point give the compass a slight turn.",
+    "scores": [
+      7,
+      6,
+      8,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 518,
+    "rank": 70
+  },
+  {
+    "id": "P085",
+    "name": "Meridian",
+    "family": "Geometry",
+    "idea": "Two meridians meet at the poles.",
+    "scores": [
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      7
+    ],
+    "width": 518,
+    "rank": 52
+  },
+  {
+    "id": "P086",
+    "name": "Field",
+    "family": "Geometry",
+    "idea": "A circle crosses a square grid.",
+    "scores": [
+      7,
+      8,
+      7,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 518,
+    "rank": 65
+  },
+  {
+    "id": "P087",
+    "name": "Sail",
+    "family": "Geometry",
+    "idea": "Two sloping panels are separated by an open mast.",
+    "scores": [
+      8,
+      8,
+      8,
+      7,
+      9,
+      8,
+      8
+    ],
+    "width": 518,
+    "rank": 12
+  },
+  {
+    "id": "P088",
+    "name": "Lens",
+    "family": "Geometry",
+    "idea": "Two pointed lenses intersect at right angles.",
+    "scores": [
+      8,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 518,
+    "rank": 35
+  },
+  {
+    "id": "P089",
+    "name": "Tempo",
+    "family": "Geometry",
+    "idea": "A measured turn separates each pair of bars.",
+    "scores": [
+      7,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7
+    ],
+    "width": 518,
+    "rank": 94
+  },
+  {
+    "id": "P090",
+    "name": "Tessera",
+    "family": "Geometry",
+    "idea": "A diagonal strip sits between two solid triangles.",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 518,
+    "rank": 17
+  },
+  {
+    "id": "P091",
+    "name": "Pivot",
+    "family": "Wordmarks",
+    "idea": "A round stop sets a straight first half against a cursive second.",
+    "scores": [
+      7,
+      8,
+      8,
+      8,
+      8,
+      7,
+      8
+    ],
+    "width": 492,
+    "rank": 36
+  },
+  {
+    "id": "P092",
+    "name": "Stroke",
+    "family": "Wordmarks",
+    "idea": "A tall diagonal interrupts a line of tracked capitals.",
+    "scores": [
+      6,
+      7,
+      8,
+      8,
+      9,
+      8,
+      8
+    ],
+    "width": 416,
+    "rank": 37
+  },
+  {
+    "id": "P093",
+    "name": "Tail",
+    "family": "Wordmarks",
+    "idea": "A tapered underline finishes beneath the R.",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      8,
+      8,
+      8
+    ],
+    "width": 541,
+    "rank": 38
+  },
+  {
+    "id": "P094",
+    "name": "Dot",
+    "family": "Wordmarks",
+    "idea": "The weight changes halfway through a lower-case line with a firm full stop.",
+    "scores": [
+      6,
+      7,
+      8,
+      8,
+      7,
+      7,
+      7
+    ],
+    "width": 488,
+    "rank": 71
+  },
+  {
+    "id": "P095",
+    "name": "Stair",
+    "family": "Wordmarks",
+    "idea": "Two baselines meet in a step between the words.",
+    "scores": [
+      8,
+      7,
+      7,
+      6,
+      8,
+      7,
+      7
+    ],
+    "width": 470,
+    "rank": 72
+  },
+  {
+    "id": "P096",
+    "name": "Margin",
+    "family": "Wordmarks",
+    "idea": "Fine brackets enclose widely spaced capitals.",
+    "scores": [
+      7,
+      6,
+      8,
+      8,
+      8,
+      7,
+      7
+    ],
+    "width": 427,
+    "rank": 66
+  },
+  {
+    "id": "P097",
+    "name": "Index caps",
+    "family": "Wordmarks",
+    "idea": "Small capitals under a raised rule follow a taller serif.",
+    "scores": [
+      7,
+      7,
+      7,
+      8,
+      8,
+      7,
+      8
+    ],
+    "width": 444,
+    "rank": 53
+  },
+  {
+    "id": "P098",
+    "name": "Colophon",
+    "family": "Wordmarks",
+    "idea": "Hollow dots act as end stops.",
+    "scores": [
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      7
+    ],
+    "width": 519,
+    "rank": 73
+  },
+  {
+    "id": "P099",
+    "name": "Pediment",
+    "family": "Wordmarks",
+    "idea": "A very shallow roofline spans classical capitals.",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 494,
+    "rank": 18
+  },
+  {
+    "id": "P100",
+    "name": "Seam",
+    "family": "Wordmarks",
+    "idea": "A short crossbar marks the centre of a fine seam.",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "width": 493,
+    "rank": 19
+  }
+]

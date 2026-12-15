@@ -1,0 +1,14 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/lora';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/playfair-display';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/libre-franklin';
+
+.brand-editor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:13px;align-items:end;font:500 13px/1.45 var(--sans);color:var(--ink);text-align:left}
+.brand-editor label{display:grid;gap:5px}
+.brand-editor select,.brand-editor button{font:inherit;padding:10px 11px;border:1px solid var(--line);border-radius:10px;width:100%;color:var(--ink);background:var(--surface);min-height:42px;cursor:pointer}
+.brand-editor button:last-child{background:var(--accent);color:white}
+.brand-editor :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.brand-editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
