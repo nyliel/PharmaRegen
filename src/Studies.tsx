@@ -9,7 +9,7 @@ import Diagram from './science/Diagram'
 import SpotlightCard from './effects/SpotlightCard'
 import './studio.css'
 const concepts:Record<Group,string[]>={
- Home:['Champagne Horizon','Open letter','Concierge','Scalp edit','Serum diptych','Science first','Welcome arch','Price window','Hair journal','Command bar','Wide letter','Photo spine','Advice desk','Scalp atlas','Skin lookbook','Walkthrough','Magazine cover','Receipt','Directory','Research monograph'],
+ Home:['Champagne Bloom','Open letter','Concierge','Scalp edit','Serum diptych','Science first','Welcome arch','Price window','Hair journal','Command bar','Wide letter','Photo spine','Advice desk','Scalp atlas','Skin lookbook','Walkthrough','Magazine cover','Receipt','Directory','Research monograph'],
  Booking:['Guided split','Stacked review','Left receipt','Stage rail','Centred ritual','Appointment ribbon','Wide diary','Open ledger','Private suite','Index tabs'],
  Catalogue:['Gallery','Two columns','Compact rows','Department covers','Foldouts','Price index','Filter rail','Spotlight','Poster wall','Image list'],
  Treatment:['Illustrated guide','Mirror','Cover story','Reading room','Price first','Science first','Circle portrait','Open notes','Consultation rail','Letterhead'],
@@ -17,7 +17,7 @@ const concepts:Record<Group,string[]>={
  Contact:['Clinic desk','Address first','Centred card','Appointment first','Directory'],
  Dashboard:['Operations','Command strip','Right tools','Vertical figures','Report','Agenda first','Analysis first','Ledger','Inset workspace','Index'],
  Navigation:['Champagne lens','Smoked crystal','Frosted pearl','Slender','Satin','Clear edge','Wide arc','Espresso','Opaline','Soft bevel'],
- Footer:['Directory','Invitation','Sitemap','Editorial stack','Horizontal links','Mirror','Two shelves','Panel columns','Narrow inset','Postscript'],
+ Footer:['Cellular wave','Invitation','Sitemap','Editorial stack','Horizontal links','Mirror','Two shelves','Panel columns','Narrow inset','Postscript'],
  Cards:['Image led','Index rows','Feature split','Portrait','Price tag','Posters','Specimen','Rounded window','Text only','Caption first'],
  Confirmation:['Private receipt','Single column','Access first','Thank you card','Open file'],
  Science:['Guided plate','Filmstrip','Chapter index','Atlas','Reading trail']
@@ -72,7 +72,7 @@ function Sample({part,v,data}:{part:Group;v:number;data:Data}){
  const config=layout({...ownerConfig().layout,[part]:v}),s=data.services[0]
  if(part==='Booking')return <Booking variant={v}/>
  if(part==='Navigation')return <Public path="/" layout={config} data={data}/>
- if(part==='Footer')return <div className="website"><Footer v={v}/></div>
+ if(part==='Footer')return <div className="website"><Footer v={v} settings={data.settings}/></div>
  if(part==='Cards')return <div className="website inset"><div className={'tiles grid'+v}>{data.services.slice(0,3).map(x=><Card key={x.id} s={x} v={v}/>)}</div></div>
  if(part==='Science')return <div className="inset"><Diagram id="prp" variant={v}/></div>
  if(part==='Confirmation')return <div className="clinic-ui clinic-book"><div className="clinic-confirm" data-variant={v}><section className="clinic-panel"><div className="clinic-tick"><Check/></div><p className="clinic-kicker">Private demonstration</p><h1>Reservation received</h1><h2>{s?.name}</h2><p>Tuesday · 10.30 am</p><p>Example appointment · {s&&money(s.prices[1])}</p><a className="clinic-button" href="/manage">Manage visit</a></section><aside className="clinic-aside"><h2>Keep your link</h2><p>Save your private link somewhere safe. No email has been sent.</p></aside></div></div>

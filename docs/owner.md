@@ -4,11 +4,13 @@ Open the [presentation portal](/portal) on this computer. If it is offline, doub
 
 ## A five-minute walkthrough
 
-1. Open [the clinic](/). Use the arrows on the portrait to move between the two treatment families. Open [treatments](/treatments), search for SkinPen and compare it with a facial.
+1. Open [the clinic](/) in a fresh private window for the Organic Assembly entrance. Use the down arrow to reach the introduction. Explore Hair or Skin, switch the science panel between PRP and polynucleotides, then try the treatment finder. Open [treatments](/treatments), search for SkinPen and compare it with a facial.
 2. On the [PRP guide](/treatments/prp), step through the illustration and use the plus marker to enlarge a detail. Scroll to evidence, side effects and the published sources. Explain that practitioner approval is outstanding.
 3. Open [pricing](/pricing) and choose the £500 PRP course. The first reservation is for one visit. Pick a day at least three days ahead to demonstrate later changes. Use Alex Example and alex@example.com. Check the total and date before confirming. This creates a demonstration record and sends nothing.
 4. Keep the receipt private. Move the visit and show the updated time. Open [admin](/admin) in a second tab, using the generated login from .clinic/access.txt outside screen sharing. Open **Bookings**, find Alex and inspect the visit. The guide to [booking operations](/reports/operations) explains the calendar, working hours, package progression, security and backup.
-5. Show the [logo shortlist](/studio/logos). Compare Frond with Turning leaf and Diptych on signage. Keep the trade mark discussion separate from the drawing preference. Finish with the [Website Studio](/studio/website).
+5. Show the approved P016 Turning Leaf in the [logo collection](/studio/logos). Finish with Champagne Bloom in [Website Studio](/studio/website).
+
+The approved homepage, compact navigation and cellular footer use P016 directly. A saved alternative layout can change the composition in this browser. Use the first option in each section to return to the approved layout. Under **Admin → Website**, add confirmed contact details and, where applicable, the clinic’s Instagram and Facebook usernames. Leave unverified fields blank. Enter usernames without an @ or web address.
 
 ## Save or change a direction
 

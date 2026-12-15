@@ -36,6 +36,8 @@ try{
  const button=name=>page.getByRole('button',{name,exact:true}).first()
  await open('logos')
  assert.equal(await page.locator('article').count(),100)
+ assert.match(await page.locator('article').filter({has:button('In use')}).first().innerText(),/P016/)
+ await button('Use').click()
  await page.getByPlaceholder('P001 or Frond').fill('P016')
  await button('Compare').click()
  await button('Favourite').click()

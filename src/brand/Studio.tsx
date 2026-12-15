@@ -87,7 +87,7 @@ function Preview(){
  const [day,setDay]=useState(0)
  return <div className="id-lab"><aside>
    <h2>{palettes[config.palette][0]}</h2>
-   <div className="id-chips">{palettes[config.palette].slice(1).map(colour=><span title={colour} style={{backgroundColor:colour}} key={colour}/>)}</div>
+   <div className="id-chips">{palettes[config.palette].slice(1).map((colour,slot)=><span title={colour} style={{backgroundColor:colour}} key={slot}/>)}</div>
    <BrandControls/>
    <p>Your choices update the website in this browser. To share a combination, copy the settings into the admin website editor.</p>
    <details><summary>Design tokens</summary><dl>{Object.entries(tokens(config)).map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></details>
@@ -115,7 +115,7 @@ export default function Studio(){
  return <main className="id-app">
   <nav><a href="/portal">← Presentation</a><a href="/studio/logos" aria-current={logosPage?'page':undefined}>Logos</a><a href="/studio/brand" aria-current={!logosPage?'page':undefined}>Brand</a><a href="/studio/website">Website</a><button onClick={download}>Export decisions</button></nav>
   <h1>{logosPage?'Logo studio':'Brand studio'}</h1>
-  <p>{logosPage?'Our choice is P001 Frond. Its P and R share a single leaf. Try the final three on a sign, then compare them in black.':'Try a different finish, or change the whole identity. Your choices will stay on this device.'}</p>
+  <p>{logosPage?'The approved mark is P016 Turning Leaf. Try the final three on a sign, then compare them in black.':'Try a different finish, or change the whole identity. Your choices will stay on this device.'}</p>
   <p className="id-notice">Private review only. Confirm the right to use the name with the owner of <a href="https://www.ipo.gov.uk/tm/t-tmj/tm-journals/2025-044/UK00004255773.html">UK00004255773</a> before publication.</p>
   {logosPage?<Logos/>:<Preview/>}
  </main>

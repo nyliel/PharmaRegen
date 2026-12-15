@@ -122,7 +122,7 @@ function EditConfig({b,tab,act}:{b:Board,tab:Tab,act:Act}){
     return <label key={key} className={kind==='checkbox'?'clinic-check':''}>
       {kind!=='checkbox'&&label}
       {kind==='textarea'?<textarea value={obj[key]} rows={4} onChange={e=>change(()=>{obj[key]=e.target.value})}/>:
-        <input type={kind} required={kind!=='checkbox'&&obj!==settings} min={min} checked={kind==='checkbox'?obj[key]:undefined} value={kind==='checkbox'?undefined:obj[key]} onChange={e=>change(()=>{obj[key]=kind==='checkbox'?e.target.checked:kind==='number'?Number(e.target.value):e.target.value})}/>}
+        <input type={kind} required={kind!=='checkbox'&&obj!==settings} min={min} checked={kind==='checkbox'?obj[key]:undefined} value={kind==='checkbox'?undefined:obj[key]??''} onChange={e=>change(()=>{obj[key]=kind==='checkbox'?e.target.checked:kind==='number'?Number(e.target.value):e.target.value})}/>}
       {kind==='checkbox'&&label}</label>
   }
   return <form className="clinic-panel" onSubmit={e=>{e.preventDefault();void act('config',{config,version:b.version,reviewed:true},'Saved to the private preview. Existing reservations are unchanged.')}}>
@@ -148,6 +148,7 @@ function EditConfig({b,tab,act}:{b:Board,tab:Tab,act:Act}){
       <h2>Clinic details</h2>
       <p>Keep all unconfirmed details blank. Review any clinical wording with the responsible practitioner.</p>
       <div className="clinic-fields">{field('Email',settings,'email','email')}{field('Phone',settings,'phone')}{field('Address',settings,'address')}{field('Opening hours',settings,'hours')}</div>
+      <div className="clinic-fields">{field('Instagram username (without @)',settings,'instagram')}{field('Facebook page username',settings,'facebook')}</div>
       {field('About the clinic',settings,'about','textarea')}{field('Additional FAQ',settings,'faq','textarea')}
       {field('Booking terms',settings,'terms','textarea')}{field('Privacy notice',settings,'privacy','textarea')}
       {field('Studio brand selection (JSON)',settings,'brand','textarea')}

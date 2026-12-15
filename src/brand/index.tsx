@@ -3,7 +3,7 @@ import logos from './logos.json'
 import {layout} from '../catalog'
 
 export const palettes=[
- ['White & champagne brown','#fbf9f6','#302720','#6e6157','#795337','#dfd4c8','#efdcc8'],
+ ['White & champagne brown','#ffffff','#362519','#70492D','#90613C','#EFE1D1','#EFE1D1'],
  ['White, stone grey & black','#fafafa','#161616','#545454','#222222','#d6d6d6','#e6e4e0'],
  ['White & muted sage','#fafcf9','#20332b','#526356','#345747','#c7d9cf','#e0eddf'],
  ['White & warm sand','#fffaf3','#3a3027','#716050','#835732','#e4d5be','#ffe4bc'],
@@ -15,7 +15,7 @@ export const palettes=[
  ['Pearl & taupe','#fcfbfb','#372e32','#685c61','#67535b','#ded6da','#e8dee0']
 ]
 export const types=[
- ['Cormorant Garamond','DM Sans'],['Fraunces','Manrope'],['Lora','DM Sans'],
+ ['Google Sans Flex','Google Sans Flex'],['Fraunces','Manrope'],['Lora','DM Sans'],
  ['Playfair Display','Outfit'],['Source Serif 4','Libre Franklin'],['Cormorant Garamond','Manrope'],
  ['Fraunces','Outfit'],['Lora','Libre Franklin'],['Playfair Display','DM Sans'],['Source Serif 4','Manrope']
 ]
@@ -46,7 +46,7 @@ export const textures=[
 ]
 const glasses=['Solid','Frosted','Opal','Clear']
 const key='pr-brand'
-const standard={logo:'P001',palette:0,type:0,texture:0,glass:1}
+const standard={logo:'P016',palette:0,type:0,texture:0,glass:1}
 type Config=typeof standard
 let published='',current=standard
 function clean(raw:string){
@@ -65,7 +65,7 @@ export function useBrand(){return useSyncExternalStore(subscribe,readBrand,()=>s
 export function tokens(config:Config){
  const [,bg,ink,muted,accent,line,tint]=palettes[config.palette]
  const [display,body]=types[config.type]
- return {bg,surface:'#ffffff',ink,muted,accent,line,tint,serif:'"'+display+' Variable",Georgia,serif',sans:'"'+body+' Variable",Arial,sans-serif',
+ return {bg,surface:'#ffffff',ink,muted,accent,line,tint,serif:config.type?'"'+display+' Variable",Georgia,serif':'"Google Sans Flex",Arial,sans-serif',sans:config.type?'"'+body+' Variable",Arial,sans-serif':'"Google Sans Flex",Arial,sans-serif',
   texture:textures[config.texture][1],grain:[0,1,9,12,18].includes(config.texture)?grain:'none',
   glass:['#fff','#ffffffce','#ffffffe8','#ffffffa6'][config.glass],
   gradient:'linear-gradient(125deg,'+bg+','+tint+')',button:accent,'button-text':'#ffffff',focus:accent,

@@ -4,7 +4,11 @@ Private review · 15 December 2026
 
 **Hold public use of the name.** The [UK Intellectual Property Office journal entry for UK00004255773](https://www.ipo.gov.uk/tm/t-tmj/tm-journals/2025-044/UK00004255773.html) names **zg locums ltd** for the exact word PharmaRegen. Its scope includes the clinic’s intended services. Verify the clinic’s entitlement before ordering signage, buying advertising or opening public bookings. The owner may already control this mark.
 
-## The recommendation
+## Approved digital identity
+
+Use [P016 Turning Leaf](/identity/P016/icon.svg) with Google Sans Flex and the white and champagne palette. The homepage, navigation and footer use the original symbol geometry. The wordmark is typeset separately. See [design decisions](/reports/design) for the approved composition. Confirm rights and screen P016 before any external use. The earlier design ranking below remains available for comparison.
+
+## Original shortlist recommendation
 
 Choose **P001 Frond** with white and champagne brown, fine grain, frosted glass and the first type pairing. The full [logo](/identity/P001/logo.svg) leads with the P. Follow the lower curve of its bowl and you can read a second initial, R. The leaf sits in the gap between them. The outer shape works even when the fine vein disappears. This matters on a small browser tab or an appointment card. A leaf also leaves room for skin and scalp services without making hair regrowth part of the promise.
 

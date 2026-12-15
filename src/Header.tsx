@@ -1,5 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 
+import {TurningLeaf} from './TurningLeaf'
+
 const destinations=[
   ['/treatments','Treatments'],
   ['/science','Our science'],
@@ -16,7 +18,17 @@ function observeBackdrop(bar:HTMLElement){
   canvas.height=16
   const context=canvas.getContext('2d',{willReadFrequently:true})
   function brightness(x:number,y:number){
-    const image=document.elementsFromPoint(x,y).find(el=>el instanceof HTMLImageElement && !bar.contains(el))
+    const layers=document.elementsFromPoint(x,y)
+    for(const layer of layers){
+      if(layer.classList.contains('barrier'))return .25
+      if(layer.classList.contains('champagne')||layer.classList.contains('dawn')){
+        const rect=layer.getBoundingClientRect()
+        const distance=Math.hypot((x-innerWidth/2)/Math.max(innerWidth*.76,innerHeight),(y-(layer.classList.contains('dawn')?rect.top:rect.bottom))/rect.height)
+        return Math.min(1,.32+distance**3)
+      }
+      if(layer.classList.contains('strands'))return .36
+    }
+    const image=layers.find(el=>el instanceof HTMLImageElement && !bar.contains(el))
     if(!context||!(image instanceof HTMLImageElement)||!image.naturalWidth||!image.currentSrc.startsWith(location.origin+'/'))return 1
     let data=samples.get(image)
     if(!data){
@@ -109,7 +121,7 @@ export function Header({v,path}:{v:number;path:string}){
       </filter>
     </svg>
     <nav aria-label="Main" className="pr-bar">
-      <a href="/" className="pr-leaf" aria-label="PharmaRegen home" aria-current={path==='/'?'page':undefined}/>
+      <a href="/" className="pr-leaf" aria-label="PharmaRegen home" aria-current={path==='/'?'page':undefined}><TurningLeaf/></a>
       <button type="button" className="pr-toggle" ref={toggle} aria-label={open?'Close menu':'Open menu'}
         aria-controls="primary-links" aria-expanded={open} onClick={()=>setOpen(!open)}/>
       <div className="pr-links" id="primary-links" ref={links} data-open={open}

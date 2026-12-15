@@ -9,15 +9,7 @@
 ✓ consultation, staff capacity, blocks, parallel chairs, same customer overlap and cancellation deadline
 ✓ reception access limits, MFA, logout and idle expiry
 ✓ Non-superuser migration owner, guest RLS, occupancy view and database-level interval exclusion
-vite v8.4.4 building client environment for production...
-transforming...
-✓ 2229 modules transformed.
-rendering chunks...
-computing gzip size...
-.qa/clinic/dist/main.css   10.72 kB │ gzip:   2.84 kB
-.qa/clinic/dist/main.js   462.59 kB │ gzip: 119.98 kB
 
-✓ built in 773ms
 mobile-booking []
 mobile-slots []
 mobile-confirmation []
@@ -26,7 +18,7 @@ mobile-hours []
 desktop-admin []
 desktop-calendar []
 ✓ browser journeys passed
-Lowest contrast across 40 flat swatches 5.692316551097045
+Lowest contrast across 40 flat swatches 5.301711620908328
 100 unique marks, 400 transparent PNGs, compare, decisions, export, palette, reset and 360px overflow checks passed
 Science studio, 70 layout checks, 58 keyboard hotspot cycles, 2 axe scans, comparison and apply passed.
 {"event":"private_preview","origin":"http://127.0.0.1:4373"}

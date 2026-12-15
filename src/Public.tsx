@@ -1,6 +1,8 @@
 import {useEffect,useState,lazy,Suspense,type ReactNode} from 'react'
 import {ArrowUpRight,ArrowRight,ArrowLeft,Plus,ChevronRight} from 'lucide-react'
 import {Header} from './Header'
+import {Bloom} from './Bloom'
+import {TurningLeaf} from './TurningLeaf'
 import {Brand as Identity} from './brand'
 import {guides,money,pages,photo,type Data,type Layout,type Service} from './catalog'
 import {treatments} from './science/data'
@@ -13,30 +15,33 @@ function useClient(){
  return ready
 }
 function Wordmark(){
- const ready=useClient(),fallback=<img src="/identity/P001/logo.svg" alt="PharmaRegen"/>
+ const ready=useClient(),fallback=<img src="/identity/P016/logo.svg" alt="PharmaRegen"/>
  return <a className="wordmark" href="/" aria-label="PharmaRegen home">{ready?<Identity/>:fallback}</a>
 }
 const departments=[['/hair','Hair & scalp'],['/skin','Skin & face']]
-export function Footer({v=1}:{v?:number}){
+export function Footer({v=1,settings:s={}}:{v?:number;settings?:Data['settings']}){
  const sets=[['Explore',...departments.map(x=>x[0]),'/compare','/pricing','/science','/journal'],['Your visit','/booking','/manage','/preparation','/aftercare','/faq'],['The clinic','/about','/practitioners','/contact','/privacy','/cookies','/terms','/accessibility']]
  const names:Record<string,string>={...pages,'/booking':'Book appointment','/manage':'Manage booking','/terms':'Terms','/pricing':'Pricing','/science':'Our science','/faq':'FAQs','/practitioners':'Practitioners'}
+ if(v===1)return <footer className="base barrier">
+  <div className="membrane" aria-hidden="true"/>
+  <section>
+   <a className="foot-logo" href="/"><TurningLeaf/>PharmaRegen</a>
+   {s.address&&<p>{s.address}</p>}
+   {s.email&&<a href={'mailto:'+s.email}>{s.email}</a>}
+   {s.phone&&<a href={'tel:'+s.phone.replace(/[^+0-9]/g,'')}>{s.phone}</a>}
+   {s.hours&&<p>{s.hours}</p>}
+   {s.instagram&&<a href={'https://www.instagram.com/'+s.instagram+'/'}>Instagram</a>}
+   {s.facebook&&<a href={'https://www.facebook.com/'+s.facebook}>Facebook</a>}
+   <p>Private clinic preview<br/>For demonstration use only</p>
+  </section>
+  {sets.map(([label,...urls])=><section key={label}><h3>{label}</h3>{urls.map(url=><a href={url} key={url}>{names[url]}</a>)}</section>)}
+  <small>© PharmaRegen 2026 <a href="#top">Back to top ↑</a></small>
+ </footer>
  return <footer className={'base base'+v}>
  <section><Wordmark/><p>Private clinic preview<br/>For demonstration use only</p>{[2,4,7,10].includes(v)&&<a className="btn" href="/booking">Book appointment <ArrowUpRight/></a>}</section>
  {sets.map(([label,...urls])=><section key={label}><h3>{label}</h3>{urls.map(url=><a key={url} href={url}>{names[url]}</a>)}</section>)}
  <small>© PharmaRegen 2026 <a href="#top">Back to top ↑</a></small>
  </footer>
-}
-function Horizon(){
- // P016's compound path split at its three movetos, in source order.
- return <div className="horizon">
-  <div className="champagne"/>
-  <svg viewBox="0 0 100 100" aria-hidden="true" fill="#FFFFFF">
-   <path className="leaf-upper" d="M48 6Q6 37 26 66Q22 48 48 26Q70 13 48 6"/>
-   <path className="leaf-lower" d="M51 94Q93 63 73 34Q77 52 51 74Q29 87 51 94"/>
-   <path className="leaf-middle" d="M61 25Q26 53 39 76Q73 48 61 25"/>
-  </svg>
-  <span>PharmaRegen</span>
- </div>
 }
 function Hero({variant}:{variant:number}){
  const slides=[
@@ -103,6 +108,7 @@ function PriceList({services}:{services:Service[]}){
 function CTA(){return <section className="cta"><h2>Plan your visit</h2><a className="btn" href="/booking">Book appointment <ArrowUpRight/></a><a href="/manage" className="textlink">Manage booking</a></section>}
 function Home({data,layout:l}:{data:Data;layout:Layout}){
  const {services,settings}=data
+ if(l.Home===1)return <Bloom data={data}><FAQ note={settings.faq}/></Bloom>
  const sections:Record<string,ReactNode>={
  areas:<><div className="sectiontitle"><h2>Our treatments</h2><a className="textlink" href="/treatments">View all treatments <ArrowRight/></a></div><Departments/></>,
  intro:<div className="split"><h2>At PharmaRegen</h2><div><p>{settings.about||'A treatment name rarely tells you what an appointment feels like. We’ll talk through each step with you, what it might change and where the research leaves room for doubt.'}</p><a href="/about" className="textlink">About the clinic <ArrowUpRight/></a></div></div>,
@@ -114,7 +120,7 @@ function Home({data,layout:l}:{data:Data;layout:Layout}){
  reading:<Journal/>,quick:<div className="quick">{[['/compare','Compare treatments'],['/pricing','Check prices'],['/booking','Find a time']].map(([a,b])=><a href={a} key={a}>{b}<ChevronRight/></a>)}</div>}
  const sequence=['areas','intro','lesson','journey','pricing','faq']
  const first=['areas','intro','quick','picks','areas','lesson','journey','pricing','reading','quick','intro','areas','faq','lesson','picks','journey','reading','pricing','quick','lesson'][l.Home-1]
- return <div className={'home home'+l.Home}>{l.Home===1&&<Horizon/>}<Hero variant={l.Home}/>{[first,...sequence.filter(k=>k!==first)].map(key=><section className={'block '+key} key={key}>{sections[key]}</section>)}<CTA/></div>
+ return <div className={'home home'+l.Home}><Hero variant={l.Home}/>{[first,...sequence.filter(k=>k!==first)].map(key=><section className={'block '+key} key={key}>{sections[key]}</section>)}<CTA/></div>
 }
 function Offering({s}:{s:Service}){
  return <div className="offer"><h3>{s.enabled?'Choose an appointment':'For information'}</h3>
@@ -193,5 +199,5 @@ function Inside({path,data,l}:{path:string;data:Data;l:Layout}){
 export default function Public({path,data,layout:l,children}:{path:string;data:Data;layout:Layout;children?:ReactNode}){
  return <div className="website" id="top"><a href="#main" className="skip">Skip to content</a><Header v={l.Navigation} path={path}/>
  <main id="main">{children||(path==='/'?<Home data={data} layout={l}/>:<div className="inset"><Inside path={path} data={data} l={l}/></div>)}</main>
- <Footer v={l.Footer}/></div>
+ <Footer v={l.Footer} settings={data.settings}/></div>
 }

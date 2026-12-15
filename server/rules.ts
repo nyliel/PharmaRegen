@@ -32,6 +32,8 @@ export const scheduleSchema = z.object({
 }).refine(s=>new Set(s.providers.map(p=>p.id)).size===s.providers.length)
 export type Schedule = z.infer<typeof scheduleSchema>
 export const websiteSchema = z.object({
+  instagram:z.string().regex(/^(?:[a-zA-Z0-9_][a-zA-Z0-9_.]{0,29})?$/).default(''),
+  facebook:z.string().regex(/^(?:[a-zA-Z0-9][a-zA-Z0-9.]{0,49})?$/).default(''),
   email:z.union([z.email(),z.literal('')]), phone:z.string().max(32),address:z.string().max(250),hours:z.string().max(300),
   about:z.string().max(1500),faq:z.string().max(1000),terms:z.string().max(3000),privacy:z.string().max(3000),
   brand:z.string().max(3000).refine(s=>{try{return !s || typeof JSON.parse(s)==='object' && !!JSON.parse(s)}catch{return false}})
