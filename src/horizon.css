@@ -11,7 +11,7 @@
 }
 .horizon{
   position:relative;isolation:isolate;overflow:hidden;background:#fff;color:#fff;
-  height:100vh;height:100svh;min-height:390px;
+  height:100vh;height:100svh;min-height:280px;
 }
 .champagne,.dawn{position:absolute;inset:0;z-index:-1}
 .champagne{
@@ -48,6 +48,11 @@
 }
 .descend svg{width:26px;transition:transform .3s}
 .descend:hover svg{transform:translateY(4px)}
+@media(max-height:580px){
+  /* The drawn leaf spans 88 of the 100 viewBox units. Reserve room for both controls. */
+  .horizon>.turning-leaf{height:min(85.23%,158vw,calc((100% - 124px) / .88));top:calc(50% + 6px)}
+  .descend{bottom:max(4px,env(safe-area-inset-bottom))}
+}
 @media(prefers-reduced-motion:no-preference){
   /* Keep the soft white perimeter outside the coloured bloom as it expands. */
   [data-assembly] .champagne{

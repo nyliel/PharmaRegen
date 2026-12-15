@@ -1,4 +1,4 @@
-/* The photograph continues beneath the fixed lens. Keep controls out of its path. */
+/* Let homepage artwork pass under the glass and keep other pages clear of it. */
 :root{--nav-space:80px}
 .pr-mast+main{padding-top:var(--nav-space)}
 .pr-mast+main>.home{margin-top:calc(-1 * var(--nav-space))}
@@ -106,6 +106,9 @@
 }
 @media(prefers-reduced-motion:reduce) and (max-width:670px){
   .pr-mast[data-compact]{width:min(90%,380px);height:50px;top:calc(14px + env(safe-area-inset-top))}
+}
+@media(max-height:580px){
+  .pr-mast,.pr-mast[data-compact]{top:calc(10px + env(safe-area-inset-top))}
 }
 @media(prefers-reduced-transparency:reduce){
   .pr-mast .pr-bar::before{background:var(--tint);backdrop-filter:none}
