@@ -47,7 +47,7 @@ app.get(/.*/,async(req,res)=>{
  const isProd=process.env.NODE_ENV==='production'
  const privatePage=/^\/(?:admin|manage|booking|confirmation)$/.test(path)||(!isProd&&/^\/(?:portal|studio\/(?:logos|brand|website|animation|science))$/.test(path))
  const title=escape((publicPage?all[path]:privatePage?'Private preview':'Page unavailable')+' | PharmaRegen')
- const desc=escape(service?.description|| (path==='/'?'Compare hair, scalp and skin treatments at PharmaRegen. Explore prices, interactive guides and the evidence behind each option.':(publicPage?all[path]:'Private preview')+' at PharmaRegen. Read our practical guidance and explore your options.'))
+ const desc=escape(service?.description|| (path==='/'?'Compare hair, scalp and skin treatments at PharmaRegen. Explore prices, interactive guides and the evidence behind each option.':path==='/about'?'Meet Zain Ghaffar, pharmacist and founder of PharmaRegen. Learn about our calm, evidence-led approach to hair, scalp and skin consultations.':(publicPage?all[path]:'Private preview')+' at PharmaRegen. Read our practical guidance and explore your options.'))
  const url=origin+(publicPage?path:'/')
  const schema={'@context':'https://schema.org','@type':service?'MedicalWebPage':path.startsWith('/journal/')?'Article':'WebPage',name:publicPage?all[path]:'PharmaRegen',url,...(service?{citation:treatments[service.id]?.sources.map(s=>s.url)}:{})}
  const script=(o:unknown,id:string,type:string)=>'<script nonce="'+res.locals.nonce+'" type="'+type+'" id="'+id+'">'+json(o)+'</script>'
