@@ -81,6 +81,7 @@
   width: 26px;
   height: 26px;
   shape-rendering: geometricPrecision;
+  filter: drop-shadow(0 1px 1.5px rgba(15, 31, 29, 0.42));
 }
 
 .pr-links {

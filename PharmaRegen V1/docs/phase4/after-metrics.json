@@ -1,176 +1,176 @@
 {
   "envInfo": {
-    "capturedAt": "2026-12-21T15:43:50.854Z",
+    "capturedAt": "2026-12-21T15:59:56.488Z",
     "chromiumVersion": "160.0.8195.19",
     "nodeVersion": "v24.14.0",
     "platform": "win32",
     "trials": 3
   },
   "bundles": {
-    "indexJsKB": 317.53,
-    "indexCssKB": 65.67,
+    "indexJsKB": 317.65,
+    "indexCssKB": 65.95,
     "woff2Count": 44,
     "woff2TotalKB": 1019.48
   },
   "desktop": {
     "entranceMedian": {
-      "fps": 23.89,
+      "fps": 31.38,
       "medianMs": 33.3,
-      "p95Ms": 83.4,
-      "p99Ms": 133.4,
-      "dropped16Pct": 55.81,
-      "dropped33Pct": 39.53,
-      "layoutCount": 20,
-      "layoutMs": 4.03,
-      "recalcStyleCount": 45,
-      "recalcStyleMs": 19.35,
-      "scriptMs": 2.86,
-      "heapMB": 8.27,
-      "nodes": 4085
+      "p95Ms": 50.1,
+      "p99Ms": 83.3,
+      "dropped16Pct": 62.07,
+      "dropped33Pct": 22.81,
+      "layoutCount": 28,
+      "layoutMs": 4.9,
+      "recalcStyleCount": 58,
+      "recalcStyleMs": 15.14,
+      "scriptMs": 2.94,
+      "heapMB": 8.34,
+      "nodes": 4084
     },
     "scrollHomeMedian": {
-      "fps": 30.37,
-      "medianMs": 16.7,
-      "p95Ms": 66.7,
-      "p99Ms": 100,
-      "dropped16Pct": 34.69,
+      "fps": 31.77,
+      "medianMs": 33.3,
+      "p95Ms": 50,
+      "p99Ms": 66.6,
+      "dropped16Pct": 60,
       "navCompactMs": -1,
-      "layoutCount": 17,
-      "layoutMs": 4.35,
-      "recalcStyleCount": 43,
-      "recalcStyleMs": 16.35,
-      "scriptMs": 8.33
+      "layoutCount": 24,
+      "layoutMs": 4.47,
+      "recalcStyleCount": 47,
+      "recalcStyleMs": 12.57,
+      "scriptMs": 4.63
     },
     "scrollTreatmentsMedian": {
       "fps": 60,
       "medianMs": 16.7,
-      "p95Ms": 16.8,
+      "p95Ms": 16.7,
       "p99Ms": 16.8,
       "dropped16Pct": 0,
-      "navCompactMs": 75.9,
+      "navCompactMs": 81.7,
       "layoutCount": 5,
-      "layoutMs": 0.82,
-      "recalcStyleCount": 75,
-      "recalcStyleMs": 14.56,
-      "scriptMs": 14.15
+      "layoutMs": 0.65,
+      "recalcStyleCount": 77,
+      "recalcStyleMs": 10.2,
+      "scriptMs": 9.69
     },
     "interactionsMs": {
-      "treatmentsFilterMedian": 18.2,
-      "scienceTabMedian": 27.8
+      "treatmentsFilterMedian": 9.6,
+      "scienceTabMedian": 15.1
     },
     "routes": [
       {
         "route": "/",
-        "loadMs": 574,
-        "lcpMs": 684,
+        "loadMs": 554,
+        "lcpMs": 528,
         "cls": 0,
         "tbtMs": 0,
-        "heapMB": 11.36,
-        "nodes": 7404
+        "heapMB": 11.47,
+        "nodes": 7405
       },
       {
         "route": "/treatments",
-        "loadMs": 572,
-        "lcpMs": 224,
+        "loadMs": 560,
+        "lcpMs": 160,
         "cls": 0,
         "tbtMs": 0,
-        "heapMB": 12.61,
-        "nodes": 7826
+        "heapMB": 12.73,
+        "nodes": 7827
       },
       {
         "route": "/treatments/prp",
-        "loadMs": 623,
-        "lcpMs": 128,
+        "loadMs": 591,
+        "lcpMs": 72,
         "cls": 0,
         "tbtMs": 0,
-        "heapMB": 14.03,
-        "nodes": 8372
+        "heapMB": 14.15,
+        "nodes": 8374
       },
       {
         "route": "/science",
-        "loadMs": 593,
-        "lcpMs": 116,
+        "loadMs": 568,
+        "lcpMs": 80,
         "cls": 0.0157,
         "tbtMs": 0,
-        "heapMB": 3.61,
+        "heapMB": 3.62,
         "nodes": 2137
       },
       {
         "route": "/pricing",
-        "loadMs": 569,
-        "lcpMs": 116,
+        "loadMs": 539,
+        "lcpMs": 60,
         "cls": 0,
         "tbtMs": 0,
-        "heapMB": 4.77,
-        "nodes": 2445
+        "heapMB": 4.78,
+        "nodes": 2446
       },
       {
         "route": "/about",
-        "loadMs": 600,
-        "lcpMs": 176,
+        "loadMs": 560,
+        "lcpMs": 104,
         "cls": 0,
         "tbtMs": 0,
-        "heapMB": 5.93,
+        "heapMB": 5.94,
         "nodes": 2633
       },
       {
         "route": "/booking",
-        "loadMs": 906,
-        "lcpMs": 524,
+        "loadMs": 879,
+        "lcpMs": 428,
         "cls": 0.0111,
         "tbtMs": 0,
-        "heapMB": 8.42,
+        "heapMB": 8.43,
         "nodes": 3038
       }
     ]
   },
   "mobile4xCPU": {
     "entranceMedian": {
-      "fps": 46.24,
-      "medianMs": 16.7,
-      "p95Ms": 33.4,
-      "p99Ms": 66.7,
-      "dropped16Pct": 17.2,
-      "dropped33Pct": 4.76,
-      "layoutCount": 45,
-      "layoutMs": 76.48,
-      "recalcStyleCount": 87,
-      "recalcStyleMs": 339.73,
-      "scriptMs": 38.79,
-      "heapMB": 4.93,
-      "nodes": 2527
-    },
-    "scrollHomeMedian": {
-      "fps": 59.29,
+      "fps": 56.7,
       "medianMs": 16.7,
       "p95Ms": 16.8,
       "p99Ms": 33.4,
-      "dropped16Pct": 1.2,
+      "dropped16Pct": 4.76,
+      "dropped33Pct": 0,
+      "layoutCount": 63,
+      "layoutMs": 62.91,
+      "recalcStyleCount": 107,
+      "recalcStyleMs": 215.62,
+      "scriptMs": 27.17,
+      "heapMB": 4.96,
+      "nodes": 2525
+    },
+    "scrollHomeMedian": {
+      "fps": 55.77,
+      "medianMs": 16.7,
+      "p95Ms": 33.3,
+      "p99Ms": 33.4,
+      "dropped16Pct": 7.59,
       "navCompactMs": -1,
-      "layoutCount": 0,
-      "layoutMs": 0,
-      "recalcStyleCount": 85,
-      "recalcStyleMs": 61.44,
-      "scriptMs": 86.39
+      "layoutCount": 52,
+      "layoutMs": 55.95,
+      "recalcStyleCount": 83,
+      "recalcStyleMs": 156.24,
+      "scriptMs": 51.45
     },
     "routes": [
       {
         "route": "/",
-        "loadMs": 733,
-        "lcpMs": 240,
+        "loadMs": 682,
+        "lcpMs": 672,
         "cls": 0,
-        "tbtMs": 113,
-        "heapMB": 8.91,
-        "nodes": 5889
+        "tbtMs": 49,
+        "heapMB": 8.97,
+        "nodes": 5887
       },
       {
         "route": "/treatments",
-        "loadMs": 778,
-        "lcpMs": 292,
+        "loadMs": 786,
+        "lcpMs": 312,
         "cls": 0,
-        "tbtMs": 81,
-        "heapMB": 9.88,
-        "nodes": 6312
+        "tbtMs": 88,
+        "heapMB": 6.64,
+        "nodes": 6310
       }
     ]
   }
