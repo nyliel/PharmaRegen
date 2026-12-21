@@ -12,12 +12,22 @@
   height:100vh;height:100svh;
 }
 .champagne{
-  position:absolute;inset:0;z-index:-1;pointer-events:none;
-  contain:paint;transform-origin:50% 106%;
+  --bloom-w:max(220vw,260svh);
+  --bloom-h:212svh;
+  --bloom-rx:95vw;
+  position:absolute;left:50%;top:106%;
+  width:var(--bloom-w);height:var(--bloom-h);
+  margin-left:calc(-.5 * var(--bloom-w));
+  margin-top:calc(-.5 * var(--bloom-h));
+  z-index:-1;pointer-events:none;
+  contain:paint;transform-origin:50% 50%;
   background:radial-gradient(
-    ellipse var(--pr-horizon-arc,95%) 96% at var(--pr-horizon-pos,50% 106%),
+    ellipse var(--bloom-rx) 96svh at 50% 50%,
     var(--pr-horizon-stops)
   );
+}
+@media (max-aspect-ratio: 1/1){
+  .champagne{--bloom-rx:114svh}
 }
 .champagne::before{
   mask-image:var(--pr-horizon-grain-mask,linear-gradient(transparent 5%,black 53%));
@@ -29,6 +39,7 @@
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   height:min(85.23%,158vw);width:auto;max-width:none;pointer-events:none;
   mask-image:radial-gradient(ellipse 26% 12% at 50% 45%,#0005 56%,black);
+  filter:drop-shadow(0 .8px 1.6px rgba(15,31,29,.14));
 }
 .horizon .turning-leaf path{
   stroke:url(#leaf-edge);stroke-width:.21;stroke-linejoin:round;
@@ -102,7 +113,7 @@
   54%,100%{opacity:0;transform:translate(44%,36%)}
 }
 @keyframes pr-action{from{opacity:0;transform:translateY(6px)}}
-@keyframes pr-rise{from{opacity:0;transform:scale3d(.32,.32,1)}to{opacity:1;transform:scale3d(1,1,1)}}
+@keyframes pr-rise{from{opacity:0;transform:scale3d(.06,.06,1)}to{opacity:1;transform:scale3d(1,1,1)}}
 @keyframes pr-grain{from{opacity:0}}
 @keyframes pr-upper{from{opacity:0;transform:translate(-29%,-24%) rotate(-8deg)}}
 @keyframes pr-lower{from{opacity:0;transform:translate(29%,24%) rotate(8deg)}}
