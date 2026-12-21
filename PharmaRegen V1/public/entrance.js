@@ -26,6 +26,9 @@ if (location.pathname === '/' && !location.hash) {
     const events = new AbortController()
     const options = {signal: events.signal, passive: true}
     const finish = () => {
+      if (!review) {
+        try { sessionStorage.setItem(key, 'complete') } catch { /* Keep navigation usable. */ }
+      }
       delete root.dataset.assembly
       events.abort()
     }

@@ -1,0 +1,61 @@
+/* ============================================================================
+   PharmaRegen Unified Motion System
+   Shared duration, easing, View Transition, tab-visibility & adaptive tokens.
+   Zero external libraries, compositor-first, strict reduced-motion respect.
+   ============================================================================ */
+
+:root {
+  --pr-dur-instant: 90ms;
+  --pr-dur-micro: 150ms;
+  --pr-dur-ui: 200ms;
+  --pr-dur-overlay: 240ms;
+  --pr-dur-card: 280ms;
+  --pr-dur-reveal: 420ms;
+  --pr-dur-signature: 680ms;
+
+  --pr-ease-standard: cubic-bezier(0.22, 0.82, 0.24, 1);
+  --pr-ease-decel: cubic-bezier(0.16, 1, 0.3, 1);
+  --pr-ease-accel: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Prevent white flash during cross-document View Transitions */
+html {
+  background-color: #f5f4f0;
+}
+
+/* Keep the floating navbar anchored without flickering or logo restarts */
+.pr-mast {
+  view-transition-name: pr-navbar;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--pr-dur-overlay);
+    animation-timing-function: var(--pr-ease-standard);
+  }
+}
+
+/* Pause ALL continuous animations immediately when the browser tab is hidden */
+html[data-tab-hidden='true'] *,
+html[data-tab-hidden='true'] *::before,
+html[data-tab-hidden='true'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Pause offscreen footer wave & ambient glint without resetting progress */
+.base.barrier[data-in-view='false'] .membrane::before,
+.horizon[data-in-view='false'] .glint,
+.research[data-in-view='false'] .specimen * {
+  animation-play-state: paused !important;
+}
+
+/* Constrained device adaptive tier (low CPU cores / Save-Data) */
+html[data-motion-tier='reduced'] .membrane::before,
+html[data-motion-tier='reduced'] .glint,
+html[data-motion-tier='reduced'] .float-cell,
+html[data-motion-tier='reduced'] .satellite,
+html[data-motion-tier='reduced'] .inclusions,
+html[data-motion-tier='reduced'] .cell-sheen {
+  animation: none !important;
+}

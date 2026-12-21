@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import './fonts.css'
 import {Brand,BrandControls,ownerConfig,palettes,setBrand,tokens,useBrand} from './index'
 import logos from './logos.json'
 import './studio.css'
