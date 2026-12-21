@@ -195,6 +195,7 @@ try{
  await nav.getByRole('link',{name:'Treatments',exact:true}).click()
  await p.waitForURL('**/treatments')
  assert.equal(await nav.locator('[aria-current=page]').textContent(),'Treatments')
+ assert.equal(await p.evaluate(()=>Math.round(document.querySelector('main')!.getBoundingClientRect().top)),0)
  await p.getByRole('button',{name:/Skin & face/}).click()
  assert.equal(await p.locator('.t3-card').count(),3)
  await p.goto('/pricing')

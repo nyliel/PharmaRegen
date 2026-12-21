@@ -1,0 +1,177 @@
+{
+  "envInfo": {
+    "capturedAt": "2026-12-21T15:43:50.854Z",
+    "chromiumVersion": "160.0.8195.19",
+    "nodeVersion": "v24.14.0",
+    "platform": "win32",
+    "trials": 3
+  },
+  "bundles": {
+    "indexJsKB": 317.53,
+    "indexCssKB": 65.67,
+    "woff2Count": 44,
+    "woff2TotalKB": 1019.48
+  },
+  "desktop": {
+    "entranceMedian": {
+      "fps": 23.89,
+      "medianMs": 33.3,
+      "p95Ms": 83.4,
+      "p99Ms": 133.4,
+      "dropped16Pct": 55.81,
+      "dropped33Pct": 39.53,
+      "layoutCount": 20,
+      "layoutMs": 4.03,
+      "recalcStyleCount": 45,
+      "recalcStyleMs": 19.35,
+      "scriptMs": 2.86,
+      "heapMB": 8.27,
+      "nodes": 4085
+    },
+    "scrollHomeMedian": {
+      "fps": 30.37,
+      "medianMs": 16.7,
+      "p95Ms": 66.7,
+      "p99Ms": 100,
+      "dropped16Pct": 34.69,
+      "navCompactMs": -1,
+      "layoutCount": 17,
+      "layoutMs": 4.35,
+      "recalcStyleCount": 43,
+      "recalcStyleMs": 16.35,
+      "scriptMs": 8.33
+    },
+    "scrollTreatmentsMedian": {
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "dropped16Pct": 0,
+      "navCompactMs": 75.9,
+      "layoutCount": 5,
+      "layoutMs": 0.82,
+      "recalcStyleCount": 75,
+      "recalcStyleMs": 14.56,
+      "scriptMs": 14.15
+    },
+    "interactionsMs": {
+      "treatmentsFilterMedian": 18.2,
+      "scienceTabMedian": 27.8
+    },
+    "routes": [
+      {
+        "route": "/",
+        "loadMs": 574,
+        "lcpMs": 684,
+        "cls": 0,
+        "tbtMs": 0,
+        "heapMB": 11.36,
+        "nodes": 7404
+      },
+      {
+        "route": "/treatments",
+        "loadMs": 572,
+        "lcpMs": 224,
+        "cls": 0,
+        "tbtMs": 0,
+        "heapMB": 12.61,
+        "nodes": 7826
+      },
+      {
+        "route": "/treatments/prp",
+        "loadMs": 623,
+        "lcpMs": 128,
+        "cls": 0,
+        "tbtMs": 0,
+        "heapMB": 14.03,
+        "nodes": 8372
+      },
+      {
+        "route": "/science",
+        "loadMs": 593,
+        "lcpMs": 116,
+        "cls": 0.0157,
+        "tbtMs": 0,
+        "heapMB": 3.61,
+        "nodes": 2137
+      },
+      {
+        "route": "/pricing",
+        "loadMs": 569,
+        "lcpMs": 116,
+        "cls": 0,
+        "tbtMs": 0,
+        "heapMB": 4.77,
+        "nodes": 2445
+      },
+      {
+        "route": "/about",
+        "loadMs": 600,
+        "lcpMs": 176,
+        "cls": 0,
+        "tbtMs": 0,
+        "heapMB": 5.93,
+        "nodes": 2633
+      },
+      {
+        "route": "/booking",
+        "loadMs": 906,
+        "lcpMs": 524,
+        "cls": 0.0111,
+        "tbtMs": 0,
+        "heapMB": 8.42,
+        "nodes": 3038
+      }
+    ]
+  },
+  "mobile4xCPU": {
+    "entranceMedian": {
+      "fps": 46.24,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "p99Ms": 66.7,
+      "dropped16Pct": 17.2,
+      "dropped33Pct": 4.76,
+      "layoutCount": 45,
+      "layoutMs": 76.48,
+      "recalcStyleCount": 87,
+      "recalcStyleMs": 339.73,
+      "scriptMs": 38.79,
+      "heapMB": 4.93,
+      "nodes": 2527
+    },
+    "scrollHomeMedian": {
+      "fps": 59.29,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "p99Ms": 33.4,
+      "dropped16Pct": 1.2,
+      "navCompactMs": -1,
+      "layoutCount": 0,
+      "layoutMs": 0,
+      "recalcStyleCount": 85,
+      "recalcStyleMs": 61.44,
+      "scriptMs": 86.39
+    },
+    "routes": [
+      {
+        "route": "/",
+        "loadMs": 733,
+        "lcpMs": 240,
+        "cls": 0,
+        "tbtMs": 113,
+        "heapMB": 8.91,
+        "nodes": 5889
+      },
+      {
+        "route": "/treatments",
+        "loadMs": 778,
+        "lcpMs": 292,
+        "cls": 0,
+        "tbtMs": 81,
+        "heapMB": 9.88,
+        "nodes": 6312
+      }
+    ]
+  }
+}

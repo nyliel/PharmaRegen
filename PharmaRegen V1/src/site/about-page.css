@@ -64,7 +64,7 @@
   font: italic 500 clamp(2.2rem, 4.2vw, 3.25rem)/1.12 'Cormorant Garamond Variable', Georgia, serif;
   color: #1c4540;
   letter-spacing: -0.015em;
-  animation: z7-sig-wipe 1.05s cubic-bezier(0.22, 0.78, 0.2, 1) both;
+  animation: z7-sig-wipe var(--pr-dur-signature, 680ms) var(--pr-ease-decel, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
 @keyframes z7-sig-wipe {

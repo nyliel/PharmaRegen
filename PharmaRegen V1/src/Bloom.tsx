@@ -15,18 +15,21 @@ function Landing(){
   const el=hero.current!
   const leaf=el.querySelector<SVGSVGElement>('.turning-leaf')!
   const fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
-  function centre(){leaf.style.removeProperty('--shift')}
+  let raf=0,shiftX=0,shiftY=0
+  function apply(){raf=0;leaf.style.setProperty('--shift',shiftX.toFixed(1)+'px,'+shiftY.toFixed(1)+'px')}
+  function centre(){if(raf){cancelAnimationFrame(raf);raf=0}leaf.style.removeProperty('--shift')}
   function follow(event:PointerEvent){
    if(!fine.matches||event.pointerType!=='mouse')return
    const rect=el.getBoundingClientRect()
-   const x=8*((event.clientX-rect.left)/rect.width-.5)
-   const y=6*((event.clientY-rect.top)/rect.height-.5)
-   leaf.style.setProperty('--shift',x.toFixed(1)+'px,'+y.toFixed(1)+'px')
+   shiftX=8*((event.clientX-rect.left)/rect.width-.5)
+   shiftY=6*((event.clientY-rect.top)/rect.height-.5)
+   if(!raf)raf=requestAnimationFrame(apply)
   }
   el.addEventListener('pointermove',follow,{passive:true})
   el.addEventListener('pointerleave',centre)
   fine.addEventListener('change',centre)
   return ()=>{
+   if(raf)cancelAnimationFrame(raf)
    el.removeEventListener('pointermove',follow)
    el.removeEventListener('pointerleave',centre)
    fine.removeEventListener('change',centre)

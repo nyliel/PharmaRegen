@@ -113,31 +113,21 @@
  .cell-sheen{animation:soft-reflection 15s ease-in-out infinite}
  .cell:nth-child(even) :is(.cell-sheen,.inclusions){animation-delay:-7s}
  .research:not(.in-view) .specimen *,.specimen[data-paused="true"] *{animation-play-state:paused}
- .in-view .evidence-copy{animation:lift .45s both}
- @supports(animation-timeline:view()){
-  .bloom>section:not(.horizon,.welcome),#introduction{
-   animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 33%;
-  }
-  .horizon>.turning-leaf{animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-  .specimen[data-study="prp"]>svg{animation:depth linear both;animation-timeline:view()}
- }
+ .in-view .evidence-copy{animation:lift .45s var(--pr-ease-decel,ease) both}
 }
-@keyframes suspend{to{transform:translateY(-2%) rotate(2deg)}}
-@keyframes depth{from{translate:0 1.6%}to{translate:0 -1.6%}}
+@keyframes suspend{to{transform:translate3d(0,-2%,0) rotate(2deg)}}
 @keyframes cell-drift{
- 0%,100%{transform:translate(-3px,1px) rotateX(8deg) rotateY(-6deg) rotate(-2deg)}
- 34%{transform:translate(2px,-6px) rotateX(15deg) rotateY(3deg) rotate(1.2deg)}
- 68%{transform:translate(4px,5px) rotateX(3deg) rotateY(10deg) rotate(2.4deg)}
+ 0%,100%{transform:translate3d(-3px,1px,0) rotate(-2deg)}
+ 34%{transform:translate3d(2px,-5px,0) rotate(1.1deg)}
+ 68%{transform:translate3d(4px,4px,0) rotate(2.1deg)}
 }
 @keyframes particle-drift{
- 0%,100%{transform:translate(-3px,4px)}
- 33%{transform:translate(6px,-5px)}
- 67%{transform:translate(-5px,-8px)}
+ 0%,100%{transform:translate3d(-3px,4px,0)}
+ 33%{transform:translate3d(5px,-4px,0)}
+ 67%{transform:translate3d(-4px,-7px,0)}
 }
-@keyframes inner-drift{50%{transform:translate(1px,-1.6px)}}
+@keyframes inner-drift{50%{transform:translate3d(1px,-1.6px,0)}}
 @keyframes soft-reflection{
- 0%,100%{transform:translateX(-5px);opacity:.38}
- 50%{transform:translateX(10px);opacity:.72}
+ 0%,100%{transform:translate3d(-5px,0,0);opacity:.38}
+ 50%{transform:translate3d(10px,0,0);opacity:.72}
 }
-@keyframes unfold{from{opacity:.65;translate:0 22px}}
-@keyframes drift{to{translate:0 9%}}

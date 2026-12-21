@@ -45,7 +45,7 @@ app.get(/.*/,async(req,res)=>{
  const all=routes(data.services)
  const publicPage=Object.hasOwn(all,path)
  const isProd=process.env.NODE_ENV==='production'
- const privatePage=/^\/(?:admin|manage|booking|confirmation)$/.test(path)||(!isProd&&/^\/(?:portal|studio\/(?:logos|brand|website|animation|science))$/.test(path))
+ const privatePage=/^\/(?:admin|manage|booking|confirmation)$/.test(path)||(!isProd&&/^\/(?:portal|studio\/(?:logos|brand|website|animation|science|performance))$/.test(path))
  const title=escape((publicPage?all[path]:privatePage?'Private preview':'Page unavailable')+' | PharmaRegen')
  const desc=escape(service?.description|| (path==='/'?'Compare hair, scalp and skin treatments at PharmaRegen. Explore prices, interactive guides and the evidence behind each option.':path==='/about'?'Meet Zain Ghaffar, pharmacist and founder of PharmaRegen. Learn about our calm, evidence-led approach to hair, scalp and skin consultations.':(publicPage?all[path]:'Private preview')+' at PharmaRegen. Read our practical guidance and explore your options.'))
  const url=origin+(publicPage?path:'/')
