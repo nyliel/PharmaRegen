@@ -1,0 +1,318 @@
+/* Expanded PharmaRegen Phase 2 Design & UX Studio Shell */
+
+.uxs-root {
+  min-height: 100vh;
+  background: #e9eeec;
+  color: #18211f;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+.uxs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: #132523;
+  color: #f4f7f6;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.uxs-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.uxs-brand span {
+  font-weight: 400;
+  font-size: 12px;
+  color: #a9c5c2;
+}
+
+.uxs-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.uxs-tabs button {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4eeec;
+  font: 500 12.5px/1 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.uxs-tabs button[aria-pressed='true'] {
+  background: #f5f3f0;
+  color: #132523;
+  border-color: #f5f3f0;
+}
+
+.uxs-subbar {
+  position: sticky;
+  top: 53px;
+  z-index: 110;
+  background: #f7f8f7;
+  border-bottom: 1px solid rgba(28, 69, 64, 0.14);
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.uxs-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.uxs-group button,
+.uxs-group a {
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 69, 64, 0.18);
+  background: #ffffff;
+  color: #18211f;
+  font: 500 12.5px/1 'DM Sans', system-ui, sans-serif;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.uxs-group button[aria-pressed='true'] {
+  background: #1c4540;
+  color: #ffffff;
+  border-color: #1c4540;
+}
+
+.uxs-stage {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: clip;
+}
+
+.uxs-stage.is-fullscreen {
+  padding: 0;
+}
+
+.uxs-frame {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px -30px rgba(15, 31, 29, 0.35);
+  border: 1px solid rgba(28, 69, 64, 0.14);
+  transition: width 220ms ease;
+}
+
+.uxs-frame[data-viewport='tablet'] {
+  width: min(820px, 100%);
+}
+
+.uxs-frame[data-viewport='mobile'] {
+  width: min(390px, 100%);
+}
+
+.uxs-stage.is-fullscreen .uxs-frame {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Lab panels (Design System, Nav/Footer, Copy, Mix & Assemble, Gallery) */
+.uxs-panel {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px;
+  display: grid;
+  gap: 24px;
+}
+
+.uxs-card {
+  background: #ffffff;
+  border: 1px solid rgba(28, 69, 64, 0.14);
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.uxs-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.uxs-card p {
+  margin: 0 0 12px;
+  color: #455856;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.uxs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.uxs-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.uxs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.uxs-table th,
+.uxs-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(28, 69, 64, 0.12);
+  vertical-align: top;
+}
+
+.uxs-table th {
+  font-size: 12.5px;
+  color: #3a5964;
+}
+
+.uxs-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.uxs-swatch {
+  width: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(28, 69, 64, 0.14);
+  font-size: 12.5px;
+}
+
+.uxs-swatch i {
+  display: block;
+  height: 54px;
+}
+
+.uxs-swatch div {
+  padding: 8px 10px;
+  background: #ffffff;
+}
+
+/* Gallery */
+.uxs-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.uxs-gal-item {
+  border: 1px solid rgba(28, 69, 64, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f5f3f0;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.uxs-gal-item[aria-pressed='true'] {
+  outline: 3px solid #1c4540;
+  outline-offset: 1px;
+}
+
+.uxs-gal-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.uxs-gal-item div {
+  padding: 8px 10px;
+  font-size: 12.5px;
+  background: #ffffff;
+}
+
+/* Lightbox */
+.uxs-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 31, 29, 0.86);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.uxs-lightbox-inner {
+  max-width: 960px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.uxs-lightbox-inner img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  background: #edf2f1;
+  display: block;
+}
+
+.uxs-lightbox-foot {
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.uxs-export-pre {
+  background: #0f1f1d;
+  color: #dcebe9;
+  padding: 16px;
+  border-radius: 14px;
+  font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: auto;
+  max-height: 280px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .uxs-grid-2,
+  .uxs-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .uxs-subbar {
+    position: static;
+  }
+}

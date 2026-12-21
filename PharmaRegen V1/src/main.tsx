@@ -13,6 +13,7 @@ const Booking=lazy(()=>import('./clinic/Booking'))
 const Science=lazy(()=>import('./science/Studio'))
 const Identity=lazy(()=>import('./brand/Studio'))
 const Studies=lazy(()=>import('./Studies'))
+const UxStudio=lazy(()=>import('./ux-studio/StudioShell'))
 class Boundary extends Component<{children:ReactNode}>{
  state={error:false}
  static getDerivedStateFromError(){return {error:true}}
@@ -27,7 +28,7 @@ async function boot(){
  applyBrand(data.settings.brand)
  const q=new URLSearchParams(location.search)
  const config=layout({...JSON.parse(data.settings.brand||'{}')?.layout,...JSON.parse(localStorage.getItem('pr-layout')||'{}'),...(q.get('part')?{[q.get('part')!]:Number(q.get('v'))}:{})})
- const page=path==='/admin'?<Admin variant={config.Dashboard}/>:path==='/studio/science'?<Science/>:['/studio/brand','/studio/logos'].includes(path)?<Identity/>:['/portal','/studio/website','/studio/animation'].includes(path)?<Studies data={data}/>:<Public path={path} data={data} layout={config}>{['/booking','/manage','/confirmation'].includes(path)?<Booking variant={config.Booking} confirmation={config.Confirmation}/>:null}</Public>
+ const page=path==='/admin'?<Admin variant={config.Dashboard}/>:path==='/studio/science'?<Science/>:['/studio/ux','/studio/treatments'].includes(path)?<UxStudio data={data}/>:['/studio/brand','/studio/logos'].includes(path)?<Identity/>:['/portal','/studio/website','/studio/animation'].includes(path)?<Studies data={data}/>:<Public path={path} data={data} layout={config}>{['/booking','/manage','/confirmation'].includes(path)?<Booking variant={config.Booking} confirmation={config.Confirmation}/>:null}</Public>
  const app=<Boundary><Suspense fallback={<p role="status" className="inset">Opening PharmaRegen…</p>}>{page}</Suspense></Boundary>
  // A personal layout selection can change the tree before hydration.
  if(root.firstElementChild&&Object.values(config).every(n=>n===1))hydrateRoot(root,<Boundary>{page}</Boundary>)

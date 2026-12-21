@@ -1,0 +1,181 @@
+/* HomepageV2 — H1, H2, H3 concepts wrapping existing Bloom visual identity */
+
+.hm2-wrap {
+  width: min(var(--pr2-max), calc(100% - 2 * var(--pr2-edge)));
+  margin-inline: auto;
+  padding-block: 40px;
+}
+
+.hm2-glass-band {
+  padding: clamp(24px, 3.6vw, 40px);
+}
+
+.hm2-glass-band h2 {
+  margin: 0 0 10px;
+  font: 500 clamp(1.65rem, 2.8vw, 2.35rem)/1.12 var(--pr2-sans);
+  letter-spacing: -0.03em;
+  color: var(--pr2-ink);
+}
+
+.hm2-glass-band > p {
+  margin: 0 0 20px;
+  color: var(--pr2-muted);
+  max-width: 60ch;
+  line-height: 1.58;
+}
+
+.hm2-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hm2-finder-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--pr2-border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--pr2-ink);
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.hm2-finder-item:hover {
+  background: #ffffff;
+  border-color: var(--pr2-petrol);
+}
+
+.hm2-finder-item strong {
+  display: block;
+  font: 600 15px/1.3 var(--pr2-sans);
+}
+
+.hm2-finder-item small {
+  display: block;
+  font: 400 13px/1.4 var(--pr2-sans);
+  color: var(--pr2-muted);
+}
+
+.hm2-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.hm2-steps li {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--pr2-border);
+}
+
+.hm2-steps h3 {
+  margin: 0 0 6px;
+  font: 600 14.5px/1.3 var(--pr2-sans);
+  color: var(--pr2-petrol);
+}
+
+.hm2-steps p {
+  margin: 0;
+  font: 400 13.5px/1.5 var(--pr2-sans);
+  color: var(--pr2-muted);
+}
+
+/* H3 Signature curated imagery strip & founder trust bar */
+.hm2-curated {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.hm2-curated a {
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--pr2-ink);
+}
+
+.hm2-curated-img {
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #dce8e7;
+}
+
+.hm2-founder-strip {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 26px;
+}
+
+.hm2-founder-badge {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(28, 69, 64, 0.3);
+  background: rgba(220, 235, 233, 0.6);
+  font: 500 28px/1 var(--pr2-serif);
+  color: var(--pr2-petrol);
+}
+
+/* DetailV2 */
+.dt2-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 440px);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: 28px;
+}
+
+.dt2-img {
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #dce8e7;
+}
+
+.dt2-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+  gap: 22px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.dt2-panel {
+  padding: 24px;
+}
+
+@media (max-width: 980px) {
+  .hm2-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hm2-curated {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dt2-hero,
+  .dt2-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hm2-finder-grid,
+  .hm2-steps,
+  .hm2-founder-strip {
+    grid-template-columns: 1fr;
+  }
+}

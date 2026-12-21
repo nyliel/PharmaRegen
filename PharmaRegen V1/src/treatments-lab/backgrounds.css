@@ -1,0 +1,216 @@
+/* 10 independent atmospheric background systems for PharmaRegen Treatments Lab */
+.tlab-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow-x: clip;
+  color: #18211f;
+  background-color: #ffffff;
+}
+
+.tlab-stage[data-theme="dark"] .pr-bar {
+  color: #f5f3f0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+}
+.tlab-stage[data-theme="dark"] .pr-bar::before {
+  background-color: rgba(15, 31, 29, 0.72);
+}
+.tlab-stage[data-theme="dark"] .pr-links::before {
+  background: rgba(199, 217, 216, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.tlab-stage[data-theme="dark"] .pr-reserve {
+  color: #0f1f1d;
+}
+.tlab-stage[data-theme="dark"] .pr-reserve::before {
+  background: #f5f3f0;
+}
+
+.tlab-stage[data-theme="dark"] {
+  color: #f5f3f0;
+  background-color: #0b1615;
+}
+
+.tlab-atmo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tlab-atmo-layer {
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.tlab-atmo-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('/identity/grain.png');
+  background-size: 160px;
+  mix-blend-mode: overlay;
+  opacity: 0.042;
+}
+
+.tlab-atmo-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Design A — Clinical Biotech Minimalism */
+.tlab-atmo[data-bg="A"] {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3f0 42%, #eaf1f0 100%);
+}
+.tlab-atmo[data-bg="A"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 68% 44% at 18% 6%, rgba(88, 162, 167, 0.16), transparent 68%),
+    radial-gradient(ellipse 58% 48% at 86% 24%, rgba(199, 217, 216, 0.42), transparent 64%),
+    radial-gradient(ellipse 72% 40% at 50% 96%, rgba(28, 69, 64, 0.11), transparent 72%);
+}
+.tlab-atmo[data-bg="A"] .tlab-atmo-layer--2 {
+  background: radial-gradient(circle 42vw at 72% 62%, rgba(88, 162, 167, 0.08), transparent 70%);
+}
+
+/* Design B — Immersive Bento Grid */
+.tlab-atmo[data-bg="B"] {
+  background: linear-gradient(145deg, #f5f3f0 0%, #edf2f1 48%, #dce7e6 100%);
+}
+.tlab-atmo[data-bg="B"] .tlab-atmo-layer--1 {
+  background:
+    linear-gradient(122deg, rgba(28, 69, 64, 0.07) 0%, transparent 38%, rgba(88, 162, 167, 0.14) 68%, transparent 100%),
+    radial-gradient(ellipse 60% 42% at 12% 18%, rgba(58, 89, 100, 0.13), transparent 70%),
+    radial-gradient(ellipse 52% 46% at 92% 84%, rgba(28, 69, 64, 0.16), transparent 72%);
+}
+.tlab-atmo[data-bg="B"] .tlab-atmo-layer--2 {
+  background: radial-gradient(ellipse 46% 32% at 54% 48%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+
+/* Design C — Liquid Glass */
+.tlab-atmo[data-bg="C"] {
+  background: linear-gradient(180deg, #eff4f3 0%, #cfe0df 38%, #58a2a7 78%, #1c4540 100%);
+}
+.tlab-atmo[data-bg="C"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 70% 52% at 22% 16%, rgba(255, 255, 255, 0.85), transparent 64%),
+    radial-gradient(ellipse 62% 54% at 84% 34%, rgba(88, 162, 167, 0.42), transparent 66%),
+    radial-gradient(ellipse 78% 58% at 48% 92%, rgba(15, 31, 29, 0.36), transparent 72%);
+}
+.tlab-atmo[data-bg="C"] .tlab-atmo-layer--2 {
+  background: radial-gradient(circle 34vw at 36% 64%, rgba(245, 243, 240, 0.36), transparent 68%);
+}
+.tlab-atmo[data-bg="C"] .tlab-atmo-grain { opacity: 0.05; }
+
+/* Design D — Luxury Editorial */
+.tlab-atmo[data-bg="D"] {
+  background: linear-gradient(180deg, #f5f3f0 0%, #f1efeb 52%, #e6eceb 100%);
+}
+.tlab-atmo[data-bg="D"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 60% 70% at 96% 18%, rgba(28, 69, 64, 0.14), transparent 68%),
+    radial-gradient(ellipse 56% 52% at 4% 62%, rgba(88, 162, 167, 0.12), transparent 70%),
+    radial-gradient(ellipse 90% 34% at 50% 100%, rgba(15, 31, 29, 0.08), transparent 75%);
+}
+.tlab-atmo[data-bg="D"] .tlab-atmo-grain { opacity: 0.055; }
+
+/* Design E — Dark Emerald */
+.tlab-atmo[data-bg="E"] {
+  background: linear-gradient(180deg, #0b1615 0%, #0f1f1d 42%, #132c29 76%, #0c1816 100%);
+}
+.tlab-atmo[data-bg="E"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 62% 48% at 20% 14%, rgba(88, 162, 167, 0.22), transparent 68%),
+    radial-gradient(ellipse 58% 46% at 84% 38%, rgba(28, 69, 64, 0.56), transparent 72%),
+    radial-gradient(ellipse 76% 44% at 46% 92%, rgba(58, 89, 100, 0.34), transparent 74%);
+}
+.tlab-atmo[data-bg="E"] .tlab-atmo-layer--2 {
+  background: radial-gradient(circle 36vw at 65% 68%, rgba(88, 162, 167, 0.12), transparent 70%);
+}
+.tlab-atmo[data-bg="E"] .tlab-atmo-grain { opacity: 0.06; mix-blend-mode: soft-light; }
+
+/* Design F — Organic Biomorphic */
+.tlab-atmo[data-bg="F"] {
+  background: linear-gradient(170deg, #f6f8f7 0%, #e7f0ee 48%, #d7e6e4 100%);
+}
+.tlab-atmo[data-bg="F"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 48% 58% at 14% 28%, rgba(88, 162, 167, 0.22), transparent 68%),
+    radial-gradient(ellipse 56% 44% at 86% 20%, rgba(199, 217, 216, 0.55), transparent 65%),
+    radial-gradient(ellipse 62% 52% at 62% 84%, rgba(28, 69, 64, 0.15), transparent 70%);
+}
+.tlab-atmo[data-bg="F"] .tlab-atmo-layer--2 {
+  background: radial-gradient(ellipse 42% 38% at 28% 76%, rgba(58, 89, 100, 0.14), transparent 70%);
+}
+
+/* Design G — Immersive Treatment Gallery */
+.tlab-atmo[data-bg="G"] {
+  background: linear-gradient(180deg, #f5f3f0 0%, #e7eeed 54%, #d3e1e0 100%);
+}
+.tlab-atmo[data-bg="G"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(255, 255, 255, 0.92), transparent 68%),
+    radial-gradient(ellipse 66% 48% at 50% 62%, rgba(88, 162, 167, 0.20), transparent 70%),
+    radial-gradient(ellipse 92% 40% at 50% 102%, rgba(28, 69, 64, 0.22), transparent 72%);
+}
+
+/* Design H — Modern Scientific Laboratory */
+.tlab-atmo[data-bg="H"] {
+  background: linear-gradient(180deg, #fafaf8 0%, #f1f4f3 60%, #e6eded 100%);
+}
+.tlab-atmo[data-bg="H"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 56% 40% at 82% 8%, rgba(88, 162, 167, 0.14), transparent 68%),
+    radial-gradient(ellipse 52% 44% at 14% 88%, rgba(58, 89, 100, 0.11), transparent 70%);
+}
+.tlab-atmo[data-bg="H"] .tlab-atmo-veil {
+  background-image:
+    linear-gradient(to right, rgba(28, 69, 64, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 69, 64, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 88% 72% at 50% 34%, black 20%, transparent 88%);
+}
+
+/* Design I — Atmospheric Minimalism */
+.tlab-atmo[data-bg="I"] {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8f7 36%, #e7f0ef 74%, #d2e1e0 100%);
+}
+.tlab-atmo[data-bg="I"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 84% 58% at 50% 18%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 72% 48% at 24% 72%, rgba(88, 162, 167, 0.14), transparent 72%),
+    radial-gradient(ellipse 68% 48% at 82% 68%, rgba(199, 217, 216, 0.42), transparent 72%);
+}
+
+/* Design J — Signature Brand Experience (Matches Trace Lab Petrol/Daybreak Horizon) */
+.tlab-atmo[data-bg="J"] {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3f0 44%, #e5eeed 78%, #d4e2e1 100%);
+}
+.tlab-atmo[data-bg="J"] .tlab-atmo-layer--1 {
+  background:
+    radial-gradient(ellipse 95% 54% at 50% -4%, rgba(28, 69, 64, 0.16), rgba(88, 162, 167, 0.12) 45%, transparent 74%),
+    radial-gradient(ellipse 64% 48% at 10% 82%, rgba(58, 89, 100, 0.14), transparent 70%),
+    radial-gradient(ellipse 68% 44% at 92% 76%, rgba(88, 162, 167, 0.18), transparent 70%);
+}
+
+/* Gentle ambient drift when animations are enabled */
+@media (prefers-reduced-motion: no-preference) {
+  .tlab-atmo[data-motion="on"] .tlab-atmo-layer--1 {
+    animation: tlab-atmo-drift-1 26s ease-in-out infinite alternate;
+  }
+  .tlab-atmo[data-motion="on"] .tlab-atmo-layer--2 {
+    animation: tlab-atmo-drift-2 32s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes tlab-atmo-drift-1 {
+  0% { transform: translate3d(-1.4%, -1%, 0) scale(1.01); }
+  100% { transform: translate3d(1.6%, 1.2%, 0) scale(1.04); }
+}
+@keyframes tlab-atmo-drift-2 {
+  0% { transform: translate3d(1.2%, 1.4%, 0) scale(1.02); }
+  100% { transform: translate3d(-1.6%, -1.1%, 0) scale(1.05); }
+}

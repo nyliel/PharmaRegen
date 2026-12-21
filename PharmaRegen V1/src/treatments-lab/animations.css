@@ -1,0 +1,222 @@
+/* Layered treatment-specific optical animations & 10 animation personality profiles */
+.tlab-visual {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  background: #142c2a;
+}
+
+.tlab-visual-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(var(--img-scale, 1.015));
+  transition: transform 0.9s cubic-bezier(0.22, 0.72, 0.2, 1), filter 0.6s ease;
+  will-change: transform;
+}
+
+.tlab-visual:hover .tlab-visual-img {
+  --img-scale: 1.055;
+}
+
+.tlab-visual-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.56;
+  transition: opacity 0.45s ease;
+}
+
+.tlab-visual-sheen {
+  position: absolute;
+  inset: -40%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(199, 217, 216, 0.18) 51%,
+    transparent 64%
+  );
+  transform: translate3d(-48%, -18%, 0);
+  opacity: 0;
+}
+
+.tlab-visual-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(15, 31, 29, 0.22) 100%);
+}
+
+/* Pause everything cleanly when animations off or scrolled outside viewport */
+.tlab-visual[data-motion="off"] *,
+.tlab-visual[data-motion="off"]::before,
+.tlab-visual[data-inview="false"] * {
+  animation-play-state: paused !important;
+}
+
+.tlab-visual[data-motion="off"] .tlab-visual-overlay,
+.tlab-visual[data-motion="off"] .tlab-visual-sheen {
+  opacity: 0;
+}
+
+/* Animation intensity profiles per Design A–J */
+.tlab-visual[data-anim="A"] { --anim-mult: 1; --overlay-opacity: 0.42; }
+.tlab-visual[data-anim="B"] { --anim-mult: 0.85; --overlay-opacity: 0.58; }
+.tlab-visual[data-anim="C"] { --anim-mult: 0.9; --overlay-opacity: 0.68; }
+.tlab-visual[data-anim="D"] { --anim-mult: 1.25; --overlay-opacity: 0.36; }
+.tlab-visual[data-anim="E"] { --anim-mult: 1.1; --overlay-opacity: 0.72; }
+.tlab-visual[data-anim="F"] { --anim-mult: 0.95; --overlay-opacity: 0.62; }
+.tlab-visual[data-anim="G"] { --anim-mult: 1.15; --overlay-opacity: 0.52; }
+.tlab-visual[data-anim="H"] { --anim-mult: 0.8; --overlay-opacity: 0.6; }
+.tlab-visual[data-anim="I"] { --anim-mult: 1.4; --overlay-opacity: 0.34; }
+.tlab-visual[data-anim="J"] { --anim-mult: 1; --overlay-opacity: 0.56; }
+
+.tlab-visual[data-motion="on"] .tlab-visual-overlay {
+  opacity: var(--overlay-opacity, 0.52);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Light sheen sweep for glass / liquid / gallery / signature profiles */
+  .tlab-visual[data-motion="on"]:is([data-anim="A"], [data-anim="B"], [data-anim="C"], [data-anim="G"], [data-anim="J"]) .tlab-visual-sheen {
+    animation: tlab-sheen calc(11s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+  .tlab-visual[data-motion="on"]:is([data-anim="D"], [data-anim="I"]) .tlab-visual-sheen {
+    animation: tlab-sheen-soft calc(16s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+  .tlab-visual[data-motion="on"][data-anim="E"] .tlab-visual-sheen {
+    opacity: 0.5;
+    animation: tlab-pulse-glow calc(9s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+
+  /* Slow buoyant image breathing (subtle, never aggressive zooming) */
+  .tlab-visual[data-motion="on"]:is([data-anim="B"], [data-anim="F"], [data-anim="J"]) .tlab-visual-img {
+    animation: tlab-breathe calc(18s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+
+  /* 1. PRP — drifting suspended particles */
+  .tlab-visual[data-motion="on"] .tl-prp-p {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tlab-float-particle calc(12s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+  .tlab-visual[data-motion="on"] .tl-prp-p:nth-child(even) {
+    animation-direction: reverse;
+    animation-duration: calc(15s * var(--anim-mult, 1));
+  }
+
+  /* 2. Polynucleotides — undulating molecular ribbons */
+  .tlab-visual[data-motion="on"] .tl-pn-strand {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tlab-strand-sway calc(13s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+  .tlab-visual[data-motion="on"] .tl-pn-strand--b {
+    animation-delay: -6.5s;
+    animation-direction: reverse;
+  }
+
+  /* 3. Exosomes — floating double-membrane vesicles */
+  .tlab-visual[data-motion="on"] .tl-exo-orb {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tlab-vesicle-bob calc(14s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+  .tlab-visual[data-motion="on"] .tl-exo-orb:nth-child(even) {
+    animation-delay: -5s;
+    animation-direction: reverse;
+  }
+
+  /* 4. Keravive — flowing silky hair-like fibres */
+  .tlab-visual[data-motion="on"] .tl-ker-fibre {
+    stroke-dasharray: 220 90;
+    animation: tlab-fibre-flow calc(16s * var(--anim-mult, 1)) linear infinite;
+  }
+  .tlab-visual[data-motion="on"] .tl-ker-fibre:nth-child(even) {
+    animation-direction: reverse;
+    animation-duration: calc(20s * var(--anim-mult, 1));
+  }
+
+  /* 5. SkinPen — delicate microchannel lattice shimmer */
+  .tlab-visual[data-motion="on"] .tl-sp-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tlab-lattice-shimmer calc(7.5s * var(--anim-mult, 1)) ease-in-out infinite;
+  }
+
+  /* 6. HydraFacial Standard — soft concentric liquid ripples */
+  .tlab-visual[data-motion="on"] .tl-std-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tlab-ripple calc(9.5s * var(--anim-mult, 1)) ease-out infinite;
+  }
+
+  /* 7. HydraFacial Platinum — pearlescent refraction ribbons */
+  .tlab-visual[data-motion="on"] .tl-plat-band {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tlab-pearl-glide calc(14s * var(--anim-mult, 1)) ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tlab-visual-img { transform: none !important; transition: none !important; }
+  .tlab-visual-overlay, .tlab-visual-sheen { display: none; }
+}
+
+@keyframes tlab-sheen {
+  0%, 58% { opacity: 0; transform: translate3d(-52%, -16%, 0); }
+  74% { opacity: 0.72; }
+  100% { opacity: 0; transform: translate3d(52%, 18%, 0); }
+}
+@keyframes tlab-sheen-soft {
+  0%, 48% { opacity: 0; transform: translate3d(-44%, -10%, 0); }
+  70% { opacity: 0.42; }
+  100% { opacity: 0; transform: translate3d(44%, 12%, 0); }
+}
+@keyframes tlab-pulse-glow {
+  0%, 100% { opacity: 0.14; transform: translate3d(-8%, -6%, 0); }
+  50% { opacity: 0.46; transform: translate3d(8%, 6%, 0); }
+}
+@keyframes tlab-breathe {
+  0%, 100% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.015); }
+  50% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.045); }
+}
+@keyframes tlab-float-particle {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+  33% { transform: translate3d(6px, -8px, 0); opacity: 0.9; }
+  66% { transform: translate3d(-5px, -13px, 0); opacity: 0.6; }
+}
+@keyframes tlab-strand-sway {
+  0%, 100% { transform: translate3d(0, -3px, 0) skewX(-1.5deg); }
+  50% { transform: translate3d(0, 5px, 0) skewX(1.5deg); }
+}
+@keyframes tlab-vesicle-bob {
+  0%, 100% { transform: translate3d(0, 2px, 0) scale(0.98); }
+  50% { transform: translate3d(4px, -7px, 0) scale(1.04); }
+}
+@keyframes tlab-fibre-flow {
+  from { stroke-dashoffset: 310; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tlab-lattice-shimmer {
+  0%, 100% { opacity: 0.18; transform: scale(0.85); }
+  50% { opacity: 0.85; transform: scale(1.25); }
+}
+@keyframes tlab-ripple {
+  0% { opacity: 0.72; transform: scale(0.32); }
+  85% { opacity: 0; transform: scale(1.42); }
+  100% { opacity: 0; transform: scale(1.42); }
+}
+@keyframes tlab-pearl-glide {
+  0% { transform: translate3d(-10px, 6px, 0) rotate(-3deg); opacity: 0.35; }
+  100% { transform: translate3d(12px, -8px, 0) rotate(3deg); opacity: 0.72; }
+}

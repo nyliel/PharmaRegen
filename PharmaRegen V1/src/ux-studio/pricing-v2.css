@@ -1,0 +1,152 @@
+/* PricingV2 — P1 to P4 concepts */
+
+.pc2-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.pc2-panel {
+  padding: 24px;
+}
+
+.pc2-panel.is-bio {
+  border-radius: 36px;
+}
+
+.pc2-panel h2 {
+  margin: 0 0 14px;
+  font: 500 clamp(1.35rem, 2vw, 1.7rem)/1.2 var(--pr2-sans);
+  letter-spacing: -0.025em;
+}
+
+.pc2-table-head,
+.pc2-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) 120px 120px 120px 132px;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 4px;
+}
+
+.pc2-table-head {
+  font: 600 12.5px/1.2 var(--pr2-sans);
+  color: var(--pr2-slate);
+  border-bottom: 1px solid var(--pr2-border-strong);
+}
+
+.pc2-row + .pc2-row {
+  border-top: 1px solid var(--pr2-border);
+}
+
+.pc2-name a {
+  color: var(--pr2-ink);
+  font: 600 15.5px/1.3 var(--pr2-sans);
+  text-decoration: none;
+}
+
+.pc2-name a:hover {
+  color: var(--pr2-petrol);
+  text-decoration: underline;
+}
+
+.pc2-name small {
+  display: block;
+  margin-top: 3px;
+  font: 400 13px/1.4 var(--pr2-sans);
+  color: var(--pr2-muted);
+}
+
+.pc2-price-cell {
+  font: 600 15px/1.2 var(--pr2-sans);
+  color: var(--pr2-petrol);
+  text-decoration: none;
+}
+
+.pc2-price-cell:hover {
+  text-decoration: underline;
+}
+
+.pc2-empty {
+  color: var(--pr2-muted);
+  font-size: 14px;
+}
+
+/* P2 Biomorphic Cards */
+.pc2-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pc2-card {
+  padding: 22px;
+  border-radius: 32px;
+  display: grid;
+  gap: 12px;
+}
+
+.pc2-card-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pc2-rate-pill {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--pr2-border);
+  background: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  color: var(--pr2-ink);
+  min-width: 104px;
+}
+
+.pc2-rate-pill span {
+  font: 500 12px/1.2 var(--pr2-sans);
+  color: var(--pr2-muted);
+}
+
+.pc2-rate-pill strong {
+  font: 600 1.05rem/1.3 var(--pr2-sans);
+  color: var(--pr2-petrol);
+}
+
+/* Policy reassurance box */
+.pc2-policy {
+  margin-top: 24px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pc2-policy h3 {
+  margin: 0 0 6px;
+  font: 600 14.5px/1.3 var(--pr2-sans);
+  color: var(--pr2-petrol);
+}
+
+.pc2-policy p {
+  margin: 0;
+  font: 400 14px/1.55 var(--pr2-sans);
+  color: var(--pr2-muted);
+}
+
+@media (max-width: 860px) {
+  .pc2-table-head {
+    display: none;
+  }
+  .pc2-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+  .pc2-name {
+    grid-column: 1 / -1;
+  }
+  .pc2-cards,
+  .pc2-policy {
+    grid-template-columns: 1fr;
+  }
+}

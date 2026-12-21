@@ -1,0 +1,412 @@
+/* AboutZ — 8 genuinely distinct, ambitious founder-led About concepts (Z1–Z8)
+   Zero repetitive glass-card grids, zero CV look, zero dev warnings on canvas. */
+
+.az-root {
+  position: relative;
+  color: #18211f;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  padding-top: 84px;
+  padding-bottom: clamp(72px, 8vw, 112px);
+  background:
+    radial-gradient(64% 40% at 18% 4%, rgba(88, 162, 167, 0.14), transparent 66%),
+    linear-gradient(180deg, #faf9f6 0%, #f4f6f4 54%, #dcebe9 86%, #cde0df 100%);
+  overflow-x: clip;
+}
+
+.az-root.is-bio {
+  background:
+    radial-gradient(62% 38% at 80% 6%, rgba(88, 162, 167, 0.28), transparent 64%),
+    radial-gradient(58% 44% at 12% 48%, rgba(196, 222, 217, 0.56), transparent 68%),
+    radial-gradient(72% 42% at 68% 82%, rgba(138, 185, 187, 0.26), transparent 72%),
+    linear-gradient(180deg, #f6f7f4 0%, #ebf1ee 50%, #d9e6e3 82%, #cde0df 100%);
+}
+
+.az-root.is-paper {
+  background: linear-gradient(180deg, #fbfaf7 0%, #f7f5f0 64%, #e2ecea 88%, #cde0df 100%);
+}
+
+.az-wrap {
+  width: min(1220px, calc(100% - 2 * clamp(20px, 5vw, 72px)));
+  margin-inline: auto;
+}
+
+/* Portrait placeholder treatments — NO grey boxes, NO AI/stock faces */
+.az-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  background:
+    radial-gradient(68% 55% at 32% 24%, rgba(138, 185, 187, 0.44), transparent 68%),
+    radial-gradient(60% 50% at 74% 80%, rgba(28, 69, 64, 0.16), transparent 66%),
+    linear-gradient(162deg, #f1f5f4 0%, #d6e4e3 100%);
+  border: 1px solid rgba(28, 69, 64, 0.14);
+}
+
+.az-portrait[data-frame='mist'] {
+  border-radius: 28px;
+}
+
+.az-portrait[data-frame='arch'] {
+  border-radius: 999px 999px 24px 24px;
+}
+
+.az-portrait[data-frame='monograph'] {
+  border-radius: 4px;
+  border: 1px solid rgba(28, 69, 64, 0.24);
+  box-shadow: inset 0 0 0 12px rgba(255, 255, 255, 0.72);
+}
+
+.az-portrait.is-tall {
+  aspect-ratio: 3 / 4;
+}
+
+.az-portrait.is-small {
+  aspect-ratio: 1 / 1;
+  max-width: 124px;
+  padding: 12px;
+}
+
+.az-portrait.is-organic {
+  border-radius: 48% 52% 40% 60% / 38% 42% 46% 52%;
+}
+
+.az-monogram {
+  width: clamp(64px, 6vw, 88px);
+  height: clamp(64px, 6vw, 88px);
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(28, 69, 64, 0.2);
+  font: 500 clamp(24px, 2.4vw, 34px)/1 'Cormorant Garamond Variable', Georgia, serif;
+  color: #1c4540;
+}
+
+.az-portrait.is-small .az-monogram {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0;
+  font-size: 22px;
+}
+
+.az-portrait strong {
+  display: block;
+  font: 500 15px/1.3 'DM Sans', system-ui, sans-serif;
+  color: #1c4540;
+}
+
+.az-portrait span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #455856;
+}
+
+/* Signature wordmark variations (decorative typography, NOT forged handwriting) */
+.az-sig {
+  margin-top: clamp(28px, 3.6vw, 44px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(28, 69, 64, 0.16);
+}
+
+.az-sig-italic {
+  display: inline-block;
+  padding-right: 0.18em;
+  font: italic 500 clamp(2.2rem, 4.2vw, 3.3rem)/1.12 'Cormorant Garamond Variable', Georgia, serif;
+  color: #1c4540;
+  letter-spacing: -0.015em;
+}
+
+.az-sig-reveal {
+  display: inline-block;
+  padding-right: 0.18em;
+  font: italic 500 clamp(2.2rem, 4.2vw, 3.3rem)/1.12 'Cormorant Garamond Variable', Georgia, serif;
+  color: #1c4540;
+  letter-spacing: -0.015em;
+  animation: az-wipe 1.1s cubic-bezier(0.22, 0.78, 0.2, 1) both;
+}
+
+@keyframes az-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 -0.2em 0 0);
+    opacity: 1;
+  }
+}
+
+.az-sig-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.az-sig-monogram i {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 69, 64, 0.28);
+  display: grid;
+  place-items: center;
+  font: 500 18px/1 'Cormorant Garamond Variable', Georgia, serif;
+  font-style: normal;
+  color: #1c4540;
+}
+
+.az-sig-monogram b {
+  font: 500 22px/1.1 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #18211f;
+}
+
+.az-sig-minimal {
+  font: 600 16px/1.2 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: #18211f;
+}
+
+.az-sig-role {
+  display: block;
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: #455856;
+}
+
+/* Shared editorial typography */
+.az-display {
+  margin: 0 0 18px;
+  font: 500 clamp(2.4rem, 5.2vw, 4.4rem)/1.03 'Cormorant Garamond Variable', Georgia, serif;
+  letter-spacing: -0.03em;
+  color: #13312d;
+}
+
+.az-sans-display {
+  margin: 0 0 18px;
+  font: 500 clamp(2.2rem, 4.4vw, 3.7rem)/1.06 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.038em;
+  color: #18211f;
+}
+
+.az-lead {
+  margin: 0;
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  line-height: 1.62;
+  color: #364745;
+  max-width: 56ch;
+}
+
+.az-body {
+  font-size: 16px;
+  line-height: 1.72;
+  color: #293836;
+  max-width: 62ch;
+}
+
+.az-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+
+.az-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(125deg, #3a5964, #1c4540);
+  color: #ffffff;
+  font: 500 14.5px/1 'DM Sans', system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.az-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #1c4540;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(28, 69, 64, 0.35);
+}
+
+/* Z1 — Personal Introduction */
+.az-z1-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 44%) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) 0;
+}
+
+/* Z2 — Unboxed Founder's Letter */
+.az-z2-layout {
+  display: grid;
+  grid-template-columns: minmax(140px, 210px) minmax(0, 680px);
+  gap: clamp(28px, 6vw, 84px);
+  padding: clamp(36px, 6vw, 84px) 0;
+  align-items: start;
+}
+
+.az-z2-margin {
+  position: sticky;
+  top: 108px;
+  display: grid;
+  gap: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #455856;
+}
+
+.az-z2-letter p {
+  margin: 0 0 22px;
+  font-size: clamp(1.06rem, 1.35vw, 1.2rem);
+  line-height: 1.76;
+  color: #21302e;
+}
+
+/* Z3 — Scroll-paced Founder Story */
+.az-z3-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 38%) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+  padding: clamp(28px, 4vw, 56px) 0;
+}
+
+.az-z3-sticky {
+  position: sticky;
+  top: 108px;
+}
+
+.az-z3-chapter {
+  padding: clamp(28px, 4vw, 48px) 0;
+  border-top: 1px solid rgba(28, 69, 64, 0.14);
+}
+
+.az-z3-chapter h2 {
+  margin: 8px 0 12px;
+  font: 500 clamp(1.65rem, 2.8vw, 2.35rem)/1.12 'Cormorant Garamond Variable', Georgia, serif;
+  color: #13312d;
+}
+
+/* Z4 — Monumental Portrait Experience */
+.az-z4-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 420px) 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px) 0;
+}
+
+.az-z4-headline {
+  position: relative;
+  z-index: 2;
+  margin-right: -60px;
+}
+
+/* Z5 — Clinical Philosophy */
+.az-z5-list {
+  margin-top: 42px;
+  border-top: 1px solid rgba(28, 69, 64, 0.16);
+}
+
+.az-z5-row {
+  display: grid;
+  grid-template-columns: 80px minmax(200px, 1fr) minmax(0, 1.5fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: clamp(24px, 3vw, 38px) 0;
+  border-bottom: 1px solid rgba(28, 69, 64, 0.16);
+}
+
+.az-z5-num {
+  font: 500 1.35rem/1 'Cormorant Garamond Variable', Georgia, serif;
+  color: #3a5964;
+}
+
+/* Z6 — The Conversation */
+.az-z6-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  padding: clamp(28px, 4vw, 56px) 0;
+  align-items: start;
+}
+
+.az-z6-qa {
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(28, 69, 64, 0.16);
+}
+
+.az-z6-qa:first-child {
+  border-top: 1px solid rgba(28, 69, 64, 0.16);
+}
+
+.az-z6-qa h2 {
+  margin: 0 0 10px;
+  font: 500 clamp(1.32rem, 2vw, 1.72rem)/1.2 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #13312d;
+}
+
+/* Z8 — Signature Founder Thesis */
+.az-z8-thesis {
+  padding: clamp(32px, 6vw, 72px) 0 clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid rgba(28, 69, 64, 0.16);
+}
+
+.az-z8-quote {
+  margin: clamp(32px, 5vw, 56px) 0;
+  padding: clamp(28px, 4vw, 48px) 0;
+  border-block: 1px solid rgba(28, 69, 64, 0.16);
+  font: italic 400 clamp(1.65rem, 3vw, 2.5rem)/1.28 'Cormorant Garamond Variable', Georgia, serif;
+  color: #1c4540;
+  max-width: 28ch;
+}
+
+/* Motion off & Reduced motion */
+.az-root[data-motion='off'] .az-sig-reveal {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-sig-reveal {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .az-z1-grid,
+  .az-z2-layout,
+  .az-z3-grid,
+  .az-z4-stage,
+  .az-z5-row,
+  .az-z6-grid {
+    grid-template-columns: 1fr;
+  }
+  .az-z2-margin,
+  .az-z3-sticky {
+    position: static;
+  }
+  .az-z4-headline {
+    margin-right: 0;
+  }
+  .az-portrait.is-tall,
+  .az-z1-grid .az-portrait {
+    max-width: 380px;
+  }
+}
