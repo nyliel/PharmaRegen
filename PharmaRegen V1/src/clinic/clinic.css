@@ -44,7 +44,6 @@
 .clinic-check a.clinic-link{display:inline;min-height:auto;padding:0}
 .clinic-book{width:100%;max-width:none;margin:0;padding:0}
 .pr-mast+main>.clinic-book .booking-stage{
-  margin-top:calc(-1 * var(--nav-space));
   padding-top:calc(var(--nav-space) + clamp(24px,4svh,48px));
 }
 .website:has(.booking-stage) .base.barrier{
