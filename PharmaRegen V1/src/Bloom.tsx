@@ -5,6 +5,8 @@ import {ChampagneHorizon} from './ChampagneHorizon'
 import {money,type Data,type Service} from './catalog'
 import {treatments} from './science/data'
 import {ConcernArt,ScienceArt} from './BloomArt'
+import {FounderIntro} from './site/FounderIntro'
+import {SITE_COPY} from './site/copy'
 import './bloom.css'
 
 function Landing(){
@@ -140,18 +142,19 @@ export function Bloom({data,children}:{data:Data;children:ReactNode}){
   <Landing/>
   <section className="welcome">
    <div id="introduction">
-    <h2>Your skin. Your hair. <br/>Your individuality.</h2>
-    <p>{data.settings.about||'We start by listening to what matters to you. Together, we look at the evidence, what treatment might change and how it would fit into your life.'}</p>
+    <h2>{SITE_COPY.homeWelcomeHeading}</h2>
+    <p>{data.settings.about||SITE_COPY.homeWelcomeBody}</p>
    </div>
   </section>
   <Concerns/>
   <Research services={data.services}/>
   <Finder services={data.services}/>
   <Journey/>
+  <FounderIntro/>
   <section className="reassurance"><div><h2>Before your visit</h2><a href="/faq" className="textlink">All questions <ArrowRight/></a></div>{children}</section>
   <section className="invite">
-   <h2>Let’s talk about you.</h2>
-   <p>Have a question before you book? <a href="/contact">Contact the clinic</a> to arrange a consultation.</p>
+   <h2>{SITE_COPY.homeCtaHeading}</h2>
+   <p>{SITE_COPY.homeCtaBody} <a href="/contact">Contact the clinic</a> if you’d like to ask first.</p>
    <a className="btn" href="/booking">Book an appointment <ArrowRight/></a>
   </section>
  </div>

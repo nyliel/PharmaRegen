@@ -1,6 +1,7 @@
 @import "./brand/locked-identity.css";
 @import "./variants.css";
-@import "./navigation.css";
+@import "./site/navbar.css";
+@import "./site/system.css";
 @import "./horizon.css";
 :root{--bg:#fff;--surface:#fff;--ink:#18211f;--muted:#4d605e;--accent:#1c4540;--line:#d4cdc4;--tint:#f5f3f0;--serif:"Google Sans Flex",Arial,sans-serif;--sans:"Google Sans Flex",Arial,sans-serif;--glass:#fffd;--edge:max(6.75vw,(100vw - 1344px)/2);--radius:18px}
 *{box-sizing:border-box}

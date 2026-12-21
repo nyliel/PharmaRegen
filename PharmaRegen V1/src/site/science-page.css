@@ -1,0 +1,196 @@
+/* SciencePage — Approved S3 Biomorphic preserving existing Diagram.tsx & clinical SVG */
+
+.s3-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.s3-tab {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--pr-border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--pr-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.s3-tab:hover {
+  color: var(--pr-ink);
+  background: #ffffff;
+}
+
+.s3-tab[aria-pressed='true'] {
+  background: var(--pr-petrol);
+  border-color: var(--pr-petrol);
+  color: #ffffff;
+}
+
+.s3-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.s3-card {
+  padding: 24px;
+  border-radius: 36px;
+}
+
+.s3-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.s3-head span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pr-slate);
+}
+
+.s3-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pr-border-strong);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--pr-petrol);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.s3-diagram-box {
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 69, 64, 0.08);
+  padding: 12px;
+  overflow: auto;
+}
+
+.s3-diagram-box.is-zoomed > * {
+  transform: scale(1.26);
+  transform-origin: top center;
+}
+
+.s3-caveat {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(28, 69, 64, 0.06);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pr-ink);
+}
+
+.s3-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.s3-panel h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--pr-ink);
+}
+
+.s3-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.s3-layers button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pr-border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--pr-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.s3-layers button[aria-pressed='true'] {
+  background: #ffffff;
+  color: var(--pr-petrol);
+  border-color: var(--pr-petrol);
+}
+
+.s3-body {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--pr-ink);
+}
+
+.s3-body p {
+  margin: 0 0 12px;
+}
+
+.s3-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.s3-sources a {
+  color: var(--pr-petrol);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.s3-sources a:hover {
+  text-decoration: underline;
+}
+
+.s3-glossary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.s3-term {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--pr-border);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--pr-muted);
+}
+
+.s3-term strong {
+  color: var(--pr-petrol);
+}
+
+.s3-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+@media (max-width: 920px) {
+  .s3-grid {
+    grid-template-columns: 1fr;
+  }
+}

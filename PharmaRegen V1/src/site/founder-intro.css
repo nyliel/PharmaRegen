@@ -1,0 +1,66 @@
+/* Founder introduction extracted from H3 Signature for Homepage H1 */
+
+.fi-band {
+  width: var(--measure);
+  margin: 0 auto var(--space);
+  padding-top: clamp(16px, 2vw, 32px);
+}
+
+.fi-inner {
+  display: grid;
+  grid-template-columns: clamp(132px, 16vw, 196px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 52px) 0;
+}
+
+.fi-portrait {
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(20px, 2.4vw, 30px);
+  background:
+    radial-gradient(68% 58% at 32% 24%, rgba(138, 185, 187, 0.36), transparent 68%),
+    linear-gradient(160deg, #f3f7f6 0%, #dceae9 100%);
+  border: 1px solid rgba(28, 69, 64, 0.12);
+  display: grid;
+  place-items: center;
+}
+
+.fi-monogram {
+  width: clamp(54px, 5vw, 72px);
+  height: clamp(54px, 5vw, 72px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(28, 69, 64, 0.18);
+  color: var(--pr-petrol);
+  font: 500 clamp(20px, 2vw, 26px)/1 'Cormorant Garamond Variable', Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.fi-copy h2 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 470;
+  line-height: 1.1;
+  letter-spacing: -0.036em;
+  color: var(--deep);
+}
+
+.fi-copy p {
+  margin: 0 0 18px;
+  max-width: 58ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .fi-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .fi-portrait {
+    width: 132px;
+  }
+}
