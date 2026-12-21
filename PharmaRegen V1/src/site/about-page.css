@@ -4,7 +4,7 @@
   position: relative;
   z-index: 0;
   color: #18211f;
-  padding: clamp(28px, 4vw, 56px) var(--pr-edge) clamp(72px, 8vw, 112px);
+  padding: calc(var(--nav-space) + clamp(28px, 4vw, 56px)) var(--pr-edge) clamp(72px, 8vw, 112px);
   min-height: 70vh;
   background:
     radial-gradient(62% 38% at 80% 6%, rgba(88, 162, 167, 0.28), transparent 64%),

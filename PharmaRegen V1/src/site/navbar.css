@@ -4,14 +4,6 @@
   --nav-space: 84px;
 }
 
-.pr-mast + main {
-  padding-top: var(--nav-space);
-}
-
-.pr-mast + main > .home {
-  margin-top: calc(-1 * var(--nav-space));
-}
-
 .pr-mast {
   position: fixed;
   z-index: 60;
