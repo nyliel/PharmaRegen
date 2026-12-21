@@ -1,0 +1,202 @@
+/* TreatmentsPage — Approved T3 Atmospheric compact 2-column horizontal cards */
+
+.t3-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.t3-card {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px;
+  align-items: center;
+  border-radius: 22px;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.t3-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 22px 48px -24px rgba(19, 49, 45, 0.3);
+}
+
+.t3-thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #dce8e7;
+}
+
+.t3-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 500ms ease;
+}
+
+.t3-card:hover .t3-thumb img {
+  transform: scale(1.04);
+}
+
+.t3-body {
+  min-width: 0;
+}
+
+.t3-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.t3-meta {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pr-slate);
+}
+
+.t3-price {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--pr-petrol);
+}
+
+.t3-price small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--pr-muted);
+}
+
+.t3-body h2 {
+  margin: 4px 0 5px;
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--pr-ink);
+}
+
+.t3-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--pr-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.t3-status {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pr-slate);
+}
+
+.t3-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.t3-actions .pr-cta-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+
+.t3-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--pr-border-strong);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--pr-petrol);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.t3-compare-btn[aria-pressed='true'] {
+  background: var(--pr-petrol);
+  border-color: var(--pr-petrol);
+  color: #ffffff;
+}
+
+/* Comparison dock & side-by-side drawer */
+.t3-compare-dock {
+  position: sticky;
+  bottom: 16px;
+  z-index: 25;
+  margin-top: 26px;
+  padding: 12px 18px;
+  border-radius: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.t3-compare-panel {
+  margin-top: 18px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.t3-compare-col h3 {
+  margin: 0 0 6px;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--pr-ink);
+}
+
+.t3-compare-col dl {
+  margin: 12px 0 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.t3-compare-col dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pr-slate);
+}
+
+.t3-compare-col dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pr-ink);
+}
+
+@media (max-width: 980px) {
+  .t3-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .t3-card {
+    grid-template-columns: 1fr;
+  }
+  .t3-thumb {
+    aspect-ratio: 16 / 10;
+  }
+  .t3-compare-panel {
+    grid-template-columns: 1fr;
+  }
+}

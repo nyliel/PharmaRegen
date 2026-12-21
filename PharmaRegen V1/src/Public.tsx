@@ -1,6 +1,9 @@
 import {useEffect,useState,lazy,Suspense,type ReactNode} from 'react'
 import {ArrowUpRight,ArrowRight,ArrowLeft,Plus,ChevronRight} from 'lucide-react'
-import {Header} from './Header'
+import {Navbar} from './site/Navbar'
+import {TreatmentsPage} from './site/TreatmentsPage'
+import {SciencePage} from './site/SciencePage'
+import {PricingPage} from './site/PricingPage'
 import {Bloom} from './Bloom'
 import {TurningLeaf} from './TurningLeaf'
 import {Brand as Identity} from './brand'
@@ -22,7 +25,7 @@ const departments=[['/hair','Hair & scalp'],['/skin','Skin & face']]
 export function Footer({v=1,settings:s={}}:{v?:number;settings?:Data['settings']}){
  const sets=[['Explore',...departments.map(x=>x[0]),'/compare','/pricing','/science','/journal'],['Your visit','/booking','/manage','/preparation','/aftercare','/faq'],['The clinic','/about','/practitioners','/contact','/privacy','/cookies','/terms','/accessibility']]
  const names:Record<string,string>={...pages,'/booking':'Book appointment','/manage':'Manage booking','/terms':'Terms','/pricing':'Pricing','/science':'Our science','/faq':'FAQs','/practitioners':'Practitioners'}
- if(v===1)return <footer className="base barrier">
+ if(v===1)return <footer className="base barrier pr-footer-seamless">
   <div className="membrane" aria-hidden="true"/>
   <section>
    <a className="foot-logo" href="/"><TurningLeaf/>PharmaRegen</a>
@@ -197,7 +200,8 @@ function Inside({path,data,l}:{path:string;data:Data;l:Layout}){
  return <><h1>{pages[path]||'Page unavailable'}</h1>{body}</>
 }
 export default function Public({path,data,layout:l,children}:{path:string;data:Data;layout:Layout;children?:ReactNode}){
- return <div className="website" id="top"><a href="#main" className="skip">Skip to content</a><Header v={l.Navigation} path={path}/>
- <main id="main">{children||(path==='/'?<Home data={data} layout={l}/>:<div className="inset"><Inside path={path} data={data} l={l}/></div>)}</main>
+ const content=children||(path==='/'?<Home data={data} layout={l}/>:path==='/treatments'?<TreatmentsPage services={data.services} initialCategory="all"/>:path==='/hair'?<TreatmentsPage services={data.services} initialCategory="hair"/>:path==='/skin'?<TreatmentsPage services={data.services} initialCategory="skin"/>:path==='/science'?<SciencePage services={data.services}/>:path==='/pricing'?<PricingPage services={data.services}/>:<div className="inset"><Inside path={path} data={data} l={l}/></div>)
+ return <div className="website" id="top"><a href="#main" className="skip">Skip to content</a><Navbar path={path}/>
+ <main id="main">{content}</main>
  <Footer v={l.Footer} settings={data.settings}/></div>
 }

@@ -1,0 +1,345 @@
+/* ============================================================================
+   PharmaRegen — Production Design System & Site-Wide Seamless Wave Footer
+   Trace Lab Petrol / Daybreak palette, selective elevation-based glass,
+   zero uppercase dashed eyebrows, zero white footer seam.
+   ============================================================================ */
+
+:root {
+  --pr-petrol: #1c4540;
+  --pr-petrol-deep: #13312d;
+  --pr-slate: #3a5964;
+  --pr-aqua: #58a2a7;
+  --pr-seafoam: #8ab9bb;
+  --pr-daybreak: #f5f3f0;
+  --pr-ink: #18211f;
+  --pr-muted: #455856;
+  --pr-border: rgba(28, 69, 64, 0.14);
+  --pr-border-strong: rgba(28, 69, 64, 0.24);
+  --pr-max: 1240px;
+  --pr-edge: clamp(18px, 4.8vw, 68px);
+}
+
+/* Keep main clickable above the overlapping seamless footer ramp */
+.website > main {
+  position: relative;
+  z-index: 2;
+}
+
+/* Selective glass utilities (never nest frosted inside frosted) */
+.pr-lit {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 249, 248, 0.72) 100%);
+  border: 1px solid var(--pr-border);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(28, 69, 64, 0.05),
+    0 18px 44px -26px rgba(19, 49, 45, 0.22);
+}
+
+.pr-frosted {
+  background: rgba(246, 249, 248, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 28px -16px rgba(19, 49, 45, 0.2);
+}
+
+/* Shared continuous atmospheric canvases for inner pages */
+.pr-canvas {
+  position: relative;
+  z-index: 0;
+  padding: clamp(22px, 3vw, 40px) var(--pr-edge) clamp(72px, 8vw, 112px);
+  min-height: 68vh;
+  overflow-x: clip;
+}
+
+.pr-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pr-canvas-atm::before {
+  background:
+    radial-gradient(78% 42% at 50% -4%, rgba(138, 185, 187, 0.34), transparent 70%),
+    radial-gradient(60% 38% at 14% 40%, rgba(220, 235, 233, 0.62), transparent 72%),
+    radial-gradient(72% 40% at 86% 74%, rgba(138, 185, 187, 0.26), transparent 74%),
+    linear-gradient(180deg, #f7f6f3 0%, #f1f4f3 42%, #e2edec 72%, #cde0df 100%);
+}
+
+.pr-canvas-bio::before {
+  background:
+    radial-gradient(58% 40% at 82% 8%, rgba(138, 185, 187, 0.36), transparent 66%),
+    radial-gradient(66% 46% at 10% 36%, rgba(196, 222, 217, 0.54), transparent 70%),
+    radial-gradient(60% 42% at 78% 70%, rgba(88, 162, 167, 0.2), transparent 68%),
+    linear-gradient(180deg, #f5f6f2 0%, #ecf2ef 48%, #dce7e3 78%, #cde0dc 100%);
+}
+
+.pr-canvas-sig::before {
+  background:
+    radial-gradient(64% 40% at 16% 6%, rgba(88, 162, 167, 0.24), transparent 66%),
+    radial-gradient(56% 38% at 84% 12%, rgba(138, 185, 187, 0.32), transparent 68%),
+    radial-gradient(76% 46% at 32% 58%, rgba(222, 236, 234, 0.54), transparent 70%),
+    linear-gradient(180deg, #f6f5f2 0%, #eef4f2 44%, #dfe9e8 76%, #cde0df 100%);
+}
+
+.pr-inner {
+  width: min(var(--pr-max), 100%);
+  margin-inline: auto;
+}
+
+.pr-page-intro {
+  max-width: 72ch;
+  padding: 20px 0 28px;
+}
+
+.pr-page-intro h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.15rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.036em;
+  color: var(--pr-ink);
+}
+
+.pr-page-intro p {
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  line-height: 1.6;
+  color: var(--pr-muted);
+  max-width: 60ch;
+}
+
+/* Buttons & links */
+.pr-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(125deg, var(--pr-slate), var(--pr-petrol));
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 20px -10px rgba(28, 69, 64, 0.42);
+}
+
+.pr-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 24px -10px rgba(28, 69, 64, 0.5);
+}
+
+.pr-cta-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--pr-border-strong);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--pr-petrol);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.pr-cta-quiet:hover {
+  background: #ffffff;
+  border-color: var(--pr-petrol);
+}
+
+.pr-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--pr-petrol);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms ease;
+}
+
+.pr-inline-link:hover {
+  border-bottom-color: var(--pr-petrol);
+}
+
+.pr-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pr-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+}
+
+.pr-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pr-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.pr-seg button:hover {
+  color: var(--pr-ink);
+}
+
+.pr-seg button[aria-pressed='true'] {
+  background: #ffffff;
+  color: var(--pr-petrol);
+  box-shadow: 0 2px 10px -4px rgba(19, 49, 45, 0.22);
+}
+
+/* Inset wrapper override so existing secondary pages blend seamlessly too */
+.website .inset {
+  min-height: 62vh;
+  padding-bottom: clamp(72px, 8vw, 112px);
+  background:
+    radial-gradient(80% 420px at 50% -180px, rgba(88, 162, 167, 0.16), transparent 64%),
+    linear-gradient(180deg, #f6f5f2 0%, #f1f4f3 48%, #dceae9 82%, #cde0df 100%);
+}
+
+/* ============================================================================
+   SEAMLESS WAVE FOOTER — Shared across Homepage and every inner route
+   Zero opaque #fff top stop, zero hard seam, gradual wave emergence.
+   ============================================================================ */
+.website .base.barrier.pr-footer-seamless {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  padding-top: 32px;
+  border: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #cde0df 0%,
+    #a8c8c9 18%,
+    #77a1a5 34%,
+    #3a5964 52%,
+    #1c4540 70%,
+    #13312d 100%
+  );
+}
+
+.website .base.barrier.pr-footer-seamless::before {
+  content: none;
+}
+
+.website .base.barrier.pr-footer-seamless .membrane {
+  margin-top: 0;
+  margin-bottom: 24px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 26%,
+    rgba(0, 0, 0, 0.78) 60%,
+    #000000 88%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 26%,
+    rgba(0, 0, 0, 0.78) 60%,
+    #000000 88%
+  );
+}
+
+.website .base.barrier.pr-footer-seamless small {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.website .base.barrier.pr-footer-seamless small a {
+  color: #ffffff;
+}
+
+/* Homepage final section ends in exact #cde0df matching the footer top stop */
+.bloom .invite {
+  padding-bottom: clamp(72px, 8vw, 128px);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    rgba(241, 246, 245, 0.88) 44%,
+    #cde0df 100%
+  );
+}
+
+@media (max-width: 700px) {
+  .website .base.barrier.pr-footer-seamless {
+    margin-top: 0;
+    padding-top: 20px;
+    background: linear-gradient(
+      180deg,
+      #cde0df 0%,
+      #a1c3c4 14%,
+      #6e979c 28%,
+      #3a5964 44%,
+      #1c4540 60%,
+      #13312d 100%
+    );
+  }
+  .bloom .invite {
+    padding-bottom: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-cta-btn,
+  .pr-cta-quiet,
+  .pr-seg button {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pr-lit,
+  .pr-frosted {
+    background: #fbfaf7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .pr-lit,
+  .pr-frosted {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
