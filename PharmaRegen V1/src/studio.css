@@ -1,0 +1,30 @@
+.showcase{padding:3vw 5vw;max-width:1800px;margin:auto}
+.studiohead,.labtools,.reportlist,.samples{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+.studiohead{justify-content:space-between}
+.studiohead>span{font-size:28px}
+.showcase button,.lab select,.lab input{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:11px 14px;min-height:46px;font-size:15px;max-width:100%}
+.showcase button:hover,.showcase button[aria-pressed=true]{color:white;background:var(--accent)}
+.cover{padding:6%;background:linear-gradient(90deg,#f5f3f0eb,transparent),url(/pictures/hero.webp) center 40%/cover;border-radius:26px}
+.cover h1{margin:12px 0;font-size:clamp(42px,6vw,92px)}
+.toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0 60px}
+.toolgrid a{text-decoration:none}
+.toolgrid .spotlight-card{height:100%;padding:clamp(18px,2vw,32px)}
+.toolgrid svg{color:var(--accent)}
+.toolgrid svg+svg{float:right}
+.toolgrid h3{margin-top:38px}
+.toolgrid p{font-size:15px;margin:0}
+.reportlist a{display:flex;gap:18px;border-bottom:1px solid var(--line);padding:14px 0;text-decoration:none;text-transform:capitalize}
+.lab h1{font-size:clamp(40px,4vw,68px)}
+.lab label{display:grid;gap:5px;min-width:150px;font-size:14px}
+.labtools{align-items:end}
+.lab details{padding:15px 0;border-block:1px solid var(--line);margin:16px 0}
+.lab details[open] summary{margin-bottom:20px}
+.sample,.motionbox{flex:1;min-width:0}
+.samples{flex-wrap:nowrap}
+.samplebox{overflow:hidden;display:flex;justify-content:center;height:680px;margin-top:14px;background:var(--line);border-radius:16px;border:1px solid var(--line)}
+.samplebox iframe{border:0;transform-origin:center top;flex:none;background:var(--bg)}
+.motionbox{padding:6%;background:url(/pictures/skin-sm.webp) center/cover;border-radius:20px;overflow:hidden}
+.motionbox h2{margin-top:55px}
+.motionbox button{margin-top:32px}
+@media(max-width:930px){.toolgrid{grid-template-columns:1fr 1fr}.samples{display:block}.sample,.motionbox{margin-top:16px}}
+@media(max-width:580px){.showcase{padding-block:25px}.cover{padding:12% 5%;background-position:30%}.toolgrid{grid-template-columns:1fr;gap:10px}.toolgrid h3{margin-top:16px}.lab label{min-width:100%}}

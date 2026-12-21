@@ -1,0 +1,125 @@
+@font-face{
+  font-family:"Google Sans Flex";font-style:normal;font-weight:350 750;font-display:swap;
+  src:url('/identity/google-sans-flex.woff2') format('woff2');
+}
+.bloom{
+  --ivory:#efe1d1;--warm:#d6b898;--bronze:#b58a60;--rich:#90613c;--deep:#70492d;
+  --measure:min(85vw,1190px);
+  background:white;
+}
+.horizon{
+  position:relative;isolation:isolate;overflow:hidden;background:#fff;color:#fff;
+  height:100vh;height:100svh;
+}
+@property --spread{syntax:"<number>";inherits:false;initial-value:1}
+.champagne{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(
+    ellipse calc(var(--pr-horizon-arc,95%) * var(--spread,1)) calc(96% * var(--spread,1)) at var(--pr-horizon-pos,50% 106%),
+    var(--pr-horizon-stops)
+  );
+}
+.champagne::before{
+  mask-image:var(--pr-horizon-grain-mask,linear-gradient(transparent 5%,black 53%));
+  background-position:center bottom;
+}
+.turning-leaf{overflow:visible}
+.turning-leaf path{transform-box:fill-box;transform-origin:center}
+.horizon>.turning-leaf{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  height:min(85.23%,158vw);width:auto;max-width:none;pointer-events:none;
+  mask-image:radial-gradient(ellipse 26% 12% at 50% 45%,#0005 56%,black);
+}
+.horizon .turning-leaf path{
+  stroke:url(#leaf-edge);stroke-width:.21;stroke-linejoin:round;
+  filter:drop-shadow(0 .6px 1.2px rgba(0,0,0,.08));
+}
+.glint{opacity:0}
+.horizon .signature{
+  position:absolute;top:37.5%;transform:translateY(-.5em);width:100%;text-align:center;
+  font-size:clamp(36px,min(12.2vw,10svh),116px);
+}
+.signature h1{
+  font:480 1em/1 "Google Sans Flex",Arial,sans-serif;font-variation-settings:"ROND" 46;
+  letter-spacing:-.042em;margin:0;color:#fff;text-shadow:0 2px 16px #70492d2b;
+}
+.signature p{
+  color:#fff;font-weight:425;font-size:clamp(16px,min(4.4vw,2.55svh),28px);
+  text-shadow:0 1px 7px #70492d7a;
+  margin:clamp(10px,1.6svh,21px) auto 0;line-height:1.35;
+}
+.explore-glass{
+  display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;
+  width:max-content;min-height:44px;margin:clamp(20px,3.8svh,44px) auto 0;padding:0 24px;
+  color:white;font:480 14px/1.3 var(--sans);letter-spacing:-.01em;text-decoration:none;
+  border:1px solid #ffffff80;border-radius:50px;background:#70492d92;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 1px #ffffff30,0 5px 16px #70492d1a;
+}
+.explore-glass::before{
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(130deg,#ffffff42,transparent 54%,#ffffff14);
+  opacity:.52;transition:opacity .4s;
+}
+.explore-glass:is(:hover,:focus-visible)::before{opacity:1}
+.descend{
+  position:absolute;bottom:max(4vh,env(safe-area-inset-bottom));left:calc(50% - 24px);
+  width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#ffffff;
+  filter:drop-shadow(0 1px 4px rgba(54,37,25,.28));
+}
+.descend svg{width:26px;transition:transform .3s}
+.descend:hover svg{transform:translateY(4px)}
+@media(max-height:580px){
+  /* The drawn leaf spans 88 of the 100 viewBox units. Reserve room for both controls. */
+  .horizon>.turning-leaf{
+    height:min(85.23%,158vw,calc((100% - 124px) / .88));top:calc(50% + 6px);
+    mask-image:radial-gradient(ellipse 38% 13% at 50% 45%,#0005 66%,black);
+  }
+  .descend{bottom:max(4px,env(safe-area-inset-bottom))}
+  .explore-glass{margin-top:12px}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .horizon>.turning-leaf{transform:translate(-50%,-50%) translate(var(--shift,0px,0px));transition:transform .82s cubic-bezier(.2,.62,.22,1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .horizon.in-view .glint{animation:glide 24s ease-in-out infinite}
+  [data-assembly] .champagne{animation:pr-rise var(--pr-bloom-duration,1420ms) var(--pr-bloom-ease,cubic-bezier(.28,.42,.2,1)) backwards}
+  [data-assembly] .champagne::before{animation:pr-grain 850ms ease 370ms backwards}
+  [data-assembly] .website:has(.bloom){--settle:var(--pr-assembly-ease,cubic-bezier(.28,.12,.18,1))}
+  [data-assembly] :is(.horizon,.pr-leaf) .leaf-upper{animation:pr-upper 1050ms var(--settle) var(--pr-leaf-upper-delay,480ms) backwards}
+  [data-assembly] :is(.horizon,.pr-leaf) .leaf-middle{animation:pr-middle 870ms var(--settle) var(--pr-leaf-middle-delay,690ms) backwards}
+  [data-assembly] :is(.horizon,.pr-leaf) .leaf-lower{animation:pr-lower 1020ms var(--settle) var(--pr-leaf-lower-delay,560ms) backwards}
+  [data-assembly] .signature h1{animation:pr-name 590ms var(--settle) var(--pr-wordmark-delay,1270ms) backwards}
+  [data-assembly] .signature p{animation:pr-name 550ms var(--settle) var(--pr-tagline-delay,1570ms) backwards}
+  [data-assembly] .explore-glass{animation:pr-action 490ms var(--settle) var(--pr-cta-delay,1770ms) backwards}
+  [data-assembly] .website:has(.bloom) .pr-mast{animation:pr-glass 460ms var(--settle) var(--pr-navbar-delay,280ms) backwards}
+  [data-assembly] .descend{animation:pr-arrive 460ms var(--settle) var(--pr-arrow-delay,1940ms) backwards}
+  [data-assembly="waiting"] :is(.pr-mast,.pr-leaf path,.horizon *){animation-play-state:paused!important}
+}
+@keyframes glide{
+  0%,24%{opacity:0;transform:translate(-44%,-36%)}
+  33%,44%{opacity:1}
+  54%,100%{opacity:0;transform:translate(44%,36%)}
+}
+@keyframes pr-action{from{opacity:0;transform:translateY(6px)}}
+@keyframes pr-rise{from{opacity:0;--spread:.06}to{opacity:1;--spread:1}}
+@keyframes pr-grain{from{opacity:0}}
+@keyframes pr-upper{from{opacity:0;transform:translate(-29%,-24%) rotate(-8deg)}}
+@keyframes pr-lower{from{opacity:0;transform:translate(29%,24%) rotate(8deg)}}
+@keyframes pr-middle{from{opacity:0;transform:scale(.78)}}
+@keyframes pr-name{from{opacity:0;transform:translateY(10px)}}
+@keyframes pr-glass{from{opacity:0;transform:translateY(-5px)}}
+@keyframes pr-arrive{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-transparency:reduce){
+  .explore-glass{background:var(--deep);backdrop-filter:none}
+}
+@media(forced-colors:active){
+  .horizon>.turning-leaf,.champagne{display:none}
+}
+.assembly-replay{
+  position:fixed;z-index:90;right:16px;bottom:12px;padding:10px 16px;
+  background:white;border:1px solid #d6b898;border-radius:28px;color:#70492d;font-size:14px;
+}
+[data-assembly] .assembly-replay{visibility:hidden}
+@media(max-width:380px){.assembly-replay{right:8px;padding-inline:10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.assembly-replay{display:none}}

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-ssr/
 .clinic/
 .env*
 !.env.example
@@ -7,5 +8,3 @@ dist/
 .qa/
 *.tsbuildinfo
 *.tmp
-
-dist-ssr/

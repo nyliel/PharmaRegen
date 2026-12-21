@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign studio • PharmaRegen</title>
+<link rel="stylesheet" href="assets/locked-identity.css">
+<link rel="stylesheet" href="studio.css">
+<header>
+  <span class="signature">PharmaRegen</span>
+  <nav aria-label="Campaign files">
+    <a href="contact-sheet.png">Contact sheet</a>
+    <a href="carousel.pdf">Carousel PDF</a>
+    <a href="captions.html">Captions &amp; approvals</a>
+    <a href="README.md">Source files</a>
+  </nav>
+</header>
+<main>
+  <h1>The science of <i>renewal.</i></h1>
+  <div class="tools">
+    <div id="formats" role="group" aria-label="Artwork format"></div>
+    <label>Display width
+      <select id="size"><option value="0">Fit all</option><option value="360">360 px</option><option value="390">390 px</option><option value="430">430 px</option></select>
+    </label>
+  </div>
+  <section aria-label="Compare artwork" id="grid"></section>
+</main>
+<footer><img src="assets/reverse.svg" alt="PharmaRegen"><span>Internal review only &nbsp; / &nbsp; Clinical approval pending</span></footer>
+<dialog aria-labelledby="title">
+  <div class="bar">
+    <strong id="title"></strong>
+    <select id="individual" aria-label="Slide format"></select>
+    <div id="links"></div>
+    <button id="zoom">Actual pixels</button>
+    <button id="close">Close ×</button>
+  </div>
+  <div class="stage"><img id="proof" src="exports/portrait/01-portrait.png" alt="Manifesto"></div>
+  <div class="rail">
+    <button id="prev" aria-label="Previous slide">←</button>
+    <span id="count" aria-live="polite"></span>
+    <button id="next" aria-label="Next slide">→</button>
+  </div>
+</dialog>
+<script src="studio.js"></script>
+</html>

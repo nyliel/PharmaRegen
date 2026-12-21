@@ -1,0 +1,136 @@
+/* Alternative compositions, shared by the owner preview and the application. */
+@media(max-width:980px){
+.website .base3,.website .base5{display:block}
+.website .base3 section,.website .base5 section{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-bottom:12px}
+.website .base5 h3{width:100%}
+.website .base9{margin:3%;border-radius:20px}
+.website .base6 section:first-child,.website .base10 section:first-child{order:1}
+.website .base6 small,.website .base10 small{order:2}
+.website .bio2 img,.website .contact2 img{order:1}
+.website .bio3 img,.website .contact3 img{width:65%;aspect-ratio:1;justify-self:center;border-radius:50%}
+.website .contact4 section:last-child,.website .bio5 .steps{order:-1}
+.website .detail2 .detailtop img,.website .detail3 .detailtop img{order:-1}
+.website .detail3 .detailtop img{aspect-ratio:2.5}
+.website .detail7 .detailtop img{border-radius:50%;width:72%;aspect-ratio:1;justify-self:center}
+.website .detail8 .detailtop img,.website .detail10 .detailtop img{display:none}
+.website .detail5 .detailbody{display:flex;flex-direction:column}
+.website .detail5 .split,.website .detail9 #options{order:-1}
+.website .listing2 .tiles{gap:12px}
+.website .listing7 .filters{flex-direction:column;align-items:stretch}
+.website .listing10 .tile{border-radius:0}
+.website .listing10 .tile>div{aspect-ratio:3}
+}
+@media(max-width:700px){
+.website .hero:is(.hero2,.hero8,.hero11,.hero17) .panorama{width:90%;margin:5% auto;border-radius:16px;mask-image:none;aspect-ratio:1.5}
+.website .hero:is(.hero3,.hero10,.hero13,.hero18) .pitch{background:var(--glass);margin:-10% 4% 0;border-radius:20px;padding:6%;backdrop-filter:blur(16px)}
+.website .hero:is(.hero7,.hero14,.hero20) .panorama{border-radius:48% 48% 0 0}
+.website .hero:is(.hero6,.hero12,.hero15,.hero19) .pitch{text-align:center}
+.website .hero:is(.hero6,.hero12,.hero15,.hero19) :is(.eyebrow,.acts){justify-content:center}
+.website .hero:is(.hero6,.hero12,.hero15,.hero19) p{margin-inline:auto}
+.website .hero:not(.hero1) .pager{top:36vw;right:8%}
+.website .hero:not(.hero1) .pager button{background:var(--accent)}
+.website .tile3{flex-direction:column}
+.website .tile3>div{width:100%;aspect-ratio:2}
+.website .tile2>div{width:13%}
+.website .tile2 section{min-width:0;padding:16px}
+.website .tile strong{flex-wrap:wrap}
+}
+@media(min-width:981px){
+.website .hero2,.website .hero5,.website .hero8,.website .hero11,.website .hero14,.website .hero17,.website .hero20{padding-block:4%;min-height:620px}
+.website .hero2 .panorama,.website .hero5 .panorama,.website .hero8 .panorama,.website .hero11 .panorama,.website .hero14 .panorama,.website .hero17 .panorama,.website .hero20 .panorama{width:48%;left:auto;object-position:90%;border-radius:0}
+.website .hero:is(.hero2,.hero5,.hero8,.hero11,.hero14,.hero17,.hero20):after{display:none}
+.website .hero2 .panorama{height:86%;top:7%;right:5%;width:41%;border-radius:18px}
+.website .hero3 .pitch,.website .hero10 .pitch,.website .hero13 .pitch,.website .hero18 .pitch{background:var(--glass);backdrop-filter:blur(24px);padding:4%;border-radius:25px}
+.website .hero4,.website .hero11,.website .hero14,.website .hero16{justify-content:flex-end}
+.website .hero4:after,.website .hero16:after{background:linear-gradient(-90deg,var(--bg),#fff9 46%,transparent 70%)}
+.hero16 .panorama{transform:scaleX(-1)}
+.website .hero5 .panorama{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.website .hero6,.website .hero12,.website .hero15,.website .hero19{justify-content:center;text-align:center}
+.website .hero6:after,.website .hero12:after,.website .hero15:after,.website .hero19:after{background:#fff9}
+.hero:is(.hero6,.hero12,.hero15,.hero19) :is(.acts,.eyebrow){justify-content:center}
+.hero:is(.hero6,.hero12,.hero15,.hero19) p{margin-inline:auto}
+.website .hero7 .panorama{inset:6% 6% auto auto;width:40%;height:94%;object-position:89%;border-radius:50% 50% 0 0}
+.website .hero8 .panorama{height:66%;top:16%;width:45%;right:4%;object-position:90%}
+.website .hero9{align-items:flex-end;min-height:720px}
+.website .hero9:after{background:linear-gradient(0deg,var(--bg),#fff9 50%,transparent 92%)}
+.website .hero9 .pitch,.website .hero12 .pitch,.website .hero18 .pitch{max-width:none;width:100%}
+.website .hero:is(.hero9,.hero12,.hero18) br{display:none}
+.website .hero:is(.hero9,.hero12,.hero18) em:before{content:' '}
+.website .hero10 .pitch{border-radius:0;border-left:7px solid var(--accent)}
+.website .hero11 .panorama,.website .hero14 .panorama{left:0}
+.website .hero12 .panorama{width:32%;object-position:100%;left:34%}
+.website .hero13{align-items:end}.website .hero13 h1{font-size:5vw}
+.website .hero14 .panorama{width:41%;height:76%;left:5%;top:12%;border-radius:50%}
+.website .hero15 .pitch{border:1px solid var(--accent);padding:4vw;max-width:75%}
+.website .hero17 .panorama{height:50%;top:20%;width:43%;right:7%;box-shadow:30px 30px var(--tint)}
+.website .hero18 .pitch{display:grid;grid-template-columns:2fr 1fr;gap:10px}.hero18 .pitch h1{grid-row:1/4;font-size:5vw}
+.website .hero19 .pitch{max-width:34%;background:var(--bg);padding:3%}.website .hero19 h1{font-size:4vw}
+.website .hero20 .panorama{width:32%;object-position:73%;border-radius:300px 0 0 300px}
+.website .hero20 .pitch{max-width:70%}.website .hero20 h1{font-size:8.5vw}
+.website .hero:is(.hero4,.hero6,.hero8,.hero9,.hero11,.hero12,.hero14,.hero15,.hero17,.hero18,.hero19) .pager{color:var(--ink);bottom:2%;text-shadow:none}
+.website .hero:not(.hero1) .pager button{background:var(--accent)}
+.website .listing2 .tiles,.website .listing10 .tiles{grid-template-columns:1fr 1fr}
+.website .listing7{display:grid;grid-template-columns:200px 1fr;gap:30px}
+.website .listing7 .filters{flex-direction:column;align-items:stretch;margin:0}
+.website .listing7 .tiles{grid-template-columns:1fr 1fr}
+.website .listing10 .tile{flex-direction:row;border:none;border-radius:0}.listing10 .tile>div{max-width:32%}
+.website .listing4 .pair,.website .listing8>.tile,.website .listing6 .rates{margin-bottom:32px}
+.website .detail2 .detailtop img,.website .bio2 img,.website .contact2 img{order:1}
+.website .detail3 .detailtop,.website .detail4 .detailtop,.website .bio3,.website .contact3{display:flex;flex-direction:column;text-align:center}
+.website .detail3 .detailtop img{order:-1;aspect-ratio:3.6}
+.website .detail4 .detailtop img{max-width:520px}
+.website .detail5 .detailbody,.website .detail6,.website .detail10 .detailtop{display:flex;flex-direction:column}
+.website .detail5 .split{order:-1}.website .detail5 .split,.website .detail6 .detailtop{margin-bottom:40px}
+.website .detail6 .detailtop{grid-template-columns:2fr 1fr}.website .detail6 .explain{display:grid;grid-template-columns:1fr 3fr}
+.website .detail7 .detailtop img{aspect-ratio:1;border-radius:50%;width:84%}
+.website .detail8 .detailtop img,.website .detail10 .detailtop img{display:none}
+.website .detail8 .detailtop{display:block}
+.website .detail9 .split{grid-template-columns:1fr 1.6fr}.detail9 #options{order:-1}
+.website .detail10 .detailtop{border-block:1px solid var(--accent);padding-block:42px}
+.website .bio3 img,.website .contact3 img{width:34%;aspect-ratio:1;border-radius:50%}
+.website .bio4 img{aspect-ratio:.7;grid-row:span 2}.website .bio4 .steps{display:block;grid-column:2}
+.website .bio5 .steps,.website .contact4 section:last-child{order:-1}
+.website .contact5{grid-template-columns:repeat(3,1fr)}.website .contact5 section:last-child{grid-column:auto}
+.website .base2 section:first-child,.website .base4 section:first-child,.website .base10 section:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.website .base:is(.base2,.base4,.base10){grid-template-columns:repeat(3,1fr)}
+.website .base3,.website .base5{display:block}.website .base3 section{display:flex;justify-content:start;gap:24px;align-items:center;flex-wrap:wrap}
+.website .base4 section:first-child{flex-direction:column}.website .base4{text-align:center}
+.website .base5 section{border-top:1px solid var(--line);padding-block:15px}.website .base5 section a{display:inline-block!important;margin-right:24px!important}
+.website .base6 section:first-child{order:2}.website .base6 small,.website .base10 small{order:4}
+.website .base7{grid-template-columns:repeat(2,1fr)}.website .base8 section:not(:first-child){background:var(--surface);border-radius:24px;padding:24px}
+.website .base9{margin:3%;padding:4%;border-radius:24px}.website .base10 section:first-child{order:3;border-top:1px solid var(--line)}
+}
+.website .grid2,.website .grid3{grid-template-columns:1fr}
+.website .tile2,.website .tile3{flex-direction:row;align-items:stretch}
+.website .tile2>div{width:16%;flex:none}.website .tile3>div{width:41%;flex:none}
+.website .tile4>div{aspect-ratio:.85}
+.website .tile5 strong{order:-1;margin-bottom:20px;border:0}
+.website .tile6{position:relative}.website .tile6>div{position:absolute;inset:0;aspect-ratio:auto}.website .tile6 section{position:relative;margin-top:55%;background:var(--glass);backdrop-filter:blur(22px)}
+.website .tile7>div{width:42%;aspect-ratio:1;border-radius:50%;margin:24px auto}.website .tile7{text-align:center}
+.website .tile8>div{border-radius:180px 180px 0 0;margin:24px 24px 0;aspect-ratio:1.15}
+.website .tile9>div{display:none}.website .tile9{border-radius:0;border-top:4px solid var(--accent)}
+.website .tile10>div{order:2}
+.website .listing5 summary{font-size:24px;padding:20px 0}
+.clinic-ui .clinic-confirm[data-variant="2"],.clinic-ui .clinic-confirm[data-variant="4"]{display:block;max-width:820px;margin:auto}
+.clinic-ui .clinic-confirm[data-variant="4"]{text-align:center}.clinic-ui .clinic-confirm[data-variant="4"] .clinic-tick{margin:auto}
+.clinic-ui .clinic-confirm[data-variant="5"]>*{border-radius:0;background:none;border-top:2px solid var(--accent)}
+.clinic-ui.clinic-book[data-variant="2"] .booking-card{border-radius:20px}
+.clinic-ui.clinic-book[data-variant="5"] .booking-card{max-width:680px;margin-inline:auto}
+.clinic-ui.clinic-book[data-variant="8"] .booking-card{border-radius:0;background:rgba(255,255,255,.94);border-inline:none}
+@media(min-width:981px){
+.clinic-ui .clinic-confirm[data-variant="3"]{grid-template-columns:1fr 1.6fr}
+.clinic-ui .clinic-confirm[data-variant="3"] aside{order:-1}
+.clinic-ui.clinic-book[data-variant="7"] .booking-shell{max-width:860px}
+.clinic-ui.clinic-admin[data-variant="2"],.clinic-ui.clinic-admin[data-variant="10"]{display:block}
+.clinic-ui.clinic-admin[data-variant="2"] nav,.clinic-ui.clinic-admin[data-variant="10"] nav{flex-direction:row;flex-wrap:wrap}
+.clinic-ui.clinic-admin[data-variant="3"]{grid-template-columns:minmax(0,1fr) 230px}.clinic-admin[data-variant="3"] nav{order:1}
+.clinic-ui.clinic-admin[data-variant="4"] .clinic-metrics{float:left;width:23%;grid-template-columns:1fr;margin:0 20px 20px 0}
+.clinic-ui.clinic-admin[data-variant="4"] .clinic-grid,.clinic-ui.clinic-admin[data-variant="6"] .clinic-grid{grid-template-columns:1fr}
+.clinic-ui.clinic-admin[data-variant="5"] .clinic-metrics{grid-template-columns:1fr 1fr}
+.clinic-ui.clinic-admin[data-variant="6"] .clinic-main{display:flex;flex-direction:column}.clinic-admin[data-variant="6"] .clinic-metrics{order:2}
+.clinic-ui.clinic-admin[data-variant="7"] .clinic-grid section:last-child{order:-1}
+.clinic-ui.clinic-admin[data-variant="8"] :is(.clinic-panel,.clinic-metrics>div){border-radius:0;border:0;border-top:1px solid var(--accent);background:var(--surface);color:var(--ink)}
+.clinic-ui.clinic-admin[data-variant="8"] .clinic-metrics small{color:var(--muted)}
+.clinic-ui.clinic-admin[data-variant="9"] .clinic-main{margin:3%;width:94%;border:1px solid var(--line);background:var(--surface);border-radius:32px}
+.clinic-ui.clinic-admin[data-variant="10"] nav{flex-direction:row;display:grid;grid-template-columns:repeat(5,1fr);padding:12px}
+}

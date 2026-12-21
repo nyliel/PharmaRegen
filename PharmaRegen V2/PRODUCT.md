@@ -1,0 +1,2 @@
+# PharmaRegen alternative
+People comparing hair, scalp and skin treatments need to understand suitability, uncertainty, time and total cost before requesting an appointment. Keep the P016 identity, original searchable guides, evidence, clinic diary, accessible controls and owner tools. Use the client's Skin House reference for presentation. No copied creative assets or invented clinic credentials. Use local fictional details only.

@@ -1,0 +1,51 @@
+/*
+ * OWNER-APPROVED VISUAL IDENTITY — LOCKED SPECIFICATION
+ *
+ * Do NOT modify these tokens, colours, gradient stops, geometry, or animation
+ * timings without explicit owner permission.
+ *
+ * Authoritative gradient recovered from commit 74272fe (src/horizon.css).
+ */
+:root {
+  /* Champagne Horizon background gradient */
+  --pr-horizon-arc: 95%;
+  --pr-horizon-pos: 50% 106%;
+  --pr-horizon-stops:
+    #4a7d80,
+    #25504d 24%,
+    #1c4540 36%,
+    #1f4845 42%,
+    #2b5558 47%,
+    #3a5964 57%,
+    #58a2a7 69%,
+    #cddad8 79%,
+    #f5f3f0 93%,
+    #ffffff;
+  --pr-horizon-grain-mask: linear-gradient(transparent 5%, black 53%);
+
+  /* Solid brand symbol colour (never dynamically tinted to brown) */
+  --pr-logo-color: #ffffff;
+
+  /* Fine monochrome grain overlay */
+  --pr-grain-opacity-desktop: .05;
+  --pr-grain-opacity-mobile: .035;
+
+  /* Organic Assembly entrance timings */
+  --pr-bloom-duration: 1420ms;
+  --pr-bloom-ease: cubic-bezier(.28, .42, .2, 1);
+  --pr-assembly-ease: cubic-bezier(.28, .12, .18, 1);
+  --pr-leaf-upper-delay: 480ms;
+  --pr-leaf-lower-delay: 560ms;
+  --pr-leaf-middle-delay: 690ms;
+  --pr-wordmark-delay: 1270ms;
+  --pr-tagline-delay: 1570ms;
+  --pr-cta-delay: 1770ms;
+  --pr-arrow-delay: 1940ms;
+  --pr-navbar-delay: 280ms;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --pr-horizon-arc: 114svh;
+  }
+}

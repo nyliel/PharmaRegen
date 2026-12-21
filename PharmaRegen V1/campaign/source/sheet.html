@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8">
+<title>PharmaRegen • The science of renewal</title>
+<link rel="stylesheet" href="../assets/locked-identity.css">
+<style>
+@font-face{font-family:Flex;src:url(../assets/google-sans-flex.woff2)}
+@font-face{font-family:Serif;src:url(../assets/cormorant-garamond-latin-wght-italic.woff2);font-style:italic}
+*{margin:0;box-sizing:border-box}
+body{font:430 29px Flex;color:#18211f;background:radial-gradient(ellipse 95% 96% at var(--pr-horizon-pos),var(--pr-horizon-stops));height:1730px;padding:82px 84px}
+header,main,footer,section,aside{display:flex;justify-content:space-between;align-items:baseline}
+header{align-items:center;margin-bottom:98px}
+h1{font:480 73px Flex;letter-spacing:-.048em;font-variation-settings:"ROND" 46}
+em{font:italic 480 79px Serif;letter-spacing:-.04em}
+small,footer,aside{font:500 24px Flex;letter-spacing:.085em;text-transform:uppercase}
+figure{width:464px}
+figcaption{margin-bottom:25px;font-size:31px;letter-spacing:-.025em}
+b{font-weight:430;color:#3a5964;margin-right:19px}
+img{display:block;width:100%;box-shadow:0 12px 36px #0f1f1d1c}
+section{align-items:start;margin-top:32px}
+section img:first-child{width:263px}
+section img:last-child{width:183px}
+aside,footer{color:#fff}
+aside{margin:40px 0 22px;color:#18211f}
+footer{margin-top:90px;border-top:2px solid #ffffff80;padding-top:36px;letter-spacing:0;text-transform:none;font-size:29px}
+footer{background:#0f1f1d66;margin-inline:-84px;padding:30px 84px 120px} @page{size:1080px 1350px;margin:0}
+@media print{
+  header,aside,section,footer,figcaption{display:none}
+  body,main,figure,img{display:block;padding:0;width:1080px;height:auto;box-shadow:none;background:none}
+  figure+figure{break-before:page}
+}
+</style>
+<header><h1>PharmaRegen</h1><em>The science of renewal.</em><small>Campaign review &nbsp; / &nbsp; 01–05</small></header>
+<main></main>
+<footer><span>Portrait &nbsp; 1080 × 1350 &nbsp; / &nbsp; Master &nbsp; 2160 × 2700</span><span>Square &nbsp; 1080 × 1080 &nbsp; / &nbsp; Story &nbsp; 1080 × 1920</span><span>Internal review only</span></footer>
+<script>
+document.querySelector('main').innerHTML=['Manifesto','Hair restoration','Platelet-rich plasma','Polynucleotides','Consultation'].map((name,i)=>{
+  const picture=f=>'<img src="../exports/'+f+'/0'+(i+1)+'-'+f+'.png" alt="'+name+'">'
+  return '<figure><figcaption><b>0'+(i+1)+'</b>'+name+'</figcaption>'+picture('portrait')+'<aside><span>Square</span><span>Story</span></aside><section>'+picture('square')+picture('story')+'</section></figure>'
+}).join('')
+</script></html>

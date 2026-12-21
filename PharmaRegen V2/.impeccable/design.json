@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T14:18:28.244Z",
+  "title": "PharmaRegen clinic editorial",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Limestone",
+        "canonical": "#f2ede7",
+        "tonalRamp": [
+          "oklch(15% 0.006 70)",
+          "oklch(26% 0.011 70)",
+          "oklch(38% 0.013 70)",
+          "oklch(49% 0.013 70)",
+          "oklch(61% 0.013 70)",
+          "oklch(72% 0.013 70)",
+          "oklch(84% 0.009 70)",
+          "oklch(95% 0.003 70)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#28211e",
+        "tonalRamp": [
+          "oklch(15% 0.007 46)",
+          "oklch(26% 0.012 46)",
+          "oklch(38% 0.014 46)",
+          "oklch(49% 0.014 46)",
+          "oklch(61% 0.014 46)",
+          "oklch(72% 0.014 46)",
+          "oklch(84% 0.009 46)",
+          "oklch(95% 0.003 46)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet text",
+        "canonical": "#60554e",
+        "tonalRamp": [
+          "oklch(15% 0.011 54)",
+          "oklch(26% 0.019 54)",
+          "oklch(38% 0.022 54)",
+          "oklch(49% 0.022 54)",
+          "oklch(61% 0.022 54)",
+          "oklch(72% 0.022 54)",
+          "oklch(84% 0.015 54)",
+          "oklch(95% 0.005 54)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Taupe",
+        "canonical": "#795e50",
+        "tonalRamp": [
+          "oklch(15% 0.022 48)",
+          "oklch(26% 0.039 48)",
+          "oklch(38% 0.045 48)",
+          "oklch(49% 0.045 48)",
+          "oklch(61% 0.045 48)",
+          "oklch(72% 0.045 48)",
+          "oklch(84% 0.030 48)",
+          "oklch(95% 0.009 48)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rules",
+        "canonical": "#d4c7bc",
+        "tonalRamp": [
+          "oklch(15% 0.011 60)",
+          "oklch(26% 0.019 60)",
+          "oklch(38% 0.022 60)",
+          "oklch(49% 0.022 60)",
+          "oklch(61% 0.022 60)",
+          "oklch(72% 0.022 60)",
+          "oklch(84% 0.015 60)",
+          "oklch(95% 0.005 60)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Secondary surface",
+        "canonical": "#e7ddd3",
+        "tonalRamp": [
+          "oklch(15% 0.009 65)",
+          "oklch(26% 0.016 65)",
+          "oklch(38% 0.019 65)",
+          "oklch(49% 0.019 65)",
+          "oklch(61% 0.019 65)",
+          "oklch(72% 0.019 65)",
+          "oklch(84% 0.013 65)",
+          "oklch(95% 0.004 65)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Solid panels",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Playfair Display Variable",
+        "purpose": "Headings and photographic hero."
+      },
+      "body": {
+        "displayName": "DM Sans Variable",
+        "purpose": "Controls, labels and text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "directory",
+        "value": "0 18px 24px #231b1620",
+        "purpose": "Separate the treatment directory from the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "feature-photo",
+        "value": "transform .55s",
+        "purpose": "Enlarge the photograph on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "drawer",
+        "value": "1120px"
+      },
+      {
+        "name": "single-column",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Booking button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Open the diary.",
+      "html": "<button class=\"ds-btn\">Book now <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;border-radius:99px;min-height:46px;padding:14px 24px;border:0;font:700 12px/1.35 var(--sans,\"DM Sans Variable\",Arial,sans-serif);text-transform:uppercase;letter-spacing:.065em;cursor:pointer;transition:.25s}.ds-btn:focus-visible{outline:3px solid var(--accent,#795e50);outline-offset:4px}.ds-btn{background:var(--accent,#795e50);color:white}.ds-btn:hover{background:#302925}"
+    },
+    {
+      "name": "Cover booking",
+      "kind": "button",
+      "refersTo": "button-cover",
+      "description": "Primary action on a photograph.",
+      "html": "<div style=\"padding:16px;background:#54483e\"><button class=\"ds-btn\">Book now <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;border-radius:99px;min-height:46px;padding:14px 24px;border:0;font:700 12px/1.35 var(--sans,\"DM Sans Variable\",Arial,sans-serif);text-transform:uppercase;letter-spacing:.065em;cursor:pointer;transition:.25s}.ds-btn:focus-visible{outline:3px solid var(--accent,#795e50);outline-offset:4px}.ds-btn{background:var(--bg,#f2ede7);color:var(--ink,#28211e)}.ds-btn:hover{background:#302925;color:white}"
+    },
+    {
+      "name": "Explore treatments",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on a photograph.",
+      "html": "<div style=\"padding:16px;background:#54483e\"><button class=\"ds-btn\">Explore treatments</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;border-radius:99px;min-height:46px;padding:14px 24px;border:0;font:700 12px/1.35 var(--sans,\"DM Sans Variable\",Arial,sans-serif);text-transform:uppercase;letter-spacing:.065em;cursor:pointer;transition:.25s}.ds-btn:focus-visible{outline:3px solid var(--accent,#795e50);outline-offset:4px}.ds-btn{background:#23181030;border:1px solid #fffd;color:white}.ds-btn:hover{background:white;color:#261f1c}"
+    },
+    {
+      "name": "Treatment search",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Filter the treatment catalogue.",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Search treatments\" placeholder=\"Search treatments\">",
+      "css": ".ds-search{font:16px var(--sans,\"DM Sans Variable\",Arial,sans-serif);color:var(--ink,#28211e);background:white;border:1px solid var(--line,#d4c7bc);border-radius:12px;padding:12px}.ds-search:hover{border-color:var(--accent,#795e50)}.ds-search:focus-visible{outline:3px solid var(--accent,#795e50);outline-offset:4px}"
+    },
+    {
+      "name": "Navigation links",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Browse clinic pages.",
+      "html": "<nav class=\"ds-nav\"><a href=\"/\">Home</a><a href=\"/about\">About us</a><a href=\"/treatments\">Treatments</a></nav>",
+      "css": ".ds-nav{display:flex;gap:22px;padding:16px;background:var(--bg,#f2ede7);font:700 13px/1.35 var(--sans,\"DM Sans Variable\",Arial,sans-serif);letter-spacing:.04em;text-transform:uppercase}.ds-nav a{color:var(--ink,#28211e);text-decoration:none}.ds-nav a:hover{color:var(--accent,#795e50);text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid var(--accent,#795e50);outline-offset:4px}"
+    },
+    {
+      "name": "Session selector",
+      "kind": "chip",
+      "refersTo": "session",
+      "description": "Choose the total number of sessions.",
+      "html": "<button class=\"ds-pack\" aria-pressed=\"true\">3 sessions <b>&pound;500</b></button>",
+      "css": ".ds-pack{background:var(--accent,#795e50);color:white;border:0;border-radius:999px;min-height:40px;padding:8px 14px;font:13.5px var(--sans,\"DM Sans Variable\",Arial,sans-serif)}.ds-pack:hover{background:var(--ink,#28211e)}.ds-pack:focus-visible{outline:3px solid var(--accent,#795e50);outline-offset:4px}"
+    },
+    {
+      "name": "Featured treatment",
+      "kind": "card",
+      "refersTo": "feature",
+      "description": "A treatment and its single-session price.",
+      "html": "<a class=\"ds-feature\" href=\"/treatments/prp\"><h3>Platelet-rich plasma (PRP)</h3>&pound;175 per session <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-feature{display:block;color:white;background:#2d2926;font:700 12px/1.35 var(--sans,\"DM Sans Variable\",Arial,sans-serif);padding:24px;text-decoration:none;letter-spacing:.065em;text-transform:uppercase;border-radius:var(--radius,12px)}.ds-feature h3{font:500 27px/1.15 var(--serif,\"Playfair Display Variable\",Georgia,serif);text-transform:none;letter-spacing:-.025em;margin:0 0 20px}.ds-feature:hover h3{text-decoration:underline}.ds-feature:focus-visible{outline:3px solid var(--accent,#795e50);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Clinic editorial",
+    "overview": "Split sticky navigation around P016, full-width portrait with left-aligned white type, warm limestone surfaces and a rounded leading edge on editorial photos. Playfair Display headings, DM Sans controls and text. Compact uppercase booking links and a dark photographic closing invitation. Centre the hero copy on phones and expose booking next to the menu. Keep the appointment form solid white.",
+    "keyCharacteristics": [
+      "Background #f2ede7, secondary surface #e7ddd3, solid panels #ffffff, foreground #28211e, quiet text #60554e, action #795e50, rules #d4c7bc.",
+      "Playfair Display variable headings and DM Sans variable labels and text. Desktop hero 4.55vw, capped at 78px. Phone hero 9.9vw, capped at 52px. Body starts at 16px. Margins 5vw, centred at large widths.",
+      "The drawer begins at 1120px, and the single column begins at 700px. Respect reduced motion and forced colours. Render full text equivalents alongside the interactive diagrams."
+    ],
+    "rules": [],
+    "dos": [
+      "Keep the interactive science and concern filters."
+    ],
+    "donts": [
+      "No reviews or offers without verified material."
+    ]
+  }
+}

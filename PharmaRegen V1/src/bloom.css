@@ -1,0 +1,143 @@
+@import './barrier.css';
+
+.bloom{--space:clamp(84px,10vw,170px)}
+.bloom h2{font-size:clamp(38px,4.35vw,72px);font-weight:465;letter-spacing:-.048em;line-height:1.06}
+.bloom h3{font-size:clamp(22px,2vw,32px);letter-spacing:-.035em}
+.bloom :is(.study,.visit,.reassurance,.concerns){width:var(--measure);margin-inline:auto}
+.bloom p:not(.signature p){line-height:1.58;text-wrap:pretty}
+.welcome{text-align:center;padding:clamp(24px,5svh,72px) 6vw var(--space)}
+.welcome h2{font-size:clamp(40px,5.9vw,98px);color:var(--deep)}
+.welcome p,.finder>p,.invite p{max-width:47ch;margin:24px auto 0;font-size:clamp(17px,1.42vw,22px)}
+.concerns h2{text-align:center;margin-bottom:clamp(30px,4vw,65px)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,28px)}
+.choices a{
+ position:relative;isolation:isolate;overflow:hidden;display:block;text-decoration:none;
+ border-radius:clamp(26px,3.5vw,60px);aspect-ratio:1.1;padding:8%;
+}
+.strands{color:white;background:radial-gradient(ellipse at 36% 120%,#58a2a7,#1c4540 51%,#0f1f1d)}
+.layers{color:var(--deep);background:radial-gradient(ellipse at 80% 87%,#58a2a7,#c7d9d8 40%,#f5f3f0 93%)}
+.choices a>svg{z-index:-1;position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.23,.79,.21,1)}
+.choices a:is(:hover,:focus-visible)>svg{transform:scale(1.065) translateY(-1%)}
+.choices span{display:flex;justify-content:space-between;align-items:center;font-size:clamp(38px,4.7vw,75px);line-height:1.1;letter-spacing:-.045em}
+.choices span svg{width:.65em;height:.65em}
+.choices small{display:block;font-size:clamp(14px,1.22vw,20px);margin-top:6px}
+.research{background:linear-gradient(white,#f5f3f0cc 31%,#f5f3f099 70%,white);padding:max(95px,var(--space)) 0 var(--space)}
+.study,.reassurance{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.study h2{margin-bottom:28px}
+.study h3{margin:30px 0 14px}
+.study p{font-size:clamp(16px,1.24vw,20px)}
+.specimen{position:relative;isolation:isolate;margin:0}
+.specimen::before{content:"";position:absolute;z-index:-1;inset:-5%;background:radial-gradient(closest-side,#58a2a755,transparent)}
+.specimen>svg{width:100%;display:block}
+.specimen figcaption{display:flex;justify-content:center;align-items:center;gap:6px;color:#1c4540;font-size:13px;line-height:1.4;text-align:center;text-wrap:balance}
+.specimen figcaption button{width:44px;height:44px;flex:none;border-radius:50%;color:inherit}
+.specimen figcaption button:hover{background:#fff9}
+.cell-sheen{opacity:.5}
+@media(prefers-reduced-motion:reduce){
+ .specimen figcaption button{display:none}
+}
+.switch,.filters-bloom{display:inline-flex;gap:4px;border:1px solid #d4cdc4;background:#ffffff6e;padding:4px;border-radius:40px}
+.switch button,.filters-bloom button{min-height:44px;padding:8px clamp(14px,1.6vw,24px);font-weight:500;font-size:15px;border-radius:100px;transition:background-color .28s,box-shadow .28s,color .28s}
+.switch button:hover,.filters-bloom button:hover{background:#f5f3f0}
+.bloom button[aria-pressed=true]{background:var(--deep);color:white;box-shadow:inset 0 1px 1px #fff6,0 5px 10px -4px #0f1f1d47}
+.evidence-copy details{border-bottom:1px solid #d4cdc4}
+.evidence-copy summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;font-weight:500}
+.evidence-copy summary svg{width:18px;flex-shrink:0}
+.evidence-copy details[open] svg{transform:rotate(45deg)}
+.bloom .textlink{margin-top:26px;min-height:40px}
+.finder{max-width:860px;width:var(--measure);margin:0 auto var(--space);text-align:center}
+.filters-bloom{margin:36px 0;background:#f5f3f0}
+.matches{border-top:1px solid var(--line)}
+.matches a{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:24px;padding:22px 4px;text-align:left;border-bottom:1px solid var(--line);text-decoration:none}
+.matches a:hover{color:var(--rich)}
+.matches span{font-size:clamp(18px,1.6vw,26px);letter-spacing:-.028em}
+.matches small{font-size:15px;color:var(--deep)}
+.matches svg{width:20px}
+.visit{padding:var(--space) 0;border-block:1px solid var(--line)}
+.visit h2{max-width:18ch;margin-bottom:60px}
+.visit ol{display:grid;grid-template-columns:repeat(5,1fr);padding:0;list-style:none;counter-reset:visit}
+.visit li{padding-right:1.6vw;position:relative;counter-increment:visit}
+.visit li:last-child{padding-right:0}
+.visit li::before{content:counter(visit,decimal-leading-zero);display:grid;place-items:center;border:1px solid #d4cdc4;border-radius:50%;color:var(--deep);background:linear-gradient(140deg,white,#f5f3f0);width:48px;height:48px;margin-bottom:24px}
+.visit li:not(:last-child)::after{content:'';position:absolute;top:25px;left:50px;width:calc(100% - 50px);height:1px;background:var(--warm)}
+.visit h3{font-size:clamp(21px,1.7vw,28px)}
+.visit p{margin:12px 0 0;font-size:16px}
+.reassurance{align-items:start;padding:var(--space) 0;grid-template-columns:2fr 3fr}
+.reassurance .textlink{margin-top:0}
+.reassurance .questions summary{font-size:clamp(17px,1.42vw,22px)}
+.reassurance details:first-child summary{padding-top:6px}
+.invite{text-align:center;padding:5vw 6% clamp(40px,6vw,105px)}
+.invite h2{font-size:clamp(42px,5.8vw,96px);margin-bottom:22px}
+.invite .btn{margin-top:32px;padding:17px 29px;background:var(--deep)}
+@media(max-width:1040px){
+ .visit ol{grid-template-columns:1fr;gap:28px}
+ .visit li{padding-left:74px}
+ .visit li::before{position:absolute;left:0;top:0}
+ .visit li:not(:last-child)::after{width:1px;height:calc(100% - 22px);left:25px;top:50px}
+ .visit h2{margin-bottom:40px}
+ .visit p{margin-top:6px}
+}
+@media(max-width:840px){
+ .study,.reassurance{grid-template-columns:1fr;gap:36px}
+ .specimen{width:100%;margin:auto}
+ .specimen>svg{width:min(72vw,325px);margin:auto}
+ .specimen figcaption{font-size:12px}
+ .study>div:last-child{text-align:center}
+ .study p{margin-inline:auto}
+ .evidence-copy details{text-align:left}
+ .choices a{aspect-ratio:.88}
+ .choices small{font-size:13px}
+}
+@media(max-width:700px){
+ .bloom{--measure:89vw}
+ .welcome h2 br{display:none}
+ .choices{grid-template-columns:1fr}
+ .choices a{aspect-ratio:1.15}
+ .filters-bloom{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;margin:28px auto}
+ .filters-bloom button{font-size:14px;padding-inline:6px}
+ .matches a{gap:3px 12px;grid-template-columns:1fr auto;padding-block:18px}
+ .matches svg{grid-column:2;grid-row:1/3}
+ .matches small{font-size:14px}
+ .visit li{padding-left:64px}
+ .reassurance{gap:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:has(.bloom){scroll-behavior:smooth}
+ .specimen[data-study="pn"]>svg{animation:suspend 9s ease-in-out alternate infinite}
+ .float-cell,.satellite,.inclusions,.cell-sheen{transform-box:fill-box;transform-origin:center}
+ .float-cell{animation:cell-drift ease-in-out infinite}
+ .cell:nth-child(even) .float-cell{animation-direction:reverse}
+ .satellite{animation:particle-drift ease-in-out infinite}
+ .satellite:nth-child(odd){animation-direction:reverse}
+ .inclusions{animation:inner-drift 20s ease-in-out infinite}
+ .cell-sheen{animation:soft-reflection 15s ease-in-out infinite}
+ .cell:nth-child(even) :is(.cell-sheen,.inclusions){animation-delay:-7s}
+ .research:not(.in-view) .specimen *,.specimen[data-paused="true"] *{animation-play-state:paused}
+ .in-view .evidence-copy{animation:lift .45s both}
+ @supports(animation-timeline:view()){
+  .bloom>section:not(.horizon,.welcome),#introduction{
+   animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 33%;
+  }
+  .horizon>.turning-leaf{animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  .specimen[data-study="prp"]>svg{animation:depth linear both;animation-timeline:view()}
+ }
+}
+@keyframes suspend{to{transform:translateY(-2%) rotate(2deg)}}
+@keyframes depth{from{translate:0 1.6%}to{translate:0 -1.6%}}
+@keyframes cell-drift{
+ 0%,100%{transform:translate(-3px,1px) rotateX(8deg) rotateY(-6deg) rotate(-2deg)}
+ 34%{transform:translate(2px,-6px) rotateX(15deg) rotateY(3deg) rotate(1.2deg)}
+ 68%{transform:translate(4px,5px) rotateX(3deg) rotateY(10deg) rotate(2.4deg)}
+}
+@keyframes particle-drift{
+ 0%,100%{transform:translate(-3px,4px)}
+ 33%{transform:translate(6px,-5px)}
+ 67%{transform:translate(-5px,-8px)}
+}
+@keyframes inner-drift{50%{transform:translate(1px,-1.6px)}}
+@keyframes soft-reflection{
+ 0%,100%{transform:translateX(-5px);opacity:.38}
+ 50%{transform:translateX(10px);opacity:.72}
+}
+@keyframes unfold{from{opacity:.65;translate:0 22px}}
+@keyframes drift{to{translate:0 9%}}

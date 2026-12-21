@@ -1,0 +1,14 @@
+# Clinic editorial
+Split sticky navigation around P016, full-width portrait with left-aligned white type, warm limestone surfaces and a rounded leading edge on editorial photos. Playfair Display headings, DM Sans controls and text. Compact uppercase booking links and a dark photographic closing invitation. Centre the hero copy on phones and expose booking next to the menu. Keep the appointment form solid white.
+ 
+The reference at https://skinhouseuk.co.uk/ has a 60px bar, 13px bold Lato links, Playfair headings over motion footage and warm taupe actions. On desktop, Treatments and Concerns navigate directly. Tablet and phone use an off-canvas list. The introduction, alternating dark treatment blocks and images, trust banner, reviews and grouped footer work as a sequence. The SkinPen page places time and pricing before benefits and FAQs. Their booking form requests a callback. Keep PharmaRegen's availability calendar, price handoff and rescheduling. Use a static local portrait for immediate loading and an additional expandable treatment menu. Keep the interactive science and concern filters. No reviews or offers without verified material.
+
+## Visual tokens
+- Background #f2ede7, secondary surface #e7ddd3, solid panels #ffffff, foreground #28211e, quiet text #60554e, action #795e50, rules #d4c7bc.
+- Playfair Display variable headings and DM Sans variable labels and text. Desktop hero 4.55vw, capped at 78px. Phone hero 9.9vw, capped at 52px. Body starts at 16px. Margins 5vw, centred at large widths.
+- The drawer begins at 1120px, and the single column begins at 700px. Respect reduced motion and forced colours. Render full text equivalents alongside the interactive diagrams.
+
+## Photography
+Existing project assets supply the portrait and detail photography. The consultation scene is illustrative, generated with OpenAI ImageGen and encoded to WebP using Sharp. It depicts no actual team member or patient. Generation brief follows.
+
+Photoreal editorial lifestyle photograph for a premium British skin clinic website. Wide landscape composition 3:2, close candid side view of a consultation. A professional female aesthetician with brunette hair neatly tied back, in understated cream medical scrubs, seen from behind at left, face out of view, listening to a fully dressed adult female client of South Asian heritage in her mid thirties at center-right, warm dark eyes, natural softly textured skin, subtle genuine smile, loose dark hair, wearing a taupe knit top. Beautiful intimate natural moment and eye contact, client in sharp focus at 65 percent horizontal position. Background softly blurred, warm daylight through sheer curtains, ivory plaster, pale oak shelving with unbranded amber bottles, elegant quiet clinical setting. Magazine photography on medium format film, earthy palette, very realistic skin with pores. No text, no logos, no devices, no posed camera gaze, no needles, no overlay.

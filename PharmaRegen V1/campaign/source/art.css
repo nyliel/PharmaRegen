@@ -1,0 +1,65 @@
+@font-face{font-family:Flex;src:url(../assets/google-sans-flex.woff2);font-weight:350 750}
+@font-face{font-family:Cormorant;src:url(../assets/cormorant-garamond-latin-wght-normal.woff2);font-weight:300 700}
+@font-face{font-family:Cormorant;src:url(../assets/cormorant-garamond-latin-wght-italic.woff2);font-style:italic;font-weight:300 700}
+*{box-sizing:border-box;margin:0}
+body{color:#18211f;font:430 36px/1.15 Flex;font-variation-settings:"ROND" 36}
+main{width:1080px;height:100vh;overflow:hidden;isolation:isolate;position:relative}
+main *{position:absolute;white-space:nowrap}
+.horizon,.picture,.light,.film,.type,.notes{inset:0}
+.horizon{background:radial-gradient(ellipse var(--pr-horizon-arc) 96% at var(--pr-horizon-pos),var(--pr-horizon-stops))}
+.film{background:url(../assets/grain.png) center bottom/160px;mix-blend-mode:overlay;opacity:var(--pr-grain-opacity-desktop);mask-image:var(--pr-horizon-grain-mask)}
+.picture img{width:100%;height:auto}
+.leaf{display:none}
+.one .leaf,.five .leaf{display:block;width:800px;left:-204px;top:42%;opacity:.53}
+.one .picture{mask-image:linear-gradient(to right,transparent 3%,#0002 22%,#000 43%),linear-gradient(black 75%,transparent 99%);mask-composite:intersect}
+.one .light{background:radial-gradient(ellipse 71% 57% at 13% 27%,#fff 3%,#f5f3f0da 46%,transparent 84%),linear-gradient(transparent 75%,#0f1f1d88)}
+.two .picture{mask-image:linear-gradient(black 65%,transparent 99%)}
+.two .light{background:linear-gradient(172deg,#0f1f1da8 8%,#0f1f1d70 39%,transparent 57%,#0f1f1d4d 74%,#0f1f1dab 100%)}
+.three .picture{mask-image:linear-gradient(transparent 6%,black 31%,black 67%,transparent 87%)}
+.three .light{background:linear-gradient(transparent 56%,#0f1f1d28 63%,#0f1f1d95 71%,#0f1f1d4d)}
+.square.three .picture{mask-image:linear-gradient(transparent 8%,black 31%,black 59%,transparent 80%)}
+.four .picture{mask-image:linear-gradient(black 66%,transparent 98%)}
+.four .light{background:radial-gradient(ellipse 97% 46% at 93% 65%,#f5f3f0 12%,#f5f3f0ce 49%,transparent 80%),linear-gradient(transparent 50%,#f5f3f0e8 91%,#f5f3f0)}
+.four .cta,.tag{color:#18211f}
+.four .cta{border-bottom:1px solid #1c4540a1;padding-bottom:10px}
+.five .picture{mask-image:linear-gradient(to right,transparent 3%,#0001 26%,black 55%),linear-gradient(black 58%,transparent 91%);mask-composite:intersect}
+.five .light{background:radial-gradient(ellipse 50% 47% at 14% 26%,white,#f5f3f0cc 50%,transparent 93%),linear-gradient(transparent 55%,#0f1f1d72)}
+.five .leaf{width:840px;left:421px;top:61%;opacity:.64}
+.five .picture img{mask-image:linear-gradient(to right,transparent,black 35%)}
+h1{font:450 130px/.84 Cormorant;letter-spacing:-.042em}
+i{position:static;font-weight:450;letter-spacing:-.044em}
+.four h1{line-height:.936;margin-top:-10px}
+.two h1{line-height:.91}
+.one .leaf{mask-image:linear-gradient(black 66%,transparent 87%)}
+.square.one .leaf{mask-image:linear-gradient(black 49%,transparent 71%)}
+.body{letter-spacing:-.023em;line-height:1.18}
+.white,.two,.three .body,.three .caption,.branding,.cta{color:#fff}
+.category{font-size:27px;font-weight:550;letter-spacing:.175em}
+.caption{font-size:28px;letter-spacing:.015em}
+.branding{width:330px;height:58px}
+.branding img{width:100%}
+.cta{display:flex;gap:23px;align-items:center;font-size:34px;letter-spacing:-.02em;font-weight:500}
+.cta svg{position:static;width:35px;height:35px}
+.cta path{position:static}
+.tag{display:flex;align-items:center;font-size:30px;line-height:1;letter-spacing:-.015em;padding:10px 20px 11px;border:1.6px solid #1c454066;border-radius:60px;background:#fff9;backdrop-filter:blur(14px)}
+.tag.dark{color:white;background:#0f1f1db5;border-color:#ffffffa8}
+.line{height:1.6px;background:var(--rule);transform-origin:left center}
+.line:after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:100%;background:var(--dot);box-shadow:0 1px 5px #0f1f1d44}
+.panel{border-radius:42px;color:white;padding:22px 37px;background:linear-gradient(115deg,#0f1f1dbc,#1c4540b5);border:2px solid #ffffff85;backdrop-filter:blur(26px);box-shadow:0 18px 48px #0f1f1d14,inset 0 1px 2px #fff4}
+.panel p{display:flex;align-items:center;gap:20px;position:static;font-size:32px;letter-spacing:-.015em;line-height:2.12}
+.panel p+p{border-top:1px solid #ffffff63}
+.panel p:before{content:"";width:8px;height:8px;border-radius:50%;background:white}
+.five .cta{padding:20px 37px;border-radius:60px;background:white;color:#18211f}
+.story .picture{mask-composite:intersect}
+.story.two .picture{mask-image:linear-gradient(black 57%,transparent 82%)}
+.story.three .picture{mask-image:linear-gradient(transparent 15%,black 36%,black 56%,transparent 70%)}
+.story.four .picture{mask-image:linear-gradient(black 48%,transparent 77%)}
+.story.four .light{background:radial-gradient(ellipse 101% 31% at 75% 57%,#f5f3f0 18%,#f5f3f0cf 55%,transparent 86%),linear-gradient(transparent 44%,#f5f3f0 76%,#f5f3f0d9)}
+.story.one .picture img{mask-image:linear-gradient(transparent,black 17%),linear-gradient(to right,transparent,black 31%);mask-composite:intersect}
+.story.three .light{background:linear-gradient(transparent 47%,#0f1f1d9b 59%,#0f1f1d48 86%)}
+.story.one .picture,.story.five .picture{mask-image:linear-gradient(to right,transparent 6%,#0002 25%,black 55%),linear-gradient(transparent 1%,black 23%,black 58%,transparent 77%)}
+.story.one .light,.story.five .light{background:radial-gradient(ellipse 70% 40% at 8% 29%,#f5f3f0 10%,#f5f3f0cf 55%,transparent 90%),linear-gradient(transparent 55%,#0f1f1d80 80%)}
+.story.one .leaf{top:39%}
+.story.five .leaf{top:57%}
+.story.five .picture{mask-image:linear-gradient(to right,transparent 12%,#0002 30%,black 55%),linear-gradient(black 58%,transparent 81%)}
+.story .branding{width:306px}

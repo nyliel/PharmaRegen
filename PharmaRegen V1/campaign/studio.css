@@ -1,0 +1,68 @@
+@font-face{font-family:Flex;src:url(assets/google-sans-flex.woff2);font-weight:350 750}
+@font-face{font-family:Editorial;src:url(assets/cormorant-garamond-latin-wght-normal.woff2);font-weight:300 700}
+@font-face{font-family:Editorial;src:url(assets/cormorant-garamond-latin-wght-italic.woff2);font-weight:300 700;font-style:italic}
+*{box-sizing:border-box}
+:root{--ink:#18211f;--edge:clamp(18px,4vw,100px);--paper:#f5f3f0;scrollbar-color:#3a5964 #d4cdc4}
+body{color:var(--ink);font:440 15px/1.45 Flex,Arial,sans-serif;font-variation-settings:"ROND" 36;margin:0;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse var(--pr-horizon-arc) 96% at var(--pr-horizon-pos),var(--pr-horizon-stops))}
+::selection{background:#1c4540;color:white}
+:focus-visible{outline:3px solid #3a5964;outline-offset:3px}
+header,main,footer{padding:0 var(--edge)}
+header,nav,footer,.tools,#formats,figcaption,.bar,.rail,label,#links,figcaption div{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{min-height:86px;border-bottom:1px solid #1c454033;background:#ffffff82}
+.signature{font:480 29px Flex;letter-spacing:-.042em;font-variation-settings:"ROND" 46}
+button,select,a{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+a{display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:#1c454073}
+a:hover{color:#1c4540;text-decoration-thickness:2px}
+nav{gap:clamp(14px,2.6vw,55px)}
+main{flex:1}
+h1{font:450 clamp(52px,5.4vw,94px)/.98 Editorial;letter-spacing:-.04em;margin:clamp(34px,5vh,82px) 0 36px}
+button,select{border:0;padding:0 18px;border-radius:32px;background:transparent}
+button:hover{background:#f5f3f0}
+.tools{margin-bottom:24px}
+#formats,select{gap:2px;background:#fffc;padding:4px;border:1px solid #fff;border-radius:40px;box-shadow:0 5px 24px #0f1f1d0c}
+select{padding:0 18px}
+label{background:#f5f3f0ef;border-radius:30px;padding:4px 4px 4px 20px;gap:9px}
+button[aria-pressed=true]{background:#1c4540;color:white}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.45vw,36px);overflow-x:auto;scroll-snap-type:x proximity;padding:6px 5px 22px;margin:0 -5px}
+figure{margin:0;min-width:0;scroll-snap-align:center}
+.view,.view img{display:block;width:100%;border-radius:0;padding:0}
+.view{box-shadow:0 10px 22px #0f1f1d21;transition:transform .25s}
+.view:hover{transform:translateY(-3px)}
+.view:focus-visible{outline-color:white}
+figcaption{margin-top:10px;gap:0 8px;background:#f5f3f0f0;padding:6px 13px;border-radius:3px;font-size:14px}
+figcaption span{font-weight:540;padding-block:6px}
+figcaption div{gap:12px;font-size:13px}
+footer{color:white;background:#0f1f1dcc;padding-block:22px;margin-top:48px}
+footer img{width:183px}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:none;max-width:none;max-height:none;width:100%;height:100dvh;padding:0;color:inherit;background:var(--paper)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar,.rail{padding:10px var(--edge);justify-content:center}
+.bar strong{margin-right:auto;font-size:19px;font-weight:530}
+.bar button,.rail button{background:#f5f3f0}
+.bar button:hover,.rail button:hover{color:white;background:#1c4540}
+.stage{overflow:auto;background:#0f1f1d}
+#proof{display:block;object-fit:contain;width:100%;height:100%;margin:auto;cursor:zoom-in}
+.actual #proof{width:auto;height:auto;cursor:zoom-out}
+#count{font-variant-numeric:tabular-nums;white-space:pre}
+.rail button{font-size:24px}
+@media(min-width:1101px) and (max-width:1410px){figcaption{flex-direction:column;align-items:start}}
+@media(max-width:1100px){
+  #grid{grid-template-columns:repeat(5, min(65vw,310px))}
+  header{padding-block:15px;gap:4px}
+}
+@media(max-width:660px){
+  body{font-size:14px}
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .bar select{padding:0 6px}
+  #links{gap:8px}
+  #grid{grid-template-columns:100%;gap:28px}
+  #formats{flex:1;flex-wrap:nowrap}
+  #formats button{padding:0 6px;flex:auto}
+  .bar,.rail{gap:8px}
+  .bar strong{width:100%}
+  .bar button,.rail button{padding:0 12px}
+  .tools{gap:12px}
+  footer{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.view{transition:none}}

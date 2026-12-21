@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256">
+  <defs>
+    <!-- Two periods either side keep the round caps continuous at the tile edges. -->
+    <path id="row" pathLength="2880" d="M-960 0 q240 -64 480 0 t480 0 480 0 480 0 480 0 480 0"/>
+    <g id="cells" fill="none" stroke-linecap="round" stroke-dasharray="58 62" stroke-dashoffset="29">
+      <use href="#row" y="66"/>
+      <use href="#row" y="128" stroke-dashoffset="-31"/>
+      <use href="#row" y="190"/>
+    </g>
+    <mask id="rim">
+      <use href="#cells" stroke="white" stroke-width="50"/>
+      <use href="#cells" stroke="black" stroke-width="47.6"/>
+    </mask>
+  </defs>
+  <use href="#cells" stroke="white" stroke-width="50" opacity=".08"/>
+  <rect width="960" height="256" fill="white" opacity=".72" mask="url(#rim)"/>
+</svg>
