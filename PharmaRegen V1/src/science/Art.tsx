@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 const seq = (n: number) => Array.from({length:n}, (_, i) => i)
 const gold = '#c6883b'
-const teal = '#42776e'
+const teal = '#1c4540'
 const rose = '#aa6652'
 const cream = '#fff8ed'
 
@@ -181,7 +181,7 @@ export default function Art({scene,pn=false}:{scene:string;pn?:boolean}) {
   return <svg className="sc-svg" aria-hidden="true" viewBox="0 0 640 410" strokeLinejoin="round">
     <defs>
       <linearGradient id={uid+'metal'}>
-        {['#ad937b','#f5e7cf','#fffaed','#cfb596','#907960','#dbc9ad'].map((c,i)=><stop key={c} offset={i/5} stopColor={c}/>)}
+        {['#768684','#dfe5e3','#f5f3f0','#b8c4c2','#5a6d6c','#cfd8d6'].map((c,i)=><stop key={c} offset={i/5} stopColor={c}/>)}
       </linearGradient>
       <linearGradient id={uid+'red'}><stop stopColor="#91382d"/><stop offset=".5" stopColor="#b44533"/><stop offset="1" stopColor="#812d28"/></linearGradient>
       <pattern id={uid+'surface'} width="37" height="33" patternUnits="userSpaceOnUse">

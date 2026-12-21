@@ -24,8 +24,8 @@
   font:500 13px/1.45 var(--sans,Arial);
   color:var(--muted,#4d605e);
 }
-.sc-lesson figcaption{border-bottom:1px solid var(--line,#ddd0bc)}
-.sc-lesson small{border-top:1px solid var(--line,#ddd0bc)}
+.sc-lesson figcaption{border-bottom:1px solid var(--line,#d4cdc4);background:var(--tint,#f5f3f0)}
+.sc-lesson small{border-top:1px solid var(--line,#d4cdc4);background:var(--tint,#f5f3f0)}
 .sc-single,.sc-series {display:grid; align-items:center;}
 .sc-single{grid-template-columns:55% 45%}
 .sc-svg{display:block;width:100%;height:auto}
@@ -70,7 +70,7 @@
 .sc-inset strong{display:block;margin-bottom:4px}
 .sc-reading,.sc-series .sc-copy{padding:clamp(18px,3.6cqi,44px)}
 .sc-lesson .sc-kicker{color:var(--muted,#685745);font:600 12px/1.4 var(--sans,Arial);letter-spacing:.12em;text-transform:uppercase}
-.sc-lesson h3{font:500 clamp(28px,4cqi,44px)/1.02 var(--serif,Georgia);margin:10px 0;letter-spacing:-.018em}
+.sc-lesson h3{font:500 clamp(28px,4cqi,44px)/1.02 var(--serif,Georgia);margin:10px 0;letter-spacing:-.018em;color:var(--accent,#1c4540)}
 .sc-lesson p{font:400 16px/1.55 var(--sans,Arial);color:inherit;margin:0;max-width:60ch}
 .sc-progress,.sc-actions{display:flex;gap:6px;margin-top:19px;align-items:center;flex-wrap:wrap}
 .sc-progress button{min-height:34px;min-width:34px;padding:4px;font-size:13px}

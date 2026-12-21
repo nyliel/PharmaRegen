@@ -45,7 +45,7 @@ export const textures=[
  ['Plain','none']
 ]
 const glasses=['Solid','Frosted','Opal','Clear']
-const key='pr-brand'
+const key='pr-brand-v2'
 const standard={logo:'P016',palette:0,type:0,texture:0,glass:1}
 type Config=typeof standard
 let published='',current=standard
